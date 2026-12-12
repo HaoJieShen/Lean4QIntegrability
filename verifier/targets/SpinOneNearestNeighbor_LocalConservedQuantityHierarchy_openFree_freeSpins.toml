@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy.OpenFree"
+proof = "Lean4QIntegrability.Results.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy.openFreeFreeSpins"

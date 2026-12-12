@@ -37,3 +37,43 @@ expectation = "fails"
 summary = 'Let $P$ be an orthogonal projector on $\mathbb C^3$ with $0<\operatorname{rank}P<3$ commuting with $S^n$ and $V$, and set $E=P-(\operatorname{tr}P/3)I_3$. Then $E$ is nonzero, Hermitian, traceless, and commutes with every bond and with $V$. On every ring with $N\ge6$, $Q=E_0E_1E_2$ commutes with $H_N$ and is orthogonal to $\mathcal L_{N,2}$, so its exact range is $3>2=r$, refuting the condition at $k=3$.'
 summary_zh = '取 $\mathbb C^3$ 上与 $S^n$ 和 $V$ 对易、满足 $0<\operatorname{rank}P<3$ 的正交投影 $P$，令 $E=P-(\operatorname{tr}P/3)I_3$。则 $E$ 非零、自伴、无迹，且与每条键及 $V$ 对易。在每个 $N\ge6$ 的环上，$Q=E_0E_1E_2$ 与 $H_N$ 对易并与 $\mathcal L_{N,2}$ 正交，确切范围为 $3>2=r$，在 $k=3$ 处否定判别条件。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "freeSpins"
+boundary = "openFree"
+expectation = "holds"
+summary = 'Use the one-site potential $V$ if it is nonscalar and a rank-one projector otherwise. For each $k\ge 3$ and $N\ge 2k$, multiply its copies on the first $k$ sites. These Hermitian products commute with each other and with the sum of the potentials. A nonidentity coordinate survives at each of the $k$ sites, so no shorter open interval suffices.'
+summary_zh = '若单点势 $V$ 非标量则取其本身，否则取秩一投影。对每个 $k\ge 3$ 和 $N\ge 2k$，将其在前 $k$ 个格点的拷贝相乘。这些自伴乘积两两对易，也与单点势之和对易。全部 $k$ 个格点上都保留非恒等分量，故更短的开链区间不足以表示该乘积。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "freeSpins"
+boundary = "openFree"
+expectation = "fails"
+summary = 'On every open chain with $N\ge 6$, the first three copies of a nonscalar Hermitian matrix commuting with $V$ give a conserved product of exact range three. Take $V$ itself unless it is scalar, in which case take a rank-one projector. The interaction range is at most one, so the range-three witness contradicts the claimed bound at any threshold.'
+summary_zh = '在每条 $N\ge 6$ 的开链上，将与 $V$ 对易的非标量自伴矩阵放在前三个格点并相乘，得到确切范围为三的守恒量。若 $V$ 非标量则取其本身，否则取秩一投影。相互作用范围至多为一，故无论取何阈值，该范围为三的见证都与所断言的上界矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "rankOneCommonProjector"
+boundary = "openFree"
+expectation = "holds"
+summary = 'Let $P$ be the nontrivial orthogonal projector commuting with the exchange axis and the potential. For $k\ge 3$ and $N\ge 2k$, the products $P_0\cdots P_{k-1}$ are Hermitian and commute pairwise and with every open bond and potential. Their nonidentity coordinates on all $k$ sites rule out every shorter interval, giving exact range $k$.'
+summary_zh = '取与交换轴算符及单点势对易的非平凡正交投影 $P$。对 $k\ge 3$ 和 $N\ge 2k$，乘积 $P_0\cdots P_{k-1}$ 自伴、两两对易，并与开链上的每条键及每个单点势对易。全部 $k$ 个格点上的非恒等分量排除了更短区间，故确切范围为 $k$。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "rankOneCommonProjector"
+boundary = "openFree"
+expectation = "fails"
+summary = 'For every $N\ge 6$ the product $P_0P_1P_2$ of the common nontrivial sector projector commutes with the open Hamiltonian. It has exact range three, exceeding the interaction range of at most two. Such an open chain exists above every proposed threshold.'
+summary_zh = '对每个 $N\ge 6$，共同的非平凡扇区投影的乘积 $P_0P_1P_2$ 与开链哈密顿量对易。该乘积的确切范围为三，超过至多为二的相互作用范围。在任意给定阈值以上都存在这样的开链。'
+scientific_status = "explicit_witness"

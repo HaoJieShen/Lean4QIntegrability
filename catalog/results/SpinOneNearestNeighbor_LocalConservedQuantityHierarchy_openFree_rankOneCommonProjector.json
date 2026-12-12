@@ -1,0 +1,29 @@
+{
+  "target": "SpinOneNearestNeighbor_LocalConservedQuantityHierarchy_openFree_rankOneCommonProjector",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "cd25d655d97cbf661649260a68543cb3723c5990e6a2bff5b3af0290d920282f",
+  "proof_sha256": "64330e5e652e50e2594a2d227576aa02a33b74e2f656a314fb5edafb8f125175",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 270.93,
+  "boundary": "openFree",
+  "condition": "rankOneCommonProjector",
+  "criterion": "LocalConservedQuantityHierarchy",
+  "expectation": "holds",
+  "model": "SpinOneNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy.openFree.rankOneCommonProjector",
+  "proof_module": "Lean4QIntegrability.Results.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy.OpenFree",
+  "proof": "Lean4QIntegrability.Results.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy.openFreeRankOneCommonProjector",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

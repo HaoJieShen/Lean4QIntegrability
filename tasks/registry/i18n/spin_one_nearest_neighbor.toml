@@ -13,3 +13,19 @@ zh = "02105e91533321d77234abfe8c13f4c02fee349ce1819446ba028b96e2d5bb29"
 ["SpinOneNearestNeighbor/periodic/rankOneCommonProjector/NoHigherLocalCharges/summary"]
 en = "40c9414d64a4fab8369599d4228cf79d5470af79c26a4c3959f71f69700baf95"
 zh = "c9b460049d492eeb9b87945a5fed5f40e883e4d318e379579ea596704ad64e39"
+
+["SpinOneNearestNeighbor/openFree/freeSpins/LocalConservedQuantityHierarchy/summary"]
+en = "3f685f42a335d28cf9da98d0dd23cfacf0ff9735c6bb4ac7edee78ede1434111"
+zh = "c67174be4d675fb4b661931bf979e12cce3f1df21b37411a6e0d23f055e2f158"
+
+["SpinOneNearestNeighbor/openFree/freeSpins/NoHigherLocalCharges/summary"]
+en = "bdf66819e1210424f0ae577267d03f2cb47d969114836b45d96433f2d0fd07ca"
+zh = "6e253e3812c8b5b4415881fd4fc9a2685d0185f611108e199229fae48dfe48a7"
+
+["SpinOneNearestNeighbor/openFree/rankOneCommonProjector/LocalConservedQuantityHierarchy/summary"]
+en = "9f4a55b5db01ca4e726e951344d4f711dd415c798e52f26cece7699f627dc792"
+zh = "e8c50da0754463b762d4e08fef943107a58c430c8cd976bd7eea2fcf31c93289"
+
+["SpinOneNearestNeighbor/openFree/rankOneCommonProjector/NoHigherLocalCharges/summary"]
+en = "0d7452df8f92edef24f4081ee626a0e83a060aae13809ac350f96d2fe828b6eb"
+zh = "19ba19ef07eb25653c4db2870a541396f802f831dcdb287c6565747dc869bc3a"

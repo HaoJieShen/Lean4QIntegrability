@@ -8,6 +8,16 @@ public import Lean4QIntegrability.Models.SpinOneNearestNeighbor.Conditions
 
 namespace Lean4QIntegrability.Tasks.SpinOneNearestNeighbor.LocalConservedQuantityHierarchy
 
+namespace openFree
+
+nonrec abbrev freeSpins : Prop :=
+  Claim SpinOneNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinOneNearestNeighbor.freeSpins
+
+nonrec abbrev rankOneCommonProjector : Prop :=
+  Claim SpinOneNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinOneNearestNeighbor.rankOneCommonProjector
+
+end openFree
+
 namespace periodic
 
 nonrec abbrev freeSpins : Prop :=
