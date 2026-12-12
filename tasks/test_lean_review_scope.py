@@ -7,6 +7,7 @@ the review of a catalog unit from the open chain. The cases use the demo chain o
 boundary cases, so they run before any entry is registered.
 """
 
+import json
 import math
 import shutil
 import unittest
@@ -17,6 +18,7 @@ import review_lean
 from lean_review import conditions, discrepancy, packet, proposals, registry, sessions, units
 from lean_review.packet import (
     CROSSWALK,
+    HAMILTONIAN,
     HERE,
     PARAMETERS,
     PREFIX,
@@ -32,7 +34,7 @@ from model_review.storage import read
 from review_lean import adjudicate, policy, registrations, review_parts
 from test_lean_review_approvals import TERMS as PREDICATES
 from test_lean_review_approvals import ApprovalFixture
-from test_lean_review_boundaries import NAME, RING, ChainFixture
+from test_lean_review_boundaries import ADDED, NAME, RING, ChainFixture
 
 MODEL_RESULT = {
     "candidate": {"observation": {"difference": None}},
@@ -317,6 +319,135 @@ class SubdomainScopeTests(ChainFixture):
             if part != "subdomain even":
                 self.assertNotIn("`even`", text, part)
                 self.assertNotIn("evenSizes", text, part)
+
+    def stated_on_operators(self):
+        """The demo chain with three boundaries, where `positive` registers「Hamiltonian」."""
+        source = self.source + self.notes
+        for old, new in ADDED:
+            self.assertIn(old, source)
+            source = source.replace(old, new)
+        self.document.write_text(source)
+        with self.mapping.open("a") as stream:
+            stream.write(
+                '\n[conditions]\npositive = "DemoChain.positive"\nunit = "DemoChain.unit"\n'
+                '\n[sections]\npositive = ["Hamiltonian"]\n'
+            )
+        self.enterContext(patch.object(conditions, "ROOT", self.root))
+        return source
+
+    def test_a_row_stated_on_the_operators_reads_the_shared_hamiltonian(self):
+        """The receipt of such a predicate reads「Hamiltonian」as every boundary shares it.
+
+        The row of a spin-1 subdomain asked for a projector that commutes with the
+        one-site potential.「Hamiltonian」defines the potential, the receipt of a
+        predicate read nothing of that section, and no reference could be written.
+        """
+        source = self.stated_on_operators()
+        blocks = review_sections(NAME, source)
+        self.assertEqual(conditions.stated_in(NAME, "unit"), ())
+        self.assertEqual(conditions.stated_in(NAME, "positive"), (HAMILTONIAN,))
+        # A subdomain that registers nothing reads what it read before.
+        self.assertEqual(conditions.sections(NAME, "unit"), subdomain_sections(blocks, "unit"))
+        stated = conditions.sections(NAME, "positive")
+        self.assertEqual(list(stated), [HAMILTONIAN, PARAMETERS, "Subdomain", "Lean notes"])
+        self.assertEqual(
+            {k: v for k, v in stated.items() if k != HAMILTONIAN},
+            subdomain_sections(blocks, "positive"),
+        )
+        shared = stated[HAMILTONIAN]
+        self.assertIn("H_N=-J\\sum_jZ_jZ_{j+1}", shared)
+        self.assertIn("$Z_j$ is the Pauli operator of `spinHalf`.", shared)
+        # What the section writes for one boundary belongs to the report of that boundary.
+        for absent in ("openFree", "endField", "Allowed sizes", "N-2"):
+            self.assertNotIn(absent, shared)
+        # So a boundary subsection leaves the receipt valid, and the shared text does not.
+        open_chain = source.replace("{N-2}Z_jZ_{j+1}", "{N-2}Z_{j+1}Z_j")
+        operators = source.replace("is the Pauli operator", "is the third Pauli operator")
+        for text in (open_chain, operators):
+            self.assertNotEqual(text, source)
+        read = lambda text, key: conditions.reading(
+            review_sections(NAME, text), key, conditions.stated_in(NAME, key)
+        )
+        self.assertEqual(read(open_chain, "positive"), stated)
+        self.assertNotEqual(read(operators, "positive"), stated)
+        self.assertEqual(read(operators, "unit"), read(source, "unit"))
+        # The binding of the receipt follows what it reads.
+        bound = packet.specification_binding(NAME, stated)["sections"]
+        self.assertEqual(set(bound), set(stated))
+
+    def test_the_sections_table_names_registered_subdomains_and_readable_sections(self):
+        self.stated_on_operators()
+        registered = self.mapping.read_text()
+        cases = {
+            '"Test cases"': "can be stated in Hamiltonian alone",
+            '"Hamiltonian", "Hamiltonian"': "a list of section titles without repetition",
+        }
+        for titles, message in cases.items():
+            with self.subTest(titles=titles):
+                self.mapping.write_text(registered.replace('["Hamiltonian"]', f"[{titles}]"))
+                with self.assertRaisesRegex(ValueError, message):
+                    conditions.stated_in(NAME, "positive")
+        self.mapping.write_text(registered.replace('["Hamiltonian"]', '"Hamiltonian"'))
+        with self.assertRaisesRegex(ValueError, "a list of section titles"):
+            conditions.stated_in(NAME, "positive")
+        self.mapping.write_text(registered + 'negative = ["Hamiltonian"]\n')
+        with self.assertRaisesRegex(ValueError, "registers no predicate for it"):
+            conditions.stated_in(NAME, "unit")
+        # A specification without the section cannot be read for the row.
+        blocks = review_sections(NAME, self.source + self.notes)
+        del blocks[HAMILTONIAN]
+        with self.assertRaisesRegex(ValueError, "has no such section"):
+            conditions.reading(blocks, "positive", (HAMILTONIAN,))
+
+    def test_the_author_of_a_row_stated_on_the_operators_gets_a_vocabulary(self):
+        self.stated_on_operators()
+        module = PREFIX + "Models.DemoChain.Conditions"
+        rows = [
+            {"name": DEMO + "Parameters", "type": "Type", "fields": [DEMO + "Parameters.J"]},
+            {"name": DEMO + "Parameters.J", "type": "Parameters → ℝ", "fields": None},
+            {"name": DEMO + "positive", "type": "Parameters → Prop", "fields": None},
+            {"name": PREFIX + "Pauli.z", "type": "Matrix (Fin 2) (Fin 2) ℂ", "fields": None,
+             "module": PREFIX + "Core.Spin.Pauli"},
+        ]
+        graph = {"declarations": [{"module": module, "body": "", **row} for row in rows]}
+
+        def material(key):
+            prompt = conditions.reference_prompt(NAME, key, graph)
+            self.assertTrue(prompt.startswith((HERE / "condition-reference.md").read_text()))
+            return json.loads(prompt.rsplit("\n", 1)[1])
+
+        plain, stated = material("unit"), material("positive")
+        self.assertEqual(
+            set(plain), {"subdomain", "specification", "structure", "parameter_fields"}
+        )
+        self.assertNotIn("## Hamiltonian", plain["specification"])
+        self.assertEqual(set(stated) - set(plain), {"core_vocabulary", "catalogs"})
+        self.assertIn("## Hamiltonian", stated["specification"])
+        # The notes describe the implementation, and so do the declarations of the model.
+        self.assertNotIn("requires `0 < p.J`", stated["specification"])
+        self.assertEqual(
+            stated["core_vocabulary"],
+            [{"name": PREFIX + "Pauli.z", "type": "Matrix (Fin 2) (Fin 2) ℂ", "fields": None}],
+        )
+        self.assertIsInstance(stated["catalogs"], dict)
+        prompt = (HERE / "condition-reference.md").read_text()
+        for sentence in (
+            (
+                "Without them, use only logical connectives, quantifiers, equality, order "
+                "and arithmetic on the field types, and name no other declaration of this "
+                "library"
+            ),
+            (
+                "With them, the row is stated with what the section Hamiltonian of the "
+                "specification defines"
+            ),
+            (
+                "Write out every operator that the row needs from its definition in the "
+                "specification"
+            ),
+            "Name no declaration of the model besides Parameters and its fields",
+        ):
+            self.assertIn(sentence, prompt)
 
     def test_a_boundary_binding_ignores_predicates_and_follows_its_constants(self):
         core = Path("Lean4QIntegrability/Core/Lattice/Chain.lean")
