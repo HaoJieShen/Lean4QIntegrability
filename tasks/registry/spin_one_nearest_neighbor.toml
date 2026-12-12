@@ -1,5 +1,15 @@
 [[task]]
 model = "SpinOneNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "holds"
+summary = 'With zero exchange, put the full single-site potential on the first site of each directed bond, $h=V\otimes I_3$. The periodic sum counts each site once, including on the two-site ring. The adjacent copies act on distinct sites and commute, so the local identity holds with $K=0$.'
+summary_zh = '交换为零时，将完整的单点势放在每条有向键的首端，取 $h=V\otimes I_3$。周期求和将每个格点恰好计入一次，双格点环也如此。相邻两份密度作用在不同格点上，因而对易，取 $K=0$ 即得局域恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
 criterion = "LocalConservedQuantityHierarchy"
 condition = "freeSpins"
 boundary = "periodic"
