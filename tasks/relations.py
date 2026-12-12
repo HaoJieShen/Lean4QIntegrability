@@ -2,10 +2,11 @@
 
 A `[[specialization]]` of tasks/registry/ and a `[relation]` table beside a
 theorem of catalog/knowledge/ are both registered relations.  Each one states a
-Lean proposition of its own, `Model.Specializes`, `Criterion.Implies` or
-`Criterion.Excludes`, which is proved and verified like the proposition of an
-expected result.  This module names those propositions, says what each still
-waits for, and carries the registered expected results along the relations.
+Lean proposition of its own, `Model.Specializes`, `Criterion.Implies`,
+`Criterion.Excludes` or `Criterion.Covers`, which is proved and verified like the
+proposition of an expected result.  This module names those propositions, says
+what each still waits for, and carries the registered expected results along the
+implications, exclusions and specializations.
 The generator supplies the mappings and the boundary scopes of the criteria.
 """
 
@@ -15,7 +16,13 @@ from catalog_markdown import SPEC_ID, scope_boundaries, visible_lines
 from catalog_paths import SIZE_RESTRICTION, mappings, model_term, specs
 from expected_results import IDENT
 
-KINDS = {"implies": "Criterion.Implies", "excludes": "Criterion.Excludes"}
+KINDS = {
+    "implies": "Criterion.Implies",
+    "excludes": "Criterion.Excludes",
+    "covers": "Criterion.Covers",
+}
+# The systems of a model on one of its subdomains: the domain of a cover.
+RANGE = "Model.range"
 GRAMMAR = "Lean4QIntegrability.Core.Catalog.Relation"
 # No extra hypothesis: the predicate that every system satisfies.
 NO_HYPOTHESES = "(fun _ => True)"
@@ -48,6 +55,13 @@ def criterion_relations(folder):
         if not isinstance(relation, dict):
             continue
         key, kind = data.get("id"), relation.get("kind")
+        if kind == "covers":
+            cover = _cover(relation)
+            if cover is not None and isinstance(key, str) and IDENT.fullmatch(key):
+                found.append(
+                    cover | {"id": key, "kind": kind, "module": data.get("module"), "path": path}
+                )
+            continue
         ends = [relation.get("from"), relation.get("to")]
         hypotheses = relation.get("hypotheses", {})
         extra = relation.get("extra_hypotheses")
@@ -60,12 +74,15 @@ def criterion_relations(folder):
             or not isinstance(hypotheses, dict)
             # Predicates may still be unwritten; a table against the field is malformed.
             or (hypotheses and not extra)
+            or set(relation) & {"criteria", "domain"}
         ):
             continue
         found.append(
             {
                 "id": key,
                 "kind": kind,
+                # Every relation lists its criteria; `from` and `to` name the two of a directed one.
+                "criteria": ends,
                 "from": ends[0],
                 "to": ends[1],
                 "extra_hypotheses": extra,
@@ -75,6 +92,40 @@ def criterion_relations(folder):
             }
         )
     return found
+
+
+def _identifiers(value, least):
+    return (
+        isinstance(value, list)
+        and len(value) >= least
+        and len(set(value)) == len(value)
+        and all(isinstance(item, str) and IDENT.fullmatch(item) for item in value)
+    )
+
+
+def _cover(relation):
+    """The criteria and the domain of a well-formed `covers` table, or None."""
+    criteria, domain = relation.get("criteria"), relation.get("domain")
+    if (
+        set(relation) != {"kind", "criteria", "domain"}
+        or not _identifiers(criteria, 2)
+        or criteria != sorted(criteria)
+        or not isinstance(domain, dict)
+        or set(domain) != {"model", "condition", "boundaries"}
+        or not all(
+            isinstance(domain[key], str) and IDENT.fullmatch(domain[key])
+            for key in ("model", "condition")
+        )
+        or not _identifiers(domain["boundaries"], 1)
+    ):
+        return None
+    return {
+        "criteria": criteria,
+        "domain": domain,
+        # A cover has a domain in place of extra hypotheses.
+        "extra_hypotheses": False,
+        "hypotheses": {},
+    }
 
 
 def relation_target(key, boundary):
@@ -147,11 +198,56 @@ def _allowed_on(allowed, boundary):
     return allowed is None or boundary in allowed
 
 
-def relation_propositions(relation, criteria):
+def cover_propositions(relation, criteria, models):
+    """A cover on each boundary that its domain lists.
+
+    The domain names the boundaries itself, so a cover is never stated on a boundary
+    that nobody registered. Yields like `relation_propositions`.
+    """
+    domain = relation["domain"]
+    model, condition = domain["model"], domain["condition"]
+    m = models.get(model)
+    ends = [criteria.get(key) for key in relation["criteria"]]
+    for boundary in domain["boundaries"]:
+        missing = [
+            ("criterion", key, key) for key, end in zip(relation["criteria"], ends) if end is None
+        ]
+        missing += [
+            ("boundary", end["id"], boundary)
+            for end in ends
+            if end is not None and boundary not in end["boundaries"]
+        ]
+        if m is None:
+            missing.append(("model", model, model))
+        else:
+            if boundary not in m["boundaries"]:
+                missing.append(("model_boundary", model, boundary))
+            if condition not in m.get("conditions", {}):
+                missing.append(("condition", model, condition))
+        if missing:
+            yield boundary, None, [], missing
+            continue
+        sizes = m.get("sizes", {}).get(condition)
+        imports = [GRAMMAR, m["module"], *(end["module"] for end in ends)]
+        if sizes:
+            imports.append(SIZE_RESTRICTION)
+        listed = ", ".join(end["boundaries"][boundary] for end in ends)
+        systems = " ".join(
+            (RANGE, model_term(m["boundaries"][boundary], sizes), m["conditions"][condition])
+        )
+        yield boundary, f"{KINDS['covers']} [{listed}] ({systems})", imports, []
+
+
+def relation_propositions(relation, criteria, models=None):
     """One criterion relation on each shared allowed boundary formalized by either endpoint.
 
+    A cover is stated on the boundaries of its domain instead, and reads the model
+    of that domain from `models`.
     Yields `(boundary, proposition, imports, missing)` with `missing` as above.
     """
+    if relation["kind"] == "covers":
+        yield from cover_propositions(relation, criteria, models or {})
+        return
     ends = [criteria.get(relation[key]) for key in ("from", "to")]
     if None in ends:
         missing = [
@@ -233,6 +329,10 @@ def derive(tasks, specializations, relations, allowed_boundaries=None):
                     [],
                 )
         for relation in relations:
+            # A cover concludes from several results at once, on its domain alone.
+            # Nothing is carried along it yet.
+            if relation["kind"] not in ("implies", "excludes"):
+                continue
             via = {
                 "kind": relation["kind"],
                 "target": relation_target(relation["id"], boundary),
@@ -254,7 +354,7 @@ def derive(tasks, specializations, relations, allowed_boundaries=None):
                         via,
                         [*hypotheses, "scope"],
                     )
-            elif expectation == "holds" and criterion in (a, b):
+            elif relation["kind"] == "excludes" and expectation == "holds" and criterion in (a, b):
                 other = b if criterion == a else a
                 yield (
                     (model, other, condition, boundary),

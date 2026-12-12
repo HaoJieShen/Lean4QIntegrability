@@ -23,8 +23,8 @@ mark it is final, and then everything it refers to must be stated rigorously.
 Once the model and the criterion have Lean declarations for its boundary and
 the subdomain has a Lean predicate, a final entry
 becomes a generated Lean proposition, which is then proved and verified.  A
-registered relation, a specialization of models or an implication or exclusion
-of criteria, states a proposition of its own and goes through the same stages.
+registered relation, a specialization of models or an implication, exclusion
+or cover of criteria, states a proposition of its own and goes through the same stages.
 The page also lists what each relation carries from the final expected results
 to another subdomain or criterion.  This
 script reads catalog/, tasks/registry/, verifier/targets/ and
@@ -529,6 +529,12 @@ def relation_state(t, proof_of):
         "module": lambda owner, name: t(
             "name the Lean module of the hypothesis predicates as `module`",
             "用 `module` 指明前提谓词所在的 Lean 模块",
+        ),
+        # A cover waits for its criteria and for the model of its domain, so the
+        # boundary of the model is named apart from the boundary of a criterion.
+        "model_boundary": lambda owner, name: t(
+            f"formalize boundary `{name}` of model `{owner}`",
+            f"模型 `{owner}` 的边界 `{name}` 待形式化",
         ),
     }
     rows = []
@@ -1319,7 +1325,13 @@ def render(state, language="zh"):
             for r in special
         ),
     )
-    arrow = {"implies": t("implies", "蕴含"), "excludes": t("excludes", "互斥")}
+    def stated(r):
+        """A relation in one line: the criteria it joins and, for a cover, its domain."""
+        if r["kind"] == "covers":
+            listed = t(", ", "、").join(named(criterion) for criterion in r["criteria"])
+            return f"{listed} `covers` {subdomain(r['model'], r['condition'])}"
+        return f"{named(r['from'])} `{r['kind']}` {named(r['to'])}"
+
     blocks["criterion_relations"] = table(
         t(
             ["Theorem", "Relation", "Boundary", "Extra hypotheses", "Progress"],
@@ -1328,7 +1340,7 @@ def render(state, language="zh"):
         (
             [
                 link(f"`{r['relation']}`", localized(r["document"])),
-                f"{named(r['from'])} `{r['kind']}` {named(r['to'])}",
+                stated(r),
                 f"`{r['boundary']}`" if r["boundary"] else "",
                 t("yes", "有") if r["extra_hypotheses"] else t("none", "无"),
                 progress(r),

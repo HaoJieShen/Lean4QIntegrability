@@ -17,12 +17,14 @@
     "Lean4QIntegrability.Claim.excludeOn": "theorem d30cb76280dcfd7e",
     "Lean4QIntegrability.Claim.imply": "theorem bd43aa3ae8a06ca4",
     "Lean4QIntegrability.Claim.specialize": "theorem e6d3bb778f7a4bd4",
+    "Lean4QIntegrability.Criterion.Covers": "def 9971d658368dcef2",
     "Lean4QIntegrability.Criterion.Excludes": "def 5bdf9116e06ce039",
     "Lean4QIntegrability.Criterion.Excludes.symm": "theorem 15b0395b932b9c4a",
     "Lean4QIntegrability.Criterion.Implies": "def 13e1da1ab8f21da4",
     "Lean4QIntegrability.FailsClaim.of_implies": "theorem 61f5584c60f2812a",
     "Lean4QIntegrability.Model.Specializes": "structure e52efa59316bd93b",
     "Lean4QIntegrability.Model.Specializes.of_subset": "theorem 0ce3c4a21de365c3",
+    "Lean4QIntegrability.Model.range": "def 199c06771929c422",
     "Lean4QIntegrability.NotApplicableClaim.specialize": "theorem 4f3b80c09e03e4ca"
   },
   "Lean4QIntegrability.Core.Catalog.SizeRestriction": {

@@ -905,6 +905,19 @@ extra_hypotheses = {extra}
 """
 
 
+COVER = """id = "cover"
+
+[relation]
+kind = "covers"
+criteria = ["C", "D"]
+
+[relation.domain]
+model = "M"
+condition = "gapped"
+boundaries = ["periodic"]
+"""
+
+
 class RelationTests(unittest.TestCase):
     """A registered relation states its own proposition and carries expected results."""
 
@@ -1064,6 +1077,90 @@ class RelationTests(unittest.TestCase):
         [row] = status.collect()["relations"]
         self.assertEqual((row["target"], row["blockers"]), (None, ["判据 `D` 待形式化"]))
         self.assertIn("等待：判据 `D` 待形式化", status.render(status.collect()))
+
+    def cover(self, source=COVER):
+        (self.root / "catalog/knowledge/cover.toml").write_text(source)
+
+    def test_a_cover_states_one_proposition_on_each_boundary_of_its_domain(self):
+        self.cover()
+        files, index, [row] = generate.relations()
+        self.assertEqual(index["cover_periodic"]["statement"], "Tasks.Relations.cover.periodic")
+        [(path, body)] = files.items()
+        self.assertEqual(path, self.root / "Lean4QIntegrability/Tasks/Relations/cover.lean")
+        self.assertIn(
+            "nonrec abbrev periodic : Prop :=\n"
+            "  Criterion.Covers [C.criterion, D.criterion] (Model.range M.periodic M.gapped)\n",
+            body,
+        )
+        for module in ("Lean4QIntegrability.Core.Catalog.Relation", MODEL_MODULE, "Lib.C", "Lib.D"):
+            self.assertIn(f"public import {module}\n", body)
+        self.assertEqual(
+            (row["criteria"], row["model"], row["condition"], row["boundary"]),
+            (["C", "D"], "M", "gapped", "periodic"),
+        )
+        report = status.render(status.collect())
+        self.assertIn("| 判据之间的关系 | 1 | 1 | 1 | 0 | 0 |", report)
+        self.assertRegex(report, r"\| .*C.*、.*D.* `covers` .*`gapped` \| `periodic` \| 无 \|")
+        # The boundaries are the listed ones, whatever else the criteria formalize.
+        self.cover(COVER.replace('["periodic"]', '["periodic", "openFree"]'))
+        self.formalize(boundaries=("periodic", "openFree"))
+        _, index, rows = generate.relations()
+        self.assertEqual(list(index), ["cover_periodic"])
+        self.assertEqual(
+            rows[1]["missing"], [("boundary", "C", "openFree"), ("boundary", "D", "openFree")]
+        )
+
+    def test_a_cover_of_a_subdomain_with_a_size_set_reads_the_restricted_model(self):
+        self.cover()
+        with (self.root / "catalog/models/m.toml").open("a") as mapping:
+            mapping.write('[sizes]\ngapped = "M.even"\n')
+        [body] = generate.relations()[0].values()
+        self.assertIn(
+            "  Criterion.Covers [C.criterion, D.criterion] "
+            "(Model.range (Model.restrictSizes M.periodic M.even) M.gapped)\n",
+            body,
+        )
+        self.assertIn("public import Lean4QIntegrability.Core.Catalog.SizeRestriction\n", body)
+
+    def test_a_cover_waits_for_its_criteria_and_for_the_model_of_its_domain(self):
+        self.cover()
+        self.formalize(conditions=("all",), boundaries=("openFree",), criteria="C")
+        self.assertEqual(generate.relations()[:2], ({}, {}))
+        [row] = status.collect()["relations"]
+        self.assertEqual(row["target"], "cover_periodic")
+        self.assertEqual(
+            row["blockers"],
+            ["判据 `D` 待形式化", "模型 `M` 的边界 `periodic` 待形式化", "参数域 `M.gapped` 待形式化"],
+        )
+        (self.root / "catalog/models/m.toml").unlink()
+        [row] = generate.relations()[2]
+        self.assertEqual(row["missing"], [("criterion", "D", "D"), ("model", "M", "M")])
+
+    def test_a_cover_without_its_own_fields_states_nothing(self):
+        for source in (
+            COVER.replace('criteria = ["C", "D"]', 'from = "C"\nto = "D"'),
+            COVER.replace('["C", "D"]', '["D", "C"]'),
+            COVER.replace('["C", "D"]', '["C"]'),
+            COVER.replace('boundaries = ["periodic"]', "boundaries = []"),
+            COVER.split("\n[relation.domain]")[0],
+            COVER.replace("criteria =", "extra_hypotheses = false\ncriteria ="),
+        ):
+            self.cover(source)
+            self.assertEqual(generate.relations(), ({}, {}, []))
+        # The fields of a cover make no other relation either.
+        self.relate("excludes", more='criteria = ["C", "D"]\n')
+        self.assertEqual(generate.relations(), ({}, {}, []))
+
+    def test_nothing_is_carried_along_a_cover_yet(self):
+        self.register(ENTRY.replace('"all"', '"gapped"').replace('"holds"', '"fails"'))
+        self.cover()
+        self.assertEqual(generate.derivations(), [])
+        self.assertEqual(status.collect()["derived"], [])
+        # The exclusion of the same criteria is still read from a holding result alone.
+        self.register(ENTRY.replace('"all"', '"gapped"'))
+        self.relate("excludes")
+        [item] = generate.derivations()
+        self.assertEqual((item["via"]["kind"], item["expectation"]), ("excludes", "fails"))
 
     def test_a_specialization_carries_a_result_to_the_special_side(self):
         self.register(ENTRY + SPECIALIZATION)

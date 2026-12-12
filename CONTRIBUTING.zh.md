@@ -12,7 +12,7 @@
 | 判据的 Lean 表述 | Lean 源码和判据文档旁的 TOML 映射 | [提交判据的 Lean 表述](Lean4QIntegrability/Criteria/README.zh.md) |
 | 预期结果 | 任务注册表中的一条 `[[task]]` | [提交预期结果](tasks/registry/README.zh.md) |
 | 模型之间的精确特化 | 任务注册表中的一条 `[[specialization]]` | [提交模型之间的特化](tasks/registry/specializations.zh.md) |
-| 判据之间的关系（`implies`、`excludes`） | 知识库中的一份文档，和文档旁 TOML 中的 `[relation]` 表 | [判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系) |
+| 判据之间的关系（`implies`、`excludes`、`covers`） | 知识库中的一份文档，和文档旁 TOML 中的 `[relation]` 表 | [判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系) |
 | 证明 | 可编译的 Lean 源码和验收目标中的入口 | [提交证明](Lean4QIntegrability/Results/README.zh.md) |
 
 预期结果背后的见证或论证写在该条目的 `summary` 里。[知识库](catalog/knowledge/README.zh.md)收录独立成立的定理：引理、可复用的见证和不属于以上三种关系的定理。它只在维护者决定收录时增加条目，想提议收录时在 Issue 或 PR 中说明。
@@ -57,7 +57,7 @@ python3 tasks/status.py --json
 | 贡献 | 等待签名的检查 | 谁签名 |
 | --- | --- | --- |
 | 预期结果，模型或判据表述的草稿，证明 | 无 | 无 |
-| 特化，不带额外前提的判据关系 | 通常没有。关系的定义 `Model.Specializes`、`Criterion.Implies` 或 `Criterion.Excludes` 第一次被命题用到时，`relations` 等待 | 维护者签批该定义 |
+| 特化，不带额外前提的判据关系 | 通常没有。关系的定义 `Model.Specializes`、`Criterion.Implies`、`Criterion.Excludes` 或 `Criterion.Covers`（连同 `Model.range`）第一次被命题用到时，`relations` 等待 | 维护者签批该定义 |
 | 带额外前提的判据关系 | `relations` | 维护者签批前提谓词 |
 | 完整的模型表述 | `model-review` | 复核运行者签发回执。复核要求人工裁决时，另加领域审核者的签批 |
 | 完整的判据表述 | `criterion-review` | 同上 |
