@@ -1,0 +1,37 @@
+{
+  "target": "XXZ_NoHigherLocalCharges_openFree_xx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "696686abed1b928240fb28013fc18440d0f76f1dc42700768e9c88a678694d76",
+  "proof_sha256": "e604c81f8c24ef264bf467f359dc0b87afefb0393e5ea97655366e793e57a125",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 273.64,
+  "boundary": "openFree",
+  "condition": "xx",
+  "criterion": "NoHigherLocalCharges",
+  "derived": {
+    "from": "XXZ_NoHigherLocalCharges_openFree_zeroField",
+    "relation": "XXZ_openFree_xx_specializes_XXZ_zeroField"
+  },
+  "expectation": "fails",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.NoHigherLocalCharges",
+  "scientific_status": null,
+  "statement": "Tasks.XXZ.NoHigherLocalCharges.openFree.xx",
+  "proof_module": [
+    "Lean4QIntegrability.Core.Catalog.Relation",
+    "Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.OpenZeroField",
+    "Lean4QIntegrability.Results.XXZ.Specializations.OpenFree"
+  ],
+  "proof": "Claim.specialize (Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.openFreeZeroField) (Lean4QIntegrability.Results.XXZ.Specializations.openFreeXXToZeroField)",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

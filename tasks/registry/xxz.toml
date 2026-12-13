@@ -80,6 +80,16 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "zeroField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'On the open chain of length $N\ge4$, the Grabowski--Mathieu charge $Q_N^{(4)}(\Delta)=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]+\sum_{j=0}^{N-3}u_j+\sum_{j=0}^{N-2}v_j-K_0-K_{N-2}$ commutes with $H_N$ for every real $\Delta$ via four local identities telescoping the interior Reshetikhin boundary terms. Its $X_0Z_1Z_2X_3$ coefficient is $4$, giving range above $r=2$.'
+summary_zh = '在 $N\ge4$ 的开放链上，Grabowski--Mathieu 守恒量 $Q_N^{(4)}(\Delta)=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]+\sum_{j=0}^{N-3}u_j+\sum_{j=0}^{N-2}v_j-K_0-K_{N-2}$ 借四条局域恒等式对消内部 Reshetikhin 边界项，对任意实数 $\Delta$ 均与 $H_N$ 对易；其 $X_0Z_1Z_2X_3$ 系数恒为 $4$，范围大于 $r=2$。'
+
+[[task]]
+model = "XXZ"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "zeroField"
 boundary = "periodic"
@@ -160,4 +170,22 @@ general = "XXZ.zeroField"
 model = "XXZ"
 condition = "xxx"
 boundary = "periodic"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xxx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "zeroFieldEasyPlane"
+boundary = "openFree"
 general = "XXZ.zeroField"

@@ -30,6 +30,10 @@ zh = "d88c6bfec9c8002143d7d647d0c44053732829592ef6448745a30572743ef49c"
 en = "769900c25ba78d9ace3ee2b7b45b3c6ef381f81ef7988561c14dfe4d9430c5a1"
 zh = "3ef7037506ce02bcd6a82fb5813eff771909efb90e78de8866cfb183d7449bee"
 
+["XXZ/openFree/zeroField/NoHigherLocalCharges/summary"]
+en = "e1993b5a0e6f0c854073e279839a5a32f7639ea91e74e8f1e149749b4addf695"
+zh = "1a2eee436337f184b2844884d59e13835001afab4a45ca422e6809b7733106da"
+
 ["XXZ/periodic/zeroField/GeneralizedReshetikhinCondition/summary"]
 en = "47a920c2f1c5fd172e033a9ebc7dabf3c7f5a8dd935e27fd3d03a866473cc451"
 zh = "87ebad315f849e9f96f83c7f676ac9f88a72032c5ac198ea0280d331aca8aaad"

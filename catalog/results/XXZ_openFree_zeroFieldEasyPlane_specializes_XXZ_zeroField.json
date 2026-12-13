@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_openFree_zeroFieldEasyPlane_specializes_XXZ_zeroField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "acbffb611b67d3b75c027d1820704be9918752b2e7741cdd2b50750d39d9ba35",
+  "proof_sha256": "cb9a241480613c879473ced451efb7c1c578de21ad5dc296a8d0e251e1d289ae",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 349.86,
+  "boundary": "openFree",
+  "condition": "zeroFieldEasyPlane",
+  "general_condition": "zeroField",
+  "general_model": "XXZ",
+  "kind": "specialization",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.Specializations.XXZ",
+  "statement": "Tasks.Specializations.XXZ.openFree.zeroFieldEasyPlane_to_XXZ_zeroField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.Specializations.OpenFree",
+  "proof": "Lean4QIntegrability.Results.XXZ.Specializations.openFreeZeroFieldEasyPlaneToZeroField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
