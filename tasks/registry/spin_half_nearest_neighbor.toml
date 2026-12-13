@@ -664,6 +664,16 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Factor $J=cuu^{\mathsf T}$ ($c\ne0$) and split $b=au+v$ with $a\ne0$, $v\ne0$, $u\cdot v=0$; let $S=u\cdot\sigma$, $V=v\cdot\sigma$, and $D=S\otimes V-V\otimes S$. Every generating bond density $h$ fixes the exchange and total one-site field. Pairing $[h_{12}+h_{23},[h_{12},h_{23}]]$ with $D_{12}+D_{23}$ kills every $K_{23}-K_{12}$ and equals $32ca\|u\|^4\|v\|^2\ne0$.'
+summary_zh = '写 $J=cuu^{\mathsf T}$（$c\ne0$）并分解 $b=au+v$（$a\ne0$，$v\ne0$，$u\cdot v=0$），记 $S=u\cdot\sigma$、$V=v\cdot\sigma$、$D=S\otimes V-V\otimes S$。任意生成键密度 $h$ 确定交换项与总单点场；以 $D_{12}+D_{23}$ 与 $[h_{12}+h_{23},[h_{12},h_{23}]]$ 求迹，消去任意 $K_{23}-K_{12}$ 且得 $32ca\|u\|^4\|v\|^2\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "isingLongitudinal"
 boundary = "periodic"
