@@ -37,6 +37,7 @@ def scope(changed, tools=(), library=()):
     made.base = "base"
     made.work = Path("catalog/lean_reviews")
     made.registrations = [*CHAIN, CRITERION]
+    made.stated = {}
     made.changed = dict(changed)
     made.tools = list(tools)
     made.tests = [p for p in made.changed if p.startswith(replay_changed_reviews.TESTS)]
@@ -296,6 +297,28 @@ class PageTests(unittest.TestCase):
                 self.assertEqual(self.reached("models", edit), expected)
         edit = lambda s: s.replace("states the condition", "is the condition")
         self.assertEqual(self.reached("criteria", edit), [CRITERION])
+
+    def test_a_row_stated_on_the_operators_is_read_with_the_shared_hamiltonian(self):
+        """The reading of such a subdomain follows the text of「Hamiltonian」that every
+        boundary shares. The reading of another subdomain holds nothing of that section."""
+        shared = lambda s: s.replace("is the Pauli operator", "is the third Pauli operator")
+        one = lambda s: s.replace("N-2$.", "N-2$ alone.")
+
+        def read(source, stated):
+            with patch.object(lean_review_versions, "published_pilot", return_value=None):
+                found = replay_changed_reviews.readings(
+                    "demo_chain", "models", CHAIN, Path(REPORTS), source, stated
+                )[1]
+            return found[NONZERO]
+
+        registered = {NONZERO: ("Hamiltonian",)}
+        for edit in (shared, one):
+            self.assertNotEqual(edit(MODEL_DOC), MODEL_DOC)
+            self.assertEqual(read(edit(MODEL_DOC), {}), read(MODEL_DOC, {}))
+        self.assertNotIn("Hamiltonian", read(MODEL_DOC, {}))
+        self.assertIn("Pauli operator", read(MODEL_DOC, registered)["Hamiltonian"])
+        self.assertNotEqual(read(shared(MODEL_DOC), registered), read(MODEL_DOC, registered))
+        self.assertEqual(read(one(MODEL_DOC), registered), read(MODEL_DOC, registered))
 
     def test_a_section_of_the_upstream_review_reaches_every_review_of_the_entry(self):
         cases = {

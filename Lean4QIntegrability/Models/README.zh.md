@@ -49,6 +49,18 @@ def evenFieldSizes : Set ℕ :=
 
 谓词在 `[conditions]` 下登记，尺寸集合在 `[sizes]` 下用同一个子域 ID 登记。这个参数域上的预期结果和特化于是陈述在 `Model.restrictSizes M S` 上，其中 `M` 是登记的边界声明，`S` 是这个尺寸集合：每种边界的链族只取落在集合内的尺寸，Hamiltonian 不变。不要为这样的参数域另写一个 `Model` 声明。一个尺寸集合对模型的每种边界都适用。在模型文档中，把这项限制写在子域表该行的「精确条件」一格里，尺寸集合的说明写在 `### Parameter subdomains` 之下并点名这个参数域。这段说明只写集合是什么、这个参数域上的命题涵盖哪些链长，不写命题怎样陈述。审核这个参数域的会话只看到谓词、尺寸集合和它们的依赖，关于 `Model.restrictSizes` 或受限链族的句子在那里无法确认，会转给领域审核者。尺寸集合由这个参数域的回执复核，见 [Lean 表述复核流程](../../tasks/lean_review/README.md)的「参数域用例」。
 
+**借算符陈述的参数域。** 子域表的一行是对参数的条件。审核谓词的会话只读这一行和「Parameters and subdomains」一节，用 `Parameters` 的字段、逻辑和算术把这一行写成 Lean 项。一行若借「Hamiltonian」一节定义的对象陈述，例如要求某个投影算符与单格点势对易，就无法从这些材料写出。这样的参数域要在登记文件中加一个 `[sections]` 表，键是子域 ID。
+
+```toml
+[conditions]
+commonProjector = "DemoChain.commonProjector"
+
+[sections]
+commonProjector = ["Hamiltonian"]
+```
+
+这个参数域的复核于是还读「Hamiltonian」一节中各边界共用的文字，以及这些文字引用的目录条目。边界小节和设置表的「Boundary」「Allowed sizes」两行不在其内。会话可以使用谓词背后的 `Core/` 声明和 Mathlib 的矩阵代数。它看不到模型的声明，每个算符都按文档的定义写出，所以谓词可以使用模型的任何辅助定义。回执绑定会话读过的文字。因此改动「Hamiltonian」一节的共用文字会使它过期，改动某个边界小节不会。只为需要的行登记这一节。能登记的章节只有 `"Hamiltonian"`。见 [Lean 表述复核流程](../../tasks/lean_review/README.md)的「借算符陈述的子域」。
+
 **常用引理。** 判据的适用范围通常要求自伴性和作用范围。把它们作为模型的定理一并证明，后面每条预期结果都能直接引用。这些证明用到的引理放在模型旁边。多个模型共用的引理可以提议收录到 `Knowledge/`，在 PR 中说明。CI 的 `knowledge` 任务在维护者签批新增声明之前不会通过。[向 Knowledge 收录声明](../Knowledge/README.md)
 
 **对照自然语言表述核对。** 用模型文档的「测试用例」检查 Lean 表述的符号、归一化和边界计数。

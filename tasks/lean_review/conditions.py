@@ -1,8 +1,14 @@
 """Review one registered subdomain predicate against its row of the model specification.
 
 A predicate has a receipt of its own. It binds the row of its subdomain, the notes that
-name it and the constants the predicate elaborates to, and nothing of the Hamiltonian or
-of the other predicates. Adding a subdomain therefore leaves every other report valid.
+name it and the constants the predicate elaborates to, and nothing of the other
+predicates. Adding a subdomain therefore leaves every other report valid.
+
+A row is a condition on the parameters, and by default it is written with them alone.
+The receipt then binds nothing of the Hamiltonian. A row can instead be written with
+what the section「Hamiltonian」defines, such as the single-site operators. The model then
+registers that section for the subdomain, see `stated_in`, and the receipt reads and
+binds the text of it that every boundary shares.
 
 One session writes the predicate from the row before it sees the definition. The kernel
 proves the registered predicate equivalent to that reference, and the same session then
@@ -25,6 +31,7 @@ from model_review.evaluate import require
 from model_review.packet import digest
 from model_review.signatures import authenticated
 from model_review.storage import read
+from review_catalogs import catalog_text
 
 from . import registry, units
 from .checks import (
@@ -37,6 +44,7 @@ from .checks import (
 )
 from .evidence import upstream
 from .packet import (
+    HAMILTONIAN,
     HERE,
     PREFIX,
     ROOT,
@@ -49,15 +57,20 @@ from .packet import (
     mapping,
     review_sections,
     section_text,
+    shared_text,
     specification_binding,
     subdomain_sections,
 )
-from .pipeline import Pilot, fingerprint
+from .pipeline import Pilot, core_vocabulary, fingerprint
 
 FORMAT = "lean-condition-v2"
 FOLDER = "conditions"
 CHECKS = ("condition", "sizes", "lean_crosswalk")
 STATUSES = ("match", "mismatch", "extension", "unclear")
+# The table of a model mapping that names, for a subdomain, the sections its row is
+# stated in besides the parameters, and the sections that it may name.
+STATED = "sections"
+READABLE = (HAMILTONIAN,)
 OPENING = "fun (p : Parameters) =>"
 SIZES_OPENING = "fun (N : ℕ) =>"
 # The tools that issue and replay a predicate receipt. A boundary report binds the others.
@@ -129,9 +142,67 @@ def policy(name, key):
     return dict(sorted(found.items()))
 
 
+def stated_in(name, key):
+    """The sections that the row of a subdomain is stated in besides the parameters.
+
+    The mapping of a model holds a `[sections]` table from subdomain ID to a list of
+    section titles. A subdomain without a row there is stated with the parameters
+    alone, and its receipt reads nothing else. The only section a row can be stated
+    in is「Hamiltonian」, which defines the single-site operators.
+    """
+    spec = mapping(name)
+    table = spec.get(STATED, {})
+    where = f"catalog/models/{name}.toml"
+    require(
+        isinstance(table, dict)
+        and all(
+            isinstance(titles, list)
+            and titles
+            and all(isinstance(title, str) for title in titles)
+            and len(set(titles)) == len(titles)
+            for titles in table.values()
+        ),
+        f"`[{STATED}]` of {where} gives each subdomain a list of section titles "
+        f'without repetition, as in `subdomain = ["{HAMILTONIAN}"]`',
+    )
+    extra = sorted(set(table) - set(spec.get("conditions", {})))
+    require(
+        not extra,
+        f"`[{STATED}]` of {where} names {', '.join(extra)}, and `[conditions]` "
+        "registers no predicate for it. The table belongs to registered subdomains",
+    )
+    unknown = sorted({title for titles in table.values() for title in titles} - set(READABLE))
+    require(
+        not unknown,
+        f"`[{STATED}]` of {where} names {', '.join(unknown)}. The row of a subdomain "
+        f"can be stated in {', '.join(READABLE)} alone",
+    )
+    return tuple(title for title in READABLE if title in table.get(key, ()))
+
+
+def reading(blocks, key, stated=()):
+    """What the review of one predicate reads of the review sections of its model.
+
+    Its row, the parameters and its notes. Of each section the row is stated in, the
+    text that every boundary shares: a subdomain holds on each boundary, and what the
+    specification writes for one boundary is read by the report of that boundary.
+    """
+    found = subdomain_sections(blocks, key)
+    if not stated:
+        return found
+    shared = shared_text(blocks)
+    missing = [title for title in stated if title not in shared]
+    require(
+        not missing,
+        f"The row of {key} is stated in {', '.join(missing)}, and the specification "
+        "has no such section",
+    )
+    return {**{title: shared[title] for title in stated}, **found}
+
+
 def sections(name, key):
     source = (ROOT / document_path(name)).read_text()
-    return subdomain_sections(review_sections(name, source), key)
+    return reading(review_sections(name, source), key, stated_in(name, key))
 
 
 def size_set(name, key):
@@ -174,6 +245,22 @@ def structure(name, graph):
     }
 
 
+def vocabulary(name, text, graph):
+    """What the author of a row that is stated beyond the parameters may write with.
+
+    The Core declarations behind the predicate, each with its type, and the catalog
+    entries that the text cites. The declarations of the model stay unseen: the author
+    writes each operator out from the specification.
+    """
+    return {
+        "core_vocabulary": core_vocabulary(graph),
+        "catalogs": {
+            path: catalog_text(ROOT, section_text(text), path)
+            for path in specification_binding(name, text)["catalogs"]
+        },
+    }
+
+
 def reference_prompt(name, key, graph):
     # The notes describe the implementation and are withheld until the reveal.
     text = {k: v for k, v in sections(name, key).items() if k != "Lean notes"}
@@ -183,6 +270,8 @@ def reference_prompt(name, key, graph):
         "structure": structure(name, graph),
         "parameter_fields": dict(registry.settings(name).FIELDS),
     }
+    if stated_in(name, key):
+        material |= vocabulary(name, text, graph)
     return (
         (HERE / "condition-reference.md").read_text()
         + "\n"
