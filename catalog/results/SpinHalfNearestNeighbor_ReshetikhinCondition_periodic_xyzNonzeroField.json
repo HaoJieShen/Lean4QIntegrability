@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_xyzNonzeroField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "ea7d101544eb62fa0e8adfb046036137a91d162380b656553a6fb44f720c49b4",
+  "proof_sha256": "b1318cb97dfb396ffdd944348cc51da7a3ae8a92d7367498359a3feb55e3f1ba",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 469.27,
+  "boundary": "periodic",
+  "condition": "xyzNonzeroField",
+  "criterion": "ReshetikhinCondition",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition.periodic.xyzNonzeroField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.Nonintegrable",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicXYZNonzeroFieldReshetikhin",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

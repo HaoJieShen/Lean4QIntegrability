@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_rankTwoDifferentKernels",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "14c4141f87394d926152911f0837793d4b00d530860ae19563688ab5b07def1d",
+  "proof_sha256": "683a6b667b6a317a58965c8ed4ac2a39935f46efb0ad2376bca94e57f9010dfb",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 472.07,
+  "boundary": "periodic",
+  "condition": "rankTwoDifferentKernels",
+  "criterion": "ReshetikhinCondition",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition.periodic.rankTwoDifferentKernels",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.Nonintegrable",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicRankTwoDifferentKernelsReshetikhin",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
