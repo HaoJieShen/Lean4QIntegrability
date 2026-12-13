@@ -9,3 +9,6 @@ periodic = "SpinOneNearestNeighbor.periodic"
 [conditions]
 freeSpins = "SpinOneNearestNeighbor.freeSpins"
 rankOneCommonProjector = "SpinOneNearestNeighbor.rankOneCommonProjector"
+
+[sections]
+rankOneCommonProjector = ["Hamiltonian"]
