@@ -1,0 +1,37 @@
+{
+  "target": "SpinHalfNearestNeighbor_ParametrizedReshetikhinCondition_periodic_xyNormalField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "b822157e56b77c8b9e553c04bf0ce3150f97f46d9747cf32a067f1e8894077c8",
+  "proof_sha256": "694bfd746f71974d2d5d9fd2c1511e30e85c859ced31947b2c703fa2e1946aac",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 478.31,
+  "boundary": "periodic",
+  "condition": "xyNormalField",
+  "criterion": "ParametrizedReshetikhinCondition",
+  "derived": {
+    "from": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_xyNormalField",
+    "relation": "ReshetikhinConditionImpliesParametrizedReshetikhinCondition_periodic"
+  },
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition",
+  "scientific_status": null,
+  "statement": "Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition.periodic.xyNormalField",
+  "proof_module": [
+    "Lean4QIntegrability.Core.Catalog.Relation",
+    "Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.Periodic",
+    "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinCondition.SymmetricNormal"
+  ],
+  "proof": "Claim.imply (Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinCondition.periodicXYNormalField) (Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

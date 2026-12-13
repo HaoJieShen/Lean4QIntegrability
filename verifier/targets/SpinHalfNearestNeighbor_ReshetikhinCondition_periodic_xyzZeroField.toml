@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinCondition.SymmetricNormal"
+proof = "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinCondition.periodicXYZZeroField"

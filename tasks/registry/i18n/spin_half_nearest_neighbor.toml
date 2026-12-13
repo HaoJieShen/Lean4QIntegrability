@@ -278,6 +278,14 @@ zh = "eaed83ba88a49e93d9afc31b3476a1a0cd12cae90569cd7366885fd2163ee185"
 en = "c75a408a077459ab7692b697be547f5137b5f6e16df6211a73030b6e77ebb12e"
 zh = "06366995de679c715085c7eeea651206211f14aadcfa5de59a91e2c9891c1864"
 
+["SpinHalfNearestNeighbor/periodic/xyzZeroField/ReshetikhinCondition/summary"]
+en = "00873e1065ae60401220af092bdc6a27715a8a6d31968bedcb6f834b55069f1a"
+zh = "87ad6592202fafe71143049942a33082c63d89c0cf91eea644237adaba3e0ed3"
+
+["SpinHalfNearestNeighbor/periodic/xyNormalField/ReshetikhinCondition/summary"]
+en = "1f635d689e10f62e7b988a5eb816af69a79052ca958946fe61f04d8afa2231dd"
+zh = "93b9f071fd67028480aba7788ae44a235c8d5e23f47ac270457cd83088f6c73d"
+
 ["SpinHalfNearestNeighbor/periodic/isingLongitudinal/GeneralizedReshetikhinCondition/summary"]
 en = "d5ab8ca28559f3ebd98997b86944a6466af901e32ca0a84d5e74160594c9bf50"
 zh = "e7e3abccddfae9dfe16228eae7b00286a810386a02095b19692ab80afe7b5d9d"

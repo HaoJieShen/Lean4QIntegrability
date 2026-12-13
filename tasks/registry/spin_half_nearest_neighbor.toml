@@ -574,6 +574,26 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyzZeroField"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'At zero field, the symmetric exchange bond density $h=\sum_{\alpha,\beta}J_{\alpha\beta}\sigma^\alpha\otimes\sigma^\beta$ generates the periodic Hamiltonian for every $N\ge2$ and satisfies $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ with $K$ given by $4(\operatorname{tr}(J^2)J-J^3)$.'
+summary_zh = '在零场下，对称交换键密度 $h=\sum_{\alpha,\beta}J_{\alpha\beta}\sigma^\alpha\otimes\sigma^\beta$ 对任意 $N\ge2$ 生成周期哈密顿量，并以 $4(\operatorname{tr}(J^2)J-J^3)$ 对应的 $K$ 满足 $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Splitting the normal field symmetrically across each bond gives the Hermitian generating density $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ for every $N\ge2$. Since $J$ is symmetric and $J\mathbf b=0$, $h$ satisfies $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ with a coordinate-free polynomial two-site witness $K$.'
+summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N\ge2$ 均生成周期哈密顿量的自伴键密度 $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ 。由于 $J$ 对称且 $J\mathbf b=0$ ， $h$ 在无坐标多项式两格点见证 $K$ 下满足 $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "isingLongitudinal"
 boundary = "periodic"
