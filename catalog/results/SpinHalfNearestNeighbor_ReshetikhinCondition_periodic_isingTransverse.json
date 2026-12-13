@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_isingTransverse",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "585592f3cca0b1882b04529c0dba90312d8bb86262fa8a1266141fea480ee790",
+  "proof_sha256": "777cd436c8084e75c81a8af3eb90b4c854fa8290d4dc07542e044c9630c903bc",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 237.58,
+  "boundary": "periodic",
+  "condition": "isingTransverse",
+  "criterion": "ReshetikhinCondition",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition.periodic.isingTransverse",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.IsingTransverse",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicIsingTransverseReshetikhin",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

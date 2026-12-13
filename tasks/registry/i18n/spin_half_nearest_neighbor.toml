@@ -310,6 +310,10 @@ zh = "87ad6592202fafe71143049942a33082c63d89c0cf91eea644237adaba3e0ed3"
 en = "1f635d689e10f62e7b988a5eb816af69a79052ca958946fe61f04d8afa2231dd"
 zh = "93b9f071fd67028480aba7788ae44a235c8d5e23f47ac270457cd83088f6c73d"
 
+["SpinHalfNearestNeighbor/periodic/isingTransverse/ReshetikhinCondition/summary"]
+en = "ebaffc03f399baa392ad3136a48ff419dfdb986b11816dbbe4905e5be6ab03ee"
+zh = "71e11713e402d4c8bae2cc855578119bf364fc9914f9546a82b5e787b4632a90"
+
 ["SpinHalfNearestNeighbor/periodic/isingLongitudinal/GeneralizedReshetikhinCondition/summary"]
 en = "d5ab8ca28559f3ebd98997b86944a6466af901e32ca0a84d5e74160594c9bf50"
 zh = "e7e3abccddfae9dfe16228eae7b00286a810386a02095b19692ab80afe7b5d9d"

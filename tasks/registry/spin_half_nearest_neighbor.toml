@@ -654,6 +654,16 @@ summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "isingTransverse"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Factor the symmetric rank-one exchange as $J = c u u^{\mathsf T}$ with $u \cdot b = 0$, and split the transverse field symmetrically across each bond as $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$, where $S = u \cdot \sigma$ and $F = b \cdot \sigma$. Since $SF = -FS$, the ordered double commutator telescopes with witness $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$.'
+summary_zh = '将对称秩一交换分解为 $J = c u u^{\mathsf T}$（满足 $u \cdot b = 0$），并将均匀横场对称分摊到键两端取 $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$，其中 $S = u \cdot \sigma$、$F = b \cdot \sigma$。由 $SF = -FS$，双重对易子满足伸缩恒等式，见证为 $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "isingLongitudinal"
 boundary = "periodic"
