@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_HokkyoNonintegrability_periodic_xxx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "9f37696d596d8ef5e2d0de585a18ee522742c6ec580c30a0a69e790cbf5316ce",
+  "proof_sha256": "7400ba69c5ce443977db4bdcfa328e8436c2e0b6e6747bbb03d821839129a092",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 307.54,
+  "boundary": "periodic",
+  "condition": "xxx",
+  "criterion": "HokkyoNonintegrability",
+  "expectation": "fails",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.HokkyoNonintegrability",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.HokkyoNonintegrability.periodic.xxx",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.HokkyoNonintegrability.XXX",
+  "proof": "Lean4QIntegrability.Results.XXZ.HokkyoNonintegrability.periodicXXX",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

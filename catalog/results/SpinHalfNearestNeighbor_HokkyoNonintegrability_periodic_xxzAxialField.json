@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_HokkyoNonintegrability_periodic_xxzAxialField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "fc685db0f489545033603213702490a846eaa76368843dbee49af367909fa99d",
+  "proof_sha256": "b76739971df258f734302ab9204a22301acbf674ab1b2b15e9f839ffe6e82704",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 504.99,
+  "boundary": "periodic",
+  "condition": "xxzAxialField",
+  "criterion": "HokkyoNonintegrability",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.HokkyoNonintegrability",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.HokkyoNonintegrability.periodic.xxzAxialField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.HokkyoNonintegrability.FullRankFails",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.HokkyoNonintegrability.periodicXXZAxialField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

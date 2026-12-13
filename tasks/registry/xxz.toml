@@ -108,6 +108,16 @@ summary = 'For every real $\Delta$, use the spin-half hierarchy at $J=\operatorn
 summary_zh = '对任意实数 $\Delta$，取 $J=\operatorname{diag}(1,1,\Delta)$、零场的自旋 1/2 链的守恒量层级。两模型的哈密顿量在 $N\ge2$ 时相等。确切范围为三的守恒量排除了分类中无高阶守恒量的分支。$N=1$ 时没有达到阈值的层级指标。'
 scientific_status = "explicit_witness"
 
+[[task]]
+model = "XXZ"
+criterion = "HokkyoNonintegrability"
+condition = "xxx"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'At zero field and $\Delta=1$, the periodic XXZ Hamiltonian agrees from $N\ge2$ with the isotropic spin-half chain $J=I$, $\mathbf b=0$, so the standard bond density satisfies endpoint injectivity and strict two-local uniqueness (and the one-site ring is trivially translation-invariant). Because the zero-field XXZ chain admits local conserved quantities beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion.'
+summary_zh = '在零场且 $\Delta=1$ 处，周期 XXZ 哈密顿量从 $N\ge2$ 起与各向同性自旋 1/2 链 $J=I$、$\mathbf b=0$ 一致，因而标准键密度满足端点单射性与严格两格点唯一性（单格点环也平凡满足平移不变性）。由于零场 XXZ 链存在超出相互作用范围的局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可否定该判据。'
+
 [[specialization]]
 model = "XXZ"
 condition = "zeroFieldEasyPlane"
