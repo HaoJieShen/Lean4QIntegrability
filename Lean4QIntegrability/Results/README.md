@@ -34,7 +34,7 @@ A registered relation also has a generated proposition, listed in the “Relatio
 | --- | --- | --- |
 | Specialization of models | `Model.Specializes`, with three obligations: the special subdomain is nonempty, the parameter map sends the special subdomain into the general subdomain, and the chain families at the two ends are equal on the special subdomain | `Lean4QIntegrability/Results/<Model>/Specializations.lean`, where the model is the one at the special end |
 | Implication or exclusion of criteria | `Criterion.Implies` or `Criterion.Excludes`, one per boundary | `Lean4QIntegrability/Results/Relations/<id>/` |
-| Cover of a subdomain of a model by criteria | `Criterion.Covers`, one per listed boundary | `Lean4QIntegrability/Results/Relations/<id>/` |
+| Cover of a subdomain of a model by criteria | `Criterion.Covers`, one per listed boundary, with two obligations: the subdomain is nonempty, and every chain family of the subdomain is in the scope of at least one of the criteria and satisfies it | `Lean4QIntegrability/Results/Relations/<id>/` |
 
 A specialization whose two ends are the same model is proved with `Model.Specializes.of_subset` from the nonemptiness of the subdomain and the inclusion of subdomains.
 

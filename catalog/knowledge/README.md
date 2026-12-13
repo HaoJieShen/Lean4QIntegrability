@@ -113,7 +113,7 @@ boundaries = ["<boundary ID>"]
 
 `covers` does not take `from`, `to`, `extra_hypotheses` or `[relation.hypotheses]`.
 
-**Meaning.** Write $C_1,\dots,C_n$ for the criteria. For the chain family $H$ that the model gives at each parameter of the subdomain, there is some $i$ such that $H$ is in the scope of $C_i$ and satisfies the condition of $C_i$. A criterion that does not apply does not count, so a cover fails where no criterion applies.
+**Meaning.** Write $C_1,\dots,C_n$ for the criteria. The subdomain is nonempty, and for the chain family $H$ that the model gives at each parameter of the subdomain, there is some $i$ such that $H$ is in the scope of $C_i$ and satisfies the condition of $C_i$. A criterion that does not apply does not count, so a cover fails where no criterion applies. Like `holds` and `fails`, a cover does not hold on an empty subdomain.
 
 **The domain is a registered subdomain.** `[relation.domain]` has no default: a cover without a domain would assert that every chain family satisfies one of the criteria. The domain is not written as a hypothesis predicate. It only refers to a subdomain that the model document already has. When a new domain is needed, first add a row to the subdomain table of the model document. [Model guide](../models/README.md) The boundaries are listed one by one, and the generator writes no proposition on a boundary that is not listed. Register only one cover for the same criteria on the same subdomain, with all its boundaries in one list. Subdomains of different sizes can each have a cover.
 

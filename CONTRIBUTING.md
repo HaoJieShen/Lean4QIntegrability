@@ -15,7 +15,7 @@ Each kind of contribution has its own guide, kept in the directory it applies to
 | A relation between criteria (`implies`, `excludes`, `covers`) | A document in the knowledge base and a `[relation]` table in the TOML file beside it | [Relations between criteria](catalog/knowledge/README.md#relations-between-criteria) |
 | A proof | Lean source that compiles and an entry in the verification targets | [Submit a proof](Lean4QIntegrability/Results/README.md) |
 
-The witness or the argument behind an expected result is written in the `summary` of its entry. The [knowledge base](catalog/knowledge/README.md) collects theorems that stand on their own: lemmas, reusable witnesses and theorems outside these three kinds of relation. It gains an entry only when a maintainer decides to admit it, so propose one in an issue or in your PR.
+The witness or the argument behind an expected result is written in the `summary` of its entry. The [knowledge base](catalog/knowledge/README.md) collects theorems that stand on their own: lemmas, reusable witnesses and theorems outside these four kinds of relation. It gains an entry only when a maintainer decides to admit it, so propose one in an issue or in your PR.
 
 The contributions form a pipeline, and a different person can take each step.
 

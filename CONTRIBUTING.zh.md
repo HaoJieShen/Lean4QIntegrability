@@ -15,7 +15,7 @@
 | 判据之间的关系（`implies`、`excludes`、`covers`） | 知识库中的一份文档，和文档旁 TOML 中的 `[relation]` 表 | [判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系) |
 | 证明 | 可编译的 Lean 源码和验收目标中的入口 | [提交证明](Lean4QIntegrability/Results/README.zh.md) |
 
-预期结果背后的见证或论证写在该条目的 `summary` 里。[知识库](catalog/knowledge/README.zh.md)收录独立成立的定理：引理、可复用的见证和不属于以上三种关系的定理。它只在维护者决定收录时增加条目，想提议收录时在 Issue 或 PR 中说明。
+预期结果背后的见证或论证写在该条目的 `summary` 里。[知识库](catalog/knowledge/README.zh.md)收录独立成立的定理：引理、可复用的见证和不属于以上四种关系的定理。它只在维护者决定收录时增加条目，想提议收录时在 Issue 或 PR 中说明。
 
 这些贡献前后相接，每一步都可以由不同的人完成。
 

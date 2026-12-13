@@ -98,8 +98,9 @@ def _identifiers(value, least):
     return (
         isinstance(value, list)
         and len(value) >= least
-        and len(set(value)) == len(value)
+        # Checked before the comparison below: a list or a table is not hashable.
         and all(isinstance(item, str) and IDENT.fullmatch(item) for item in value)
+        and len(set(value)) == len(value)
     )
 
 

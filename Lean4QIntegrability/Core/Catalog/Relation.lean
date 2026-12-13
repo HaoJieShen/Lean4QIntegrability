@@ -59,9 +59,11 @@ def Model.range (M : Model S) (P : M.Param → Prop) : S → Prop :=
   fun H => ∃ θ, P θ ∧ M.family θ = H
 
 /-- Every system of `domain` is in the scope of at least one of the criteria and
-satisfies it. A criterion whose scope does not contain the system does not count. -/
-def Criterion.Covers (criteria : List (Criterion S)) (domain : S → Prop) : Prop :=
-  ∀ H, domain H → ∃ C ∈ criteria, C.applicable H ∧ C.property H
+satisfies it. A criterion whose scope does not contain the system does not count.
+Like `Claim`, it includes non-vacuity of the domain. -/
+structure Criterion.Covers (criteria : List (Criterion S)) (domain : S → Prop) : Prop where
+  nonempty : ∃ H, domain H
+  covered : ∀ H, domain H → ∃ C ∈ criteria, C.applicable H ∧ C.property H
 
 theorem Criterion.Excludes.symm {A B : Criterion S} {hyp}
     (relation : A.Excludes B hyp) : B.Excludes A hyp :=

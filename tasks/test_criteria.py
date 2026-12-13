@@ -1142,6 +1142,10 @@ class RelationTests(unittest.TestCase):
             COVER.replace('["C", "D"]', '["D", "C"]'),
             COVER.replace('["C", "D"]', '["C"]'),
             COVER.replace('boundaries = ["periodic"]', "boundaries = []"),
+            # An entry that is not a string is left out like any other malformed one.
+            COVER.replace('["C", "D"]', '[["C"], ["D"]]'),
+            COVER.replace('["C", "D"]', '[{ id = "C" }, { id = "D" }]'),
+            COVER.replace('boundaries = ["periodic"]', 'boundaries = [["periodic"]]'),
             COVER.split("\n[relation.domain]")[0],
             COVER.replace("criteria =", "extra_hypotheses = false\ncriteria ="),
         ):
