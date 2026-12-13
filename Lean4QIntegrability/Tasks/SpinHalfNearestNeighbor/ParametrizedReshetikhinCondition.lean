@@ -16,6 +16,9 @@ nonrec abbrev chiralFullRankAxial : Prop :=
 nonrec abbrev chiralFullRankNonaxial : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
 
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralPlanarNormalField
+
 nonrec abbrev chiralRankOneInPlaneField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
 

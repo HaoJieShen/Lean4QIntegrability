@@ -525,3 +525,7 @@ zh = "edf0392f6b6cd78f4041e3a1c3587757bac4800d84e80139463ccd23316eaa09"
 ["SpinHalfNearestNeighbor/periodic/chiralRankTwoInPlaneField/HokkyoNonintegrability/summary"]
 en = "3d09a320565bff01231b84833ee5f21d1c491de00f2fa5317599381721034c06"
 zh = "e49e1da7eb542e5fdaa20ef01d8f44f042aca53c19fa62780185977851692ce4"
+
+["SpinHalfNearestNeighbor/periodic/chiralPlanarNormalField/ParametrizedReshetikhinCondition/summary"]
+en = "80fbaf1abccf59e92b46021d0fa51d6b004cb142b253e3c483a57aea6128ba50"
+zh = "c4c99f3612cec76b509c0224b07e1f0aab6842243421452d99e018f5914a3071"
