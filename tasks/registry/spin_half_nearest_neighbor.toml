@@ -615,6 +615,26 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ThreeLocalConservedQuantity"
+condition = "isingLongitudinal"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Factoring the symmetric rank-one exchange as $J=c\mathbf u\mathbf u^{\mathsf T}$ ($c\ne0$, $\mathbf u\ne0$) with $\mathbf b=t\mathbf u$ gives a nonzero strict two-site interaction $c(S\otimes S)$ ($S=\mathbf u\cdot\boldsymbol\sigma$). On every ring of length $N\ge6$, the three-site product $S_0S_1S_2$ is a Hermitian local conserved quantity of exact range three.'
+summary_zh = '将对称秩一交换分解为 $J=c\mathbf u\mathbf u^{\mathsf T}$ （ $c\ne0$ ， $\mathbf u\ne0$ ）且 $\mathbf b=t\mathbf u$ ，即得非零严格两格点相互作用 $c(S\otimes S)$ （ $S=\mathbf u\cdot\boldsymbol\sigma$ ）。在每条链长 $N\ge6$ 的环上，三格点乘积 $S_0S_1S_2$ 是确切范围为三的自伴局域守恒量。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
+condition = "isingTransverse"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Factoring the symmetric rank-one exchange as $J=c\mathbf u\mathbf u^{\mathsf T}$ ($c\ne0$, $\mathbf u\ne0$) gives a nonzero strict two-site interaction independent of the transverse field. On every ring of length $N\ge6$, the first Majorana-bilinear charge of order two in the transverse-field hierarchy provides a Hermitian local conserved quantity of exact range three.'
+summary_zh = '将对称秩一交换分解为 $J=c\mathbf u\mathbf u^{\mathsf T}$ （ $c\ne0$ ， $\mathbf u\ne0$ ），即得与横向场无关的非零严格两格点相互作用。在每条链长 $N\ge6$ 的环上，横场层级中二阶 Majorana 双线性守恒量给出确切范围为三的自伴局域守恒量。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
 condition = "isingMixed"
 boundary = "periodic"
 expectation = "fails"

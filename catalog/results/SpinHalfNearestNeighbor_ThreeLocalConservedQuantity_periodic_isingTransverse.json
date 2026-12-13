@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ThreeLocalConservedQuantity_periodic_isingTransverse",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "d885cd6ab84ea620b9bd86048a808fbf79775fe6c568ef1ac88aa49e9176dc9b",
+  "proof_sha256": "20e8b44f8cfa5f01bf461c7691173198d036bbbbb332a1bc3c8fe2854ee3a0d7",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 298.4,
+  "boundary": "periodic",
+  "condition": "isingTransverse",
+  "criterion": "ThreeLocalConservedQuantity",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity.periodic.isingTransverse",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity.Ising",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity.periodicIsingTransverse",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -23,8 +23,14 @@ nonrec abbrev chiralRankTwoInPlaneField : Prop :=
 nonrec abbrev freeSpins : Prop :=
   NotApplicableClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.freeSpins
 
+nonrec abbrev isingLongitudinal : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingLongitudinal
+
 nonrec abbrev isingMixed : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingMixed
+
+nonrec abbrev isingTransverse : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingTransverse
 
 nonrec abbrev rankTwoDifferentKernels : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels

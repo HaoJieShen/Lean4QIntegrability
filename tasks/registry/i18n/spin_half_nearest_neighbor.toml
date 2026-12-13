@@ -294,6 +294,14 @@ zh = "96199e3d59176080a97e0a8562f6f1f569172f701ae3d5e6dd1ac9b093ad9137"
 en = "fdaa0941ebae077a073601dd69afad7c689640d025e5b6edde55752cefcc6bc9"
 zh = "9588e7b51bd99c837850fd0213d03cc8b726780440e943bd59d917099a1d4a90"
 
+["SpinHalfNearestNeighbor/periodic/isingLongitudinal/ThreeLocalConservedQuantity/summary"]
+en = "be05f51617fff15c6b1dbf2991b6f393d82c652ffa7c7eb5f185e3ad0bb48f73"
+zh = "3396a2ec773653758ad9211e8b3d229a78436e865b4bdfc00693045965ac6e90"
+
+["SpinHalfNearestNeighbor/periodic/isingTransverse/ThreeLocalConservedQuantity/summary"]
+en = "bcc8163303f59cf92dc68231a64d273df1c69fea73076d98aa45af0a9827eb26"
+zh = "fa922a9ea125859a949b0a1a84c8bb765ddd30ea268d9a355bb7e450fdc340bd"
+
 ["SpinHalfNearestNeighbor/periodic/isingMixed/ThreeLocalConservedQuantity/summary"]
 en = "7d1ab8bcc5a2cddfc0856c5aaf6fe030dd63f8105995e512e82e2469a4c99159"
 zh = "b146458818e355ae9a03de5aa857e7f68c4904f33a745ecafeae759694f47cba"
