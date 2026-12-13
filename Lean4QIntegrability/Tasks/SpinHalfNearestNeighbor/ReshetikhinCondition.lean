@@ -16,6 +16,9 @@ nonrec abbrev freeSpins : Prop :=
 nonrec abbrev isingLongitudinal : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ReshetikhinCondition.criterion SpinHalfNearestNeighbor.isingLongitudinal
 
+nonrec abbrev isingTransverse : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ReshetikhinCondition.criterion SpinHalfNearestNeighbor.isingTransverse
+
 nonrec abbrev xyNormalField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyNormalField
 
