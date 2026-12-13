@@ -1,0 +1,37 @@
+{
+  "target": "SpinHalfNearestNeighbor_ThreeLocalConservedQuantity_periodic_chiralPlanarNormalField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "0636fdcd4baef04609b4d569b01c36fa83e0631e023d0b55c3d255eff0b01a7e",
+  "proof_sha256": "a701c8b830bd978a9872ad4a7f31fd7b37b258b9f08c8c1228c3943b5a452298",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 311.68,
+  "boundary": "periodic",
+  "condition": "chiralPlanarNormalField",
+  "criterion": "ThreeLocalConservedQuantity",
+  "derived": {
+    "from": "SpinHalfNearestNeighbor_GeneralizedReshetikhinCondition_periodic_chiralPlanarNormalField",
+    "relation": "GeneralizedReshetikhinConditionImpliesThreeLocalConservedQuantity_periodic"
+  },
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity",
+  "scientific_status": null,
+  "statement": "Tasks.SpinHalfNearestNeighbor.ThreeLocalConservedQuantity.periodic.chiralPlanarNormalField",
+  "proof_module": [
+    "Lean4QIntegrability.Core.Catalog.Relation",
+    "Lean4QIntegrability.Results.Relations.GeneralizedReshetikhinConditionImpliesThreeLocalConservedQuantity.Basic",
+    "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition.ChiralPlanar"
+  ],
+  "proof": "Claim.imply (Lean4QIntegrability.Results.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition.periodicChiralPlanarNormalField) (Lean4QIntegrability.Results.Relations.GeneralizedReshetikhinConditionImpliesThreeLocalConservedQuantity.periodic) (fun _ _ => trivial)",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

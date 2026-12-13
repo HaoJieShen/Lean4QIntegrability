@@ -11,8 +11,14 @@ namespace Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ThreeLocalConservedQ
 
 namespace periodic
 
+nonrec abbrev chiralFullRankAxial : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.chiralFullRankAxial
+
 nonrec abbrev chiralFullRankNonaxial : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
+
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.chiralPlanarNormalField
 
 nonrec abbrev chiralRankOneInPlaneField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
@@ -23,11 +29,23 @@ nonrec abbrev chiralRankTwoInPlaneField : Prop :=
 nonrec abbrev freeSpins : Prop :=
   NotApplicableClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.freeSpins
 
+nonrec abbrev isingLongitudinal : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingLongitudinal
+
 nonrec abbrev isingMixed : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingMixed
 
+nonrec abbrev isingTransverse : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.isingTransverse
+
 nonrec abbrev rankTwoDifferentKernels : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels
+
+nonrec abbrev xxx : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xxx
+
+nonrec abbrev xxzAxialField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xxzAxialField
 
 nonrec abbrev xxzOffAxisField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xxzOffAxisField
@@ -35,8 +53,14 @@ nonrec abbrev xxzOffAxisField : Prop :=
 nonrec abbrev xyInPlaneComponent : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xyInPlaneComponent
 
+nonrec abbrev xyNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xyNormalField
+
 nonrec abbrev xyzNonzeroField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xyzNonzeroField
+
+nonrec abbrev xyzZeroField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ThreeLocalConservedQuantity.criterion SpinHalfNearestNeighbor.xyzZeroField
 
 end periodic
 

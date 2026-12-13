@@ -475,6 +475,66 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'The unique strict two-site projection of every generating bond density $h$ is the isotropic exchange $u = a(X\otimes X + Y\otimes Y + Z\otimes Z)$ ($a\ne0$). Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with both the exchange and any uniform field and has $X_0Z_1Y_2$ coefficient $-2a^2\ne0$, so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影均为各向同性交换项 $u = a(X\otimes X + Y\otimes Y + Z\otimes Z)$ （ $a\ne0$ ）。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 同时与交换项和任意均匀场对易，且其 $X_0Z_1Y_2$ 系数为 $-2a^2\ne0$ ，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the symmetric exchange by the Reshetikhin identity and with the axial field since its torque vanishes, while $\det J\ne0$ gives a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 由 Reshetikhin 恒等式与对称交换项对易、由零转矩与轴向场对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，从而 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xyzZeroField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the zero-field Hamiltonian by the symmetric Reshetikhin identity, and $\det J\ne0$ ensures a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 由对称 Reshetikhin 恒等式与零场哈密顿量对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the symmetric exchange and with the normal field ($J\mathbf{b}=0$) by adjacent-bond torque cancellation, while rank two yields a nonzero three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 与对称交换项对易，并借相邻键转矩对消与法向场（ $J\mathbf{b}=0$ ）对易；秩二保证存在非零三格点 Pauli 系数，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the normal exchange and the axial field (zero torque), while $\det J\ne0$ gives a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 与正规交换项及零转矩轴向场对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，从而 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "chiralPlanarNormalField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating density $h$ has strict part $u=h_{\mathrm{ex}}(J)\ne0$. Along the nonzero antisymmetric axis $\mathbf{w}=\alpha\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$, $\mathbf{b}=t\mathbf{n}$), the Hermitian two-site correction $A=h_{\mathrm{ex}}(M)+(\mathbf{s}\cdot\boldsymbol{\sigma})\otimes I$ yields a commuting exact-range-three charge $Q_N^{(3)}(A)$ for all $N\ge6$.'
+summary_zh = '任意生成密度 $h$ 的严格部分为 $u=h_{\mathrm{ex}}(J)\ne0$ 。沿非零反对称轴 $\mathbf{w}=\alpha\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ， $\mathbf{b}=t\mathbf{n}$ ）取自伴两格点修正 $A=h_{\mathrm{ex}}(M)+(\mathbf{s}\cdot\boldsymbol{\sigma})\otimes I$ ，对所有 $N\ge6$ 给出对易的精确三格守恒量 $Q_N^{(3)}(A)$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
 condition = "xyInPlaneComponent"
 boundary = "periodic"
 expectation = "fails"
@@ -574,6 +634,26 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyzZeroField"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'At zero field, the symmetric exchange bond density $h=\sum_{\alpha,\beta}J_{\alpha\beta}\sigma^\alpha\otimes\sigma^\beta$ generates the periodic Hamiltonian for every $N\ge2$ and satisfies $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ with $K$ given by $4(\operatorname{tr}(J^2)J-J^3)$.'
+summary_zh = '在零场下，对称交换键密度 $h=\sum_{\alpha,\beta}J_{\alpha\beta}\sigma^\alpha\otimes\sigma^\beta$ 对任意 $N\ge2$ 生成周期哈密顿量，并以 $4(\operatorname{tr}(J^2)J-J^3)$ 对应的 $K$ 满足 $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Splitting the normal field symmetrically across each bond gives the Hermitian generating density $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ for every $N\ge2$. Since $J$ is symmetric and $J\mathbf b=0$, $h$ satisfies $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ with a coordinate-free polynomial two-site witness $K$.'
+summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N\ge2$ 均生成周期哈密顿量的自伴键密度 $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ 。由于 $J$ 对称且 $J\mathbf b=0$ ， $h$ 在无坐标多项式两格点见证 $K$ 下满足 $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "isingLongitudinal"
 boundary = "periodic"
@@ -611,6 +691,26 @@ expectation = "not_applicable"
 summary = 'When $J=0$, reading off the full two-site Pauli coefficients of the periodic sum at $N=3$ together with uniqueness of the Hilbert–Schmidt strict two-site projection forces $u=0$ for every generating bond density $h$. The scope requirement $u\ne0$ fails at every parameter choice.'
 summary_zh = '当 $J=0$ 时，结合 $N=3$ 处周期平移和的全部完整两格点 Pauli 系数以及 Hilbert–Schmidt 严格两格点投影的唯一性，任意生成键密度 $h$ 都迫使 $u=0$ ，从而在每组参数下均违反 $u\ne0$ 的适用范围要求。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
+condition = "isingLongitudinal"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Factoring the symmetric rank-one exchange as $J=c\mathbf u\mathbf u^{\mathsf T}$ ($c\ne0$, $\mathbf u\ne0$) with $\mathbf b=t\mathbf u$ gives a nonzero strict two-site interaction $c(S\otimes S)$ ($S=\mathbf u\cdot\boldsymbol\sigma$). On every ring of length $N\ge6$, the three-site product $S_0S_1S_2$ is a Hermitian local conserved quantity of exact range three.'
+summary_zh = '将对称秩一交换分解为 $J=c\mathbf u\mathbf u^{\mathsf T}$ （ $c\ne0$ ， $\mathbf u\ne0$ ）且 $\mathbf b=t\mathbf u$ ，即得非零严格两格点相互作用 $c(S\otimes S)$ （ $S=\mathbf u\cdot\boldsymbol\sigma$ ）。在每条链长 $N\ge6$ 的环上，三格点乘积 $S_0S_1S_2$ 是确切范围为三的自伴局域守恒量。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
+condition = "isingTransverse"
+boundary = "periodic"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Factoring the symmetric rank-one exchange as $J=c\mathbf u\mathbf u^{\mathsf T}$ ($c\ne0$, $\mathbf u\ne0$) gives a nonzero strict two-site interaction independent of the transverse field. On every ring of length $N\ge6$, the first Majorana-bilinear charge of order two in the transverse-field hierarchy provides a Hermitian local conserved quantity of exact range three.'
+summary_zh = '将对称秩一交换分解为 $J=c\mathbf u\mathbf u^{\mathsf T}$ （ $c\ne0$ ， $\mathbf u\ne0$ ），即得与横向场无关的非零严格两格点相互作用。在每条链长 $N\ge6$ 的环上，横场层级中二阶 Majorana 双线性守恒量给出确切范围为三的自伴局域守恒量。'
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
@@ -761,3 +861,42 @@ expectation = "holds"
 scientific_status = "explicit_witness"
 summary = 'A symmetric exchange with three distinct eigenvalues has three real eigenlines. A skew-symmetric generator preserving all three eigenlines vanishes, so every nonzero uniform field produces nonzero torque. The full-rank obstruction on rings of length at least eight forces every three-local candidate whose commutator with the Hamiltonian has range at most two to have range at most two itself.'
 summary_zh = '具有三个互异本征值的对称交换矩阵有三条实本征轴。若反对称生成元保持每条本征轴，则它必为零，所以任何非零均匀场都会产生非零转矩。在至少八个格点的周期环上，由满秩交换的磁场阻碍定理，若范围至多为三的算符与哈密顿量的对易子范围至多为二，则该算符本身的范围也至多为二。'
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xxx"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'An invertible isotropic exchange satisfies endpoint injectivity and strict two-local uniqueness on periodic rings at every uniform field, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits local conserved quantities beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
+summary_zh = '可逆各向同性交换在任意均匀场下的周期环上均满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'An invertible uniaxial exchange satisfies endpoint injectivity and strict two-local uniqueness on periodic rings at every uniform field, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits a range-three local conserved quantity beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
+summary_zh = '可逆单轴交换在任意均匀场下的周期环上均满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的三格点局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xyzZeroField"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'An invertible fully anisotropic symmetric exchange at zero field satisfies endpoint injectivity and strict two-local uniqueness on periodic rings, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits a range-three local conserved quantity beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
+summary_zh = '零场下的可逆完全各向异性对称交换在周期环上满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的三格点局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'An invertible normal chiral exchange in an axial field satisfies endpoint injectivity and strict two-local uniqueness on periodic rings, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits a range-three local conserved quantity beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
+summary_zh = '轴向场下的可逆正规手性交换在周期环上满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的三格点局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'

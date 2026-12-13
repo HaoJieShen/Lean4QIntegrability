@@ -15,6 +15,9 @@ namespace periodic
 nonrec abbrev staggeredField : Prop :=
   NotApplicableClaim (Model.restrictSizes XXZ.periodic XXZ.staggeredFieldSizes) HokkyoNonintegrability.criterion XXZ.staggeredField
 
+nonrec abbrev xxx : Prop :=
+  FailsClaim XXZ.periodic HokkyoNonintegrability.criterion XXZ.xxx
+
 end periodic
 
 end Lean4QIntegrability.Tasks.XXZ.HokkyoNonintegrability

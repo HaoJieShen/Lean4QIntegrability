@@ -110,15 +110,18 @@ def reviewed_sections(kind):
     return REVIEWED
 
 
-def readings(name, kind, registrations, work, source):
+def readings(name, kind, registrations, work, source, stated):
     """What each review of an entry reads of its specification, from the text alone.
 
     Returns the digests that the upstream receipt binds, then {registration: text}.
     The text of a review is the sections that its report binds, as its boundary or
     its subdomain reads them. It is None for a report that is replayed with the tools
-    of an earlier commit, which may read the page in another way.
+    of an earlier commit, which may read the page in another way. `stated` gives the
+    sections that the row of a subdomain is stated in besides the parameters, as the
+    mapping registers them now. A change of the mapping reaches every review of the
+    entry by itself.
     """
-    from lean_review import packet
+    from lean_review import conditions, packet
     from lean_review_versions import published_pilot
     from review_sections import section_digests
 
@@ -127,7 +130,9 @@ def readings(name, kind, registrations, work, source):
     for registration in registrations:
         _, boundary, subdomain = registration
         if subdomain:
-            found[registration] = packet.subdomain_sections(blocks, subdomain)
+            found[registration] = conditions.reading(
+                blocks, subdomain, stated.get(registration, ())
+            )
         elif published_pilot(name, boundary, work) is not None:
             found[registration] = None
         elif kind == "models":
@@ -143,11 +148,15 @@ class Scope:
     def __init__(self, base):
         import rehearse_submission
         import review_lean
-        from lean_review import impact, packet, registry
+        from lean_review import conditions, impact, packet, registry
 
         self.base = base
         self.work = ROOT / packet.WORK
         self.registrations = review_lean.registrations(self.work)
+        # {subdomain registration: the sections its row is stated in besides the parameters}
+        self.stated = {
+            r: conditions.stated_in(r[0], r[2]) for r in self.registrations if r[2]
+        }
         self.changed = changes(base)
         # A review tool is defined once, by the rehearsal of a submission.
         self.tools = rehearse_submission.tool_changes(base)
@@ -279,8 +288,10 @@ class Scope:
         try:
             receipt = json.loads((ROOT / UPSTREAM[kind] / f"{name}.json").read_text())
             bound = receipt["payload"]["binding"]["sections"]
-            before, old = readings(name, kind, own, self.work, git("show", f"{self.base}:{path}"))
-            now, new = readings(name, kind, own, self.work, (ROOT / path).read_text())
+            before, old = readings(
+                name, kind, own, self.work, git("show", f"{self.base}:{path}"), self.stated
+            )
+            now, new = readings(name, kind, own, self.work, (ROOT / path).read_text(), self.stated)
         except Exception:  # noqa: BLE001  Whatever fails here, replay the reviews of the entry.
             return own
         if not before == now == bound:

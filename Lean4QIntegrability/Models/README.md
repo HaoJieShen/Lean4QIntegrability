@@ -49,6 +49,18 @@ def evenFieldSizes : Set ℕ :=
 
 Register the predicate under `[conditions]` and the size set under `[sizes]` with the same subdomain ID. Expected results and specializations on this subdomain are then stated on `Model.restrictSizes M S`, where `M` is the registered declaration of the boundary and `S` is this size set: the chain family of each boundary keeps the sizes that lie in the set, with the same Hamiltonian. Do not write a `Model` declaration of its own for such a subdomain. One size set serves every boundary of the model. In the specification, state the restriction in the “Exact condition” cell of the subdomain row, and describe the size set under `### Parameter subdomains` in a paragraph that names the subdomain. The paragraph says what the set is and which chain lengths the propositions on the subdomain cover, and not how they are stated. The session that reviews the subdomain sees the predicate, the size set and their dependencies alone, so a sentence about `Model.restrictSizes` or the restricted family cannot be confirmed there and goes to a domain reviewer. The receipt of the subdomain reviews the size set, see “参数域用例” in the [Lean formalization review](../../tasks/lean_review/README.md).
 
+**Subdomains stated on the operators.** The row of a subdomain is a condition on the parameters. The session that reviews its predicate reads the row and the “Parameters and subdomains” section alone, and writes the row as a Lean term from the fields of `Parameters`, logic and arithmetic. A row that is stated with what the “Hamiltonian” section defines cannot be written from that material, for example a row that asks for a projector commuting with the single-site potential. For such a subdomain, add a `[sections]` table to the mapping, with the subdomain ID as the key.
+
+```toml
+[conditions]
+commonProjector = "DemoChain.commonProjector"
+
+[sections]
+commonProjector = ["Hamiltonian"]
+```
+
+The review of this subdomain then also reads the text of the “Hamiltonian” section that every boundary shares, and the catalog entries this text cites. The boundary subsections and the settings rows “Boundary” and “Allowed sizes” are left out. The session may use the `Core/` declarations behind the predicate and the matrix algebra of Mathlib. It does not see the declarations of the model and writes each operator out from the specification, so the predicate may use any helper definition of the model. The receipt binds what the session read. A change to the shared text of the “Hamiltonian” section therefore expires it, and a change within a boundary subsection does not. Register the section only for a row that needs it. `"Hamiltonian"` is the only section that can be registered. See “借算符陈述的子域” in the [Lean formalization review](../../tasks/lean_review/README.md).
+
 **Common lemmas.** The scope of a criterion usually places requirements on self-adjointness and on the interaction range. Prove these as theorems about the model, so that every later expected result can cite them directly. Keep the lemmas that these proofs need beside the model. A lemma that several models share can be proposed for `Knowledge/`. Say so in the PR. The `knowledge` CI check fails until a maintainer signs an approval of the new declarations. [Adding to Knowledge](../Knowledge/README.md)
 
 **Check against the specification.** Use the “Test cases” of the model specification to check the signs, normalization and boundary counting of the Lean formalization.

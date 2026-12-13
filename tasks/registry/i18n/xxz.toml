@@ -41,3 +41,7 @@ zh = "4b57c5cdfc740a931d140c782a59c6ee6e06d20fd0480a385590d664ec8473a0"
 ["XXZ/periodic/zeroField/LocalConservedQuantityHierarchy/summary"]
 en = "776b603fd871de77058467ec3d85b44f5684b7e393bc8d6df6f1bd0d5f83bb9c"
 zh = "a4dd5e9e71e538e6337b072bd014a01a723f81c03b7a3b19b1d5cf2dabb54670"
+
+["XXZ/periodic/xxx/HokkyoNonintegrability/summary"]
+en = "6a28cba008b03a1474942047c77a05a3bda81ba8917cfc1be977bba324ee3c67"
+zh = "f6c9e2b7876f9a3a7b73c1ce0c9c1f7a6d45a956614e9edc7d01185238f6639a"
