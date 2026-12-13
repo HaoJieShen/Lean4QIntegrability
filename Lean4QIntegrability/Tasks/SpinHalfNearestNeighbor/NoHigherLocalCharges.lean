@@ -10,11 +10,23 @@ namespace Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.NoHigherLocalCharges
 
 namespace openFree
 
+nonrec abbrev chiralFullRankAxial : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.chiralFullRankAxial
+
 nonrec abbrev freeSpins : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.freeSpins
 
 nonrec abbrev isingLongitudinal : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingLongitudinal
+
+nonrec abbrev xxx : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xxx
+
+nonrec abbrev xxzAxialField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xxzAxialField
+
+nonrec abbrev xyzZeroField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xyzZeroField
 
 end openFree
 

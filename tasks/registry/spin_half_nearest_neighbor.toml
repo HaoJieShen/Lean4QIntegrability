@@ -80,6 +80,46 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xyzZeroField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the rank-three symmetric exchange into its principal frame gives $J=\mathrm{diag}(J_x,J_y,J_z)$ ($J_xJ_yJ_z\ne0$) and $b=0$. For every $N\ge4$, the open-chain Grabowski-Mathieu charge $Q_N^{(4)}=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]-4J_xJ_yJ_z\sum_{j=0}^{N-3}\vec\sigma_j\cdot\vec\sigma_{j+2}+\sum_{j=1}^{N-3}K_j$ commutes with $H_N$ and has $X_0Z_1Z_2X_3$ coefficient $4J_x^2J_y\ne0$, so its range exceeds $2$.'
+summary_zh = '将满秩对称交换转到主轴标架得 $J=\mathrm{diag}(J_x,J_y,J_z)$（$J_xJ_yJ_z\ne0$）与 $b=0$。对任意 $N\ge4$，开链 Grabowski-Mathieu 荷 $Q_N^{(4)}=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]-4J_xJ_yJ_z\sum_{j=0}^{N-3}\vec\sigma_j\cdot\vec\sigma_{j+2}+\sum_{j=1}^{N-3}K_j$ 与 $H_N$ 对易且 $X_0Z_1Z_2X_3$ 系数为 $4J_x^2J_y\ne0$，作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xxzAxialField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Aligning the simple axis along $z$ gives $J=\mathrm{diag}(J_\perp,J_\perp,J_\parallel)$ ($J_\perp J_\parallel\ne0$) and axial field $b_z Z$. The open-chain Grabowski-Mathieu charge $Q_N^{(4)}(J_\perp,J_\perp,J_\parallel)$ is $U(1)$-invariant around $z$, hence commutes with both the exchange and the axial field for every $N\ge4$, while its $X_0Z_1Z_2X_3$ coefficient $4J_\perp^3\ne0$ shows its range exceeds $2$.'
+summary_zh = '将单重轴转到 $z$ 方向得 $J=\mathrm{diag}(J_\perp,J_\perp,J_\parallel)$（$J_\perp J_\parallel\ne0$）与轴向场 $b_z Z$。开链 Grabowski-Mathieu 荷 $Q_N^{(4)}(J_\perp,J_\perp,J_\parallel)$ 具有绕 $z$ 轴的 $U(1)$ 不变性，从而对任意 $N\ge4$ 与交换项和轴向场均对易，且 $X_0Z_1Z_2X_3$ 系数 $4J_\perp^3\ne0$ 表明作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xxx"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Isotropic full-rank exchange $J=aI$ ($a\ne0$) stays invariant under any spin rotation aligning $b$ along $z$. For every $N\ge4$, the open-chain Grabowski-Mathieu charge $Q_N^{(4)}(a,a,a)$ commutes with both the exchange and the uniform field along $z$, and its $X_0Z_1Z_2X_3$ coefficient $4a^3\ne0$ shows its range exceeds the interaction range $2$.'
+summary_zh = '各向同性满秩交换 $J=aI$（$a\ne0$）在将 $b$ 转至 $z$ 轴的任意自旋旋转下保持不变。对任意 $N\ge4$，开链 Grabowski-Mathieu 荷 $Q_N^{(4)}(a,a,a)$ 与交换项及沿 $z$ 轴的均匀场均对易，且 $X_0Z_1Z_2X_3$ 系数 $4a^3\ne0$ 表明作用程超过相互作用程 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "chiralFullRankAxial"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the skew axis of normal nonsymmetric $J$ to $z$ puts the exchange in transverse complex-scalar form with axial field $b_z Z$ and $r=\sqrt{x^2+d^2}>0$. On an open chain, the site-dependent single-site unitary $\bigotimes_{j=0}^{N-1}\mathrm{diag}(1,z^j)$ ($|z|=1$) removes the phase without a boundary seam, reducing to $J=\mathrm{diag}(r,r,K)$ where $Q_N^{(4)}$ commutes with $H_N$ and has range exceeding $2$.'
+summary_zh = '将正规非对称 $J$ 的反对称轴转至 $z$ 轴后，横向交换呈复标量形式并带轴向场 $b_z Z$，且 $r=\sqrt{x^2+d^2}>0$。在开链上，逐格点单点幺正 $\bigotimes_{j=0}^{N-1}\mathrm{diag}(1,z^j)$（$|z|=1$）无边界缝隙地消去相位，化归到 $J=\mathrm{diag}(r,r,K)$，其 $Q_N^{(4)}$ 与 $H_N$ 对易且作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "LocalConservedQuantityHierarchy"
 condition = "isingTransverse"
 boundary = "periodic"
