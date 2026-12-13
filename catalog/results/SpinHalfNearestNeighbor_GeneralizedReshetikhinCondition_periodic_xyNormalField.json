@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_GeneralizedReshetikhinCondition_periodic_xyNormalField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "e0e8609f0619b53e8d11e150c02b7365f0d7898bf2fa2712acc83f5058bfcca3",
+  "proof_sha256": "abe7fb515338a1bf12d9790cd925281326bd42f03bb37ae64317da68693e7207",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 294.84,
+  "boundary": "periodic",
+  "condition": "xyNormalField",
+  "criterion": "GeneralizedReshetikhinCondition",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition.periodic.xyNormalField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition.ZeroCorrection",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.GeneralizedReshetikhinCondition.periodicXYNormalField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

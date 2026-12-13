@@ -11,8 +11,14 @@ namespace Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.GeneralizedReshetikh
 
 namespace periodic
 
+nonrec abbrev chiralFullRankAxial : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankAxial
+
 nonrec abbrev chiralFullRankNonaxial : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
+
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralPlanarNormalField
 
 nonrec abbrev chiralRankOneInPlaneField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
@@ -35,14 +41,26 @@ nonrec abbrev isingTransverse : Prop :=
 nonrec abbrev rankTwoDifferentKernels : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels
 
+nonrec abbrev xxx : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxx
+
+nonrec abbrev xxzAxialField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzAxialField
+
 nonrec abbrev xxzOffAxisField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzOffAxisField
 
 nonrec abbrev xyInPlaneComponent : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyInPlaneComponent
 
+nonrec abbrev xyNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyNormalField
+
 nonrec abbrev xyzNonzeroField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyzNonzeroField
+
+nonrec abbrev xyzZeroField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic GeneralizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyzZeroField
 
 end periodic
 

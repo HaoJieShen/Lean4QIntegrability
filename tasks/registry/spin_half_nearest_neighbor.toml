@@ -475,6 +475,66 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "GeneralizedReshetikhinCondition"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'The unique strict two-site projection of every generating bond density $h$ is the isotropic exchange $u = a(X\otimes X + Y\otimes Y + Z\otimes Z)$ ($a\ne0$). Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with both the exchange and any uniform field and has $X_0Z_1Y_2$ coefficient $-2a^2\ne0$, so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影均为各向同性交换项 $u = a(X\otimes X + Y\otimes Y + Z\otimes Z)$ （ $a\ne0$ ）。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 同时与交换项和任意均匀场对易，且其 $X_0Z_1Y_2$ 系数为 $-2a^2\ne0$ ，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the symmetric exchange by the Reshetikhin identity and with the axial field since its torque vanishes, while $\det J\ne0$ gives a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 由 Reshetikhin 恒等式与对称交换项对易、由零转矩与轴向场对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，从而 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xyzZeroField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the zero-field Hamiltonian by the symmetric Reshetikhin identity, and $\det J\ne0$ ensures a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 由对称 Reshetikhin 恒等式与零场哈密顿量对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the symmetric exchange and with the normal field ($J\mathbf{b}=0$) by adjacent-bond torque cancellation, while rank two yields a nonzero three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 与对称交换项对易，并借相邻键转矩对消与法向场（ $J\mathbf{b}=0$ ）对易；秩二保证存在非零三格点 Pauli 系数，故 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating bond density $h$ has unique strict two-site projection $u = h_{\mathrm{ex}}(J)\ne0$. Taking $A=0$ and $B=6$, the charge $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ commutes with the normal exchange and the axial field (zero torque), while $\det J\ne0$ gives a nonzero strict three-site Pauli coefficient so $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$.'
+summary_zh = '任意生成键密度 $h$ 的唯一严格两格点投影为 $u = h_{\mathrm{ex}}(J)\ne0$ 。取 $A=0$ 与 $B=6$ ，守恒量 $Q_N^{(3)}(0)=i\sum_j[u_j,u_{j+1}]$ 与正规交换项及零转矩轴向场对易，且 $\det J\ne0$ 保证存在非零严格三格点 Pauli 系数，从而 $Q_N^{(3)}(0)\in\mathcal{L}_{N,3}\setminus\mathcal{L}_{N,2}$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "chiralPlanarNormalField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Every generating density $h$ has strict part $u=h_{\mathrm{ex}}(J)\ne0$. Along the nonzero antisymmetric axis $\mathbf{w}=\alpha\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$, $\mathbf{b}=t\mathbf{n}$), the Hermitian two-site correction $A=h_{\mathrm{ex}}(M)+(\mathbf{s}\cdot\boldsymbol{\sigma})\otimes I$ yields a commuting exact-range-three charge $Q_N^{(3)}(A)$ for all $N\ge6$.'
+summary_zh = '任意生成密度 $h$ 的严格部分为 $u=h_{\mathrm{ex}}(J)\ne0$ 。沿非零反对称轴 $\mathbf{w}=\alpha\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ， $\mathbf{b}=t\mathbf{n}$ ）取自伴两格点修正 $A=h_{\mathrm{ex}}(M)+(\mathbf{s}\cdot\boldsymbol{\sigma})\otimes I$ ，对所有 $N\ge6$ 给出对易的精确三格守恒量 $Q_N^{(3)}(A)$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
 condition = "xyInPlaneComponent"
 boundary = "periodic"
 expectation = "fails"
