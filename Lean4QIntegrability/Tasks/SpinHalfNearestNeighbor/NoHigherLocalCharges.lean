@@ -13,17 +13,26 @@ namespace openFree
 nonrec abbrev chiralFullRankAxial : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.chiralFullRankAxial
 
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.chiralPlanarNormalField
+
 nonrec abbrev freeSpins : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.freeSpins
 
 nonrec abbrev isingLongitudinal : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingLongitudinal
 
+nonrec abbrev isingTransverse : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingTransverse
+
 nonrec abbrev xxx : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xxx
 
 nonrec abbrev xxzAxialField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xxzAxialField
+
+nonrec abbrev xyNormalField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xyNormalField
 
 nonrec abbrev xyzZeroField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.xyzZeroField

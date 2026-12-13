@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.OpenXX"
+proof = "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.openFreeXX"

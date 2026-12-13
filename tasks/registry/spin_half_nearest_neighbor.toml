@@ -122,6 +122,66 @@ summary_zh = '将正规非对称 $J$ 的反对称轴转至 $z$ 轴后，横向�
 model = "SpinHalfNearestNeighbor"
 criterion = "LocalConservedQuantityHierarchy"
 condition = "isingTransverse"
+boundary = "openFree"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Rotate the exchange axis to $X$ and the transverse field to $Z$, giving $H_N=\sum_{j=0}^{N-2}cX_jX_{j+1}+h_z\sum_{j=0}^{N-1}Z_j$ ($c,h_z\ne0$). In open Majorana form $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$, the odd powers $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ ($k\ge1$) are Hermitian, mutually commuting, and conserved, with exact range $k+2>r=2$ at $N\ge2(k+2)$.'
+summary_zh = '将交换轴旋至 $X$、横向场旋至 $Z$，得 $H_N=\sum_{j=0}^{N-2}cX_jX_{j+1}+h_z\sum_{j=0}^{N-1}Z_j$（$c,h_z\ne0$）。在开放链 Majorana 形式 $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$ 下，奇次幂 $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$（$k\ge1$）自伴、守恒且两两对易，在 $N\ge2(k+2)$ 时确切范围为 $k+2>r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "isingTransverse"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'In the rotated frame with exchange along $X$ and transverse field along $Z$, the open-chain Majorana odd-power hierarchy provides a conserved charge of exact range $3$ on every chain with $N\ge6$, exceeding the interaction range $r=2$.'
+summary_zh = '在交换沿 $X$、横向场沿 $Z$ 的旋转标架下，开放链 Majorana 奇次幂层级在每条 $N\ge6$ 的链上均给出确切范围为 $3$ 的守恒量，超过相互作用范围 $r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xyNormalField"
+boundary = "openFree"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Rotate the null axis of $J$ to $Z$, giving a nondegenerate planar exchange $J_{XY}$ ($\det J_{XY}\ne0$) with field $h_zZ$. Writing $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$ in open Majorana operators, the odd powers $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ ($k\ge1$) are Hermitian, conserved, and pairwise commuting, with exact range $2k+2>r=2$ for $N\ge2(2k+2)$.'
+summary_zh = '将 $J$ 的零方向旋至 $Z$，得非退化平面交换 $J_{XY}$（$\det J_{XY}\ne0$）与磁场 $h_zZ$。将开放链写为 Majorana 二次型 $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$，奇次幂 $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$（$k\ge1$）自伴、守恒且两两对易，在 $N\ge2(2k+2)$ 时确切范围为 $2k+2>r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xyNormalField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the null axis of $J$ to $Z$, the open-chain Majorana odd-power hierarchy gives a conserved charge of exact range $4$ on every chain with $N\ge8$, exceeding the interaction range $r=2$.'
+summary_zh = '将 $J$ 的零方向旋至 $Z$ 后，开放链 Majorana 奇次幂层级在每条 $N\ge8$ 的链上均给出确切范围为 $4$ 的守恒量，超过相互作用范围 $r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "chiralPlanarNormalField"
+boundary = "openFree"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'Rotate the common null vector to $Z$, leaving a nonsymmetric planar block $J_{XY}$ and field $h_zZ$. In open Majorana form $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$, the superdiagonal block $T$ has $\mathrm{tr}(T)\ne0$, so $T^{2k+1}\ne0$ for all $k\ge1$; thus $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ give a commuting Hermitian hierarchy of exact ranges $2k+2>r=2$ at $N\ge2(2k+2)$.'
+summary_zh = '将共同零向量旋至 $Z$，余下非对称平面块 $J_{XY}$ 与磁场 $h_zZ$。在开放链 Majorana 形式 $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$ 中，超对角块 $T$ 有 $\mathrm{tr}(T)\ne0$，故对所有 $k\ge1$ 有 $T^{2k+1}\ne0$；$Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ 在 $N\ge2(2k+2)$ 时确切范围为 $2k+2>r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "chiralPlanarNormalField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the common null direction to $Z$, the open-chain Majorana odd-power hierarchy produces a conserved charge of exact range $4$ on every chain with $N\ge8$, exceeding the interaction range $r=2$.'
+summary_zh = '将共同零方向旋至 $Z$ 后，开放链 Majorana 奇次幂层级在每条 $N\ge8$ 的链上均给出确切范围为 $4$ 的守恒量，超过相互作用范围 $r=2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "isingTransverse"
 boundary = "periodic"
 expectation = "holds"
 summary = 'Choose X along the exchange axis and Z along the transverse field. For $n\ge2$ and $N\ge2(n+1)$, the periodic sums $Q_n=\sum_j(X_j Z_{j+1}\cdots Z_{j+n-1} Y_{j+n}-Y_j Z_{j+1}\cdots Z_{j+n-1} X_{j+n})$ are self-adjoint, have exact range $n+1$, and commute with the Hamiltonian and with each other. Every range exceeds the interaction range two.'
