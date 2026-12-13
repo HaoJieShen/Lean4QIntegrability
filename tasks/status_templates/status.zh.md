@@ -98,7 +98,7 @@
 
 ## 关系
 
-登记的关系各有自己的 Lean 命题，证明和验收的要求与预期结果相同。模型之间的特化生成 `Model.Specializes`，判据之间的蕴含和互斥按边界各生成一条 `Criterion.Implies` 或 `Criterion.Excludes`。写法见[提交模型之间的特化](tasks/registry/specializations.zh.md)和[判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系)。
+登记的关系各有自己的 Lean 命题，证明和验收的要求与预期结果相同。模型之间的特化生成 `Model.Specializes`，判据之间的蕴含和互斥按边界各生成一条 `Criterion.Implies` 或 `Criterion.Excludes`。一组判据对一个子域的覆盖在它列出的每种边界上生成一条 `Criterion.Covers`。写法见[提交模型之间的特化](tasks/registry/specializations.zh.md)和[判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系)。
 
 ### 模型之间的特化
 
