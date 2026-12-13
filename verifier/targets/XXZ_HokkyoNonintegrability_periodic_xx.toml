@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.XXZ.NotApplicable.XXHokkyo"
+proof = "Lean4QIntegrability.Results.XXZ.NotApplicable.periodicXXHokkyo"

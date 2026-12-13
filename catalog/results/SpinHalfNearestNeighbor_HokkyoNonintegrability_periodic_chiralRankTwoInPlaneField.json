@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_HokkyoNonintegrability_periodic_chiralRankTwoInPlaneField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "d627ebb2f78f5a4a0eaa9805823faafebd9d6db706e3c87e4b5458e5228102e8",
+  "proof_sha256": "0e8eb2ac6beb0623f480eb0acf39b49e086ced5b79c6d1a41bc46bcbd105ed25",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 295.86,
+  "boundary": "periodic",
+  "condition": "chiralRankTwoInPlaneField",
+  "criterion": "HokkyoNonintegrability",
+  "expectation": "not_applicable",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.HokkyoNonintegrability",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.HokkyoNonintegrability.periodic.chiralRankTwoInPlaneField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NotApplicable.PlanarHokkyo",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NotApplicable.periodicChiralRankTwoInPlaneFieldHokkyo",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -900,3 +900,53 @@ expectation = "fails"
 scientific_status = "explicit_witness"
 summary = 'An invertible normal chiral exchange in an axial field satisfies endpoint injectivity and strict two-local uniqueness on periodic rings, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits a range-three local conserved quantity beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
 summary_zh = '轴向场下的可逆正规手性交换在周期环上满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的三格点局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'Every rank-one exchange matrix factors as $J = c \mathbf{u}\mathbf{v}^{\mathsf{T}}$ with $c\ne0$ and $\mathbf{u},\mathbf{v}\ne0$, giving unique strict two-site part $u = c (\mathbf{u}\cdot\boldsymbol{\sigma})\otimes(\mathbf{v}\cdot\boldsymbol{\sigma})$ for every generating bond density $h$. The nonzero traceless operator $\mathbf{u}\cdot\boldsymbol{\sigma}$ commutes with $u$ on the first bond site, so endpoint injectivity fails at every parameter choice.'
+summary_zh = '每个秩一交换矩阵都可分解为 $J = c \mathbf{u}\mathbf{v}^{\mathsf{T}}$ （ $c\ne0$ 且 $\mathbf{u},\mathbf{v}\ne0$ ），使任意生成键密度 $h$ 的唯一严格两格点投影均为 $u = c (\mathbf{u}\cdot\boldsymbol{\sigma})\otimes(\mathbf{v}\cdot\boldsymbol{\sigma})$ 。非零无迹算符 $\mathbf{u}\cdot\boldsymbol{\sigma}$ 在首格点与 $u$ 对易，故端点单射性在每组参数下均不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'A symmetric rank-two exchange matrix $J$ has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Let $V=[\mathbf{n}]_\times$ and $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$. Either $V$ or $W$ is linearly independent of $J$ and satisfies the adjacent-bond cancellation, so its periodic sum $X$ is an independent strict two-local solution with $[H_N,X]\in\mathcal{L}_{N,2}$ for all $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '对称秩二交换矩阵 $J$ 具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。令 $V=[\mathbf{n}]_\times$ 且 $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$ ，则 $V$ 或 $W$ 与 $J$ 线性无关并满足相邻键对消，其周期和 $X$ 对所有 $N\ge6$ 给出独立的严格两局域解且满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，从而否定两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'For symmetric rank-two $J$, any uniform field maps two-site bond sums into $\mathcal{L}_{N,2}$, while the nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$) yields a matrix $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ independent of $J$ with cancelling adjacent bonds. Thus $[H_N,X]\in\mathcal{L}_{N,2}$ has an extra strict two-local solution for $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '对对称秩二 $J$ ，任意均匀场都将两格点键和映入 $\mathcal{L}_{N,2}$ ，而非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）给出与 $J$ 线性无关且相邻键对消的矩阵 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ 。故对 $N\ge6$ 存在额外的严格两局域解满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralPlanarNormalField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'The common null vector $\mathbf{n}\ne0$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$) yields $V=[\mathbf{n}]_\times$ and $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$; whichever is linearly independent of $J$ generates a strict two-local periodic sum $X$ whose adjacent-bond commutators with $J$ cancel, so $[H_N,X]\in\mathcal{L}_{N,2}$ for all $N\ge6$. This refutes two-local uniqueness for every parameter choice in the subdomain.'
+summary_zh = '公共零向量 $\mathbf{n}\ne0$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）给出 $V=[\mathbf{n}]_\times$ 与 $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$ ；其中与 $J$ 线性无关者生成严格两局域周期和 $X$ ，其与 $J$ 的相邻键对易子对消，故对所有 $N\ge6$ 都有 $[H_N,X]\in\mathcal{L}_{N,2}$ 。这在子域每组参数下都否定了两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'A rank-two exchange matrix with equal left and right kernels has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Taking $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ linearly independent of $J$ gives a second strict two-local periodic sum $X$ with $[H_N,X]\in\mathcal{L}_{N,2}$ for every uniform field and all $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '左右零空间相同的秩二交换矩阵具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。取其中与 $J$ 线性无关的 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ ，对任意均匀场及所有 $N\ge6$ 都得到另一严格两局域周期和 $X$ 满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
+scientific_status = "explicit_witness"
