@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NotApplicable.PlanarHokkyo"
+proof = "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NotApplicable.periodicChiralRankOneInPlaneFieldHokkyo"

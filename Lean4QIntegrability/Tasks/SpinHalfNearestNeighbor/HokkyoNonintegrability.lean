@@ -17,6 +17,15 @@ nonrec abbrev chiralFullRankAxial : Prop :=
 nonrec abbrev chiralFullRankNonaxial : Prop :=
   Claim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
 
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.chiralPlanarNormalField
+
+nonrec abbrev chiralRankOneInPlaneField : Prop :=
+  NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
+
+nonrec abbrev chiralRankTwoInPlaneField : Prop :=
+  NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.chiralRankTwoInPlaneField
+
 nonrec abbrev freeSpins : Prop :=
   NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.freeSpins
 
@@ -40,6 +49,12 @@ nonrec abbrev xxzAxialField : Prop :=
 
 nonrec abbrev xxzOffAxisField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.xxzOffAxisField
+
+nonrec abbrev xyInPlaneComponent : Prop :=
+  NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.xyInPlaneComponent
+
+nonrec abbrev xyNormalField : Prop :=
+  NotApplicableClaim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.xyNormalField
 
 nonrec abbrev xyzNonzeroField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic HokkyoNonintegrability.criterion SpinHalfNearestNeighbor.xyzNonzeroField
