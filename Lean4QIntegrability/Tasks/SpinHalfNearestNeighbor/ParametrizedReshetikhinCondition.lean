@@ -10,6 +10,9 @@ namespace Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ParametrizedReshetik
 
 namespace periodic
 
+nonrec abbrev chiralFullRankAxial : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankAxial
+
 nonrec abbrev chiralFullRankNonaxial : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
 
@@ -30,6 +33,12 @@ nonrec abbrev isingTransverse : Prop :=
 
 nonrec abbrev rankTwoDifferentKernels : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels
+
+nonrec abbrev xxx : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxx
+
+nonrec abbrev xxzAxialField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzAxialField
 
 nonrec abbrev xxzOffAxisField : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzOffAxisField

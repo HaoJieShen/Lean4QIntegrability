@@ -655,16 +655,6 @@ summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ReshetikhinCondition"
-condition = "isingTransverse"
-boundary = "periodic"
-expectation = "holds"
-summary = 'Factor the symmetric rank-one exchange as $J = c u u^{\mathsf T}$ with $u \cdot b = 0$, and split the transverse field symmetrically across each bond as $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$, where $S = u \cdot \sigma$ and $F = b \cdot \sigma$. Since $SF = -FS$, the ordered double commutator telescopes with witness $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$.'
-summary_zh = '将对称秩一交换分解为 $J = c u u^{\mathsf T}$（满足 $u \cdot b = 0$），并将均匀横场对称分摊到键两端取 $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$，其中 $S = u \cdot \sigma$、$F = b \cdot \sigma$。由 $SF = -FS$，双重对易子满足伸缩恒等式，见证为 $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$。'
-scientific_status = "explicit_witness"
-
-[[task]]
-model = "SpinHalfNearestNeighbor"
-criterion = "ReshetikhinCondition"
 condition = "xyInPlaneComponent"
 boundary = "periodic"
 expectation = "fails"
@@ -730,6 +720,46 @@ boundary = "periodic"
 expectation = "fails"
 summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
 summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "isingTransverse"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Factor the symmetric rank-one exchange as $J = c u u^{\mathsf T}$ with $u \cdot b = 0$, and split the transverse field symmetrically across each bond as $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$, where $S = u \cdot \sigma$ and $F = b \cdot \sigma$. Since $SF = -FS$, the ordered double commutator telescopes with witness $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$.'
+summary_zh = '将对称秩一交换分解为 $J = c u u^{\mathsf T}$（满足 $u \cdot b = 0$），并将均匀横场对称分摊到键两端取 $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$，其中 $S = u \cdot \sigma$、$F = b \cdot \sigma$。由 $SF = -FS$，双重对易子满足伸缩恒等式，见证为 $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'For $J = aI$, the bond density $u$ solves the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and both $u$ and $K_0$ commute with $F\otimes I + I\otimes F$ ($F = b\cdot\sigma$). With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ satisfy the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '对 $J = aI$，键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，且对任意 $F = b\cdot\sigma$，$u$ 与 $K_0$ 均与 $F\otimes I + I\otimes F$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Uniaxial symmetric $J$ gives bond density $u$ solving the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and a simple-axis field $F = b\cdot\sigma$ makes $F\otimes I + I\otimes F$ commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ solve the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '单轴对称 $J$ 的键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，沿单重轴的 $F = b\cdot\sigma$ 使 $F\otimes I + I\otimes F$ 与 $u$、$K_0$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Normal nonsymmetric $J$ gives bond density $u$ solving the static identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$, and $(J-J^{\mathsf T})b=0$ makes $F\otimes I+I\otimes F$ ($F=b\cdot\sigma$) commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ hold on $t\in(-1,1)$.'
+summary_zh = '正规非对称 $J$ 的 $u$ 以矩阵 $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$ 交换项 $K_0$ 满足静态恒等式，$(J-J^{\mathsf T})b=0$ 使 $F\otimes I+I\otimes F$（$F=b\cdot\sigma$）与 $u$、$K_0$ 对易；$W(t)=\exp(itF)$ 时 $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$、$K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 成立。'
 scientific_status = "explicit_witness"
 
 [[task]]

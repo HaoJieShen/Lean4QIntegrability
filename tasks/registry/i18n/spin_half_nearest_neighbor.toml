@@ -310,10 +310,6 @@ zh = "87ad6592202fafe71143049942a33082c63d89c0cf91eea644237adaba3e0ed3"
 en = "1f635d689e10f62e7b988a5eb816af69a79052ca958946fe61f04d8afa2231dd"
 zh = "93b9f071fd67028480aba7788ae44a235c8d5e23f47ac270457cd83088f6c73d"
 
-["SpinHalfNearestNeighbor/periodic/isingTransverse/ReshetikhinCondition/summary"]
-en = "ebaffc03f399baa392ad3136a48ff419dfdb986b11816dbbe4905e5be6ab03ee"
-zh = "71e11713e402d4c8bae2cc855578119bf364fc9914f9546a82b5e787b4632a90"
-
 ["SpinHalfNearestNeighbor/periodic/xyInPlaneComponent/ReshetikhinCondition/summary"]
 en = "d032b28b62d957d793ca0bffb6dd896edacd9c26367e4b24d87a3fc04d029f5f"
 zh = "d814b2be44557abf22f087db50ec7c2936bfd731637c00b2e9a14f2ad6dc9331"
@@ -341,6 +337,22 @@ zh = "d814b2be44557abf22f087db50ec7c2936bfd731637c00b2e9a14f2ad6dc9331"
 ["SpinHalfNearestNeighbor/periodic/chiralFullRankNonaxial/ReshetikhinCondition/summary"]
 en = "d032b28b62d957d793ca0bffb6dd896edacd9c26367e4b24d87a3fc04d029f5f"
 zh = "d814b2be44557abf22f087db50ec7c2936bfd731637c00b2e9a14f2ad6dc9331"
+
+["SpinHalfNearestNeighbor/periodic/isingTransverse/ReshetikhinCondition/summary"]
+en = "ebaffc03f399baa392ad3136a48ff419dfdb986b11816dbbe4905e5be6ab03ee"
+zh = "71e11713e402d4c8bae2cc855578119bf364fc9914f9546a82b5e787b4632a90"
+
+["SpinHalfNearestNeighbor/periodic/xxx/ParametrizedReshetikhinCondition/summary"]
+en = "0bbcbeb1121da20671740a23be787bf26615e3fcd174b0c9e8213e3d801173e7"
+zh = "294b50ef2747e329d9c6b9d8c0b8827a6e9e1054596548c649e07c9ddf80d0a3"
+
+["SpinHalfNearestNeighbor/periodic/xxzAxialField/ParametrizedReshetikhinCondition/summary"]
+en = "86377a60e71f9f5de4a59bde69f6981fafc3a2b5bd99814ad82750c7ff5f313d"
+zh = "1dc572152ad1fa0b2215b843bc5b0e4158cb9e653a96807880b3523870a9b905"
+
+["SpinHalfNearestNeighbor/periodic/chiralFullRankAxial/ParametrizedReshetikhinCondition/summary"]
+en = "21034ad8e28d2c3a755045a108210d8fb21cb9604736e21c072bd3d3fb12bbda"
+zh = "e572dcb20e8db03af01749cefec3bd0f33b381bbbadfbd848eda082fcb5a48b9"
 
 ["SpinHalfNearestNeighbor/periodic/xyInPlaneComponent/ParametrizedReshetikhinCondition/summary"]
 en = "471baaec22d5bb32f3775c94845450a452b503585a57af5e90a6d6c815c6ce71"

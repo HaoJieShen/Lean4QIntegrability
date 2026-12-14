@@ -5,9 +5,10 @@ The models, criteria and subdomains it names have Lean reviews of their own.
 Two kinds of Lean text in it have none, and a maintainer signs for them here.
 
 1. The definition of the relation itself: `Model.Specializes`,
-   `Criterion.Implies` or `Criterion.Excludes` in `Core/Catalog/Relation.lean`.
-   An approval binds the digest that `Core/interface.json` records, so each
-   definition is signed once and again only after its meaning changes.
+   `Criterion.Implies`, `Criterion.Excludes` or `Criterion.Covers` in
+   `Core/Catalog/Relation.lean`, and `Model.range`, which states the domain of
+   a cover.  An approval binds the digest that `Core/interface.json` records,
+   so each definition is signed once and again only after its meaning changes.
 2. The predicate of the extra hypotheses of a criterion relation.  An approval
    binds the source file that declares it.
 
@@ -41,7 +42,11 @@ DEFINITIONS = {
     "specialization": PREFIX + "Model.Specializes",
     "implies": PREFIX + "Criterion.Implies",
     "excludes": PREFIX + "Criterion.Excludes",
+    "covers": PREFIX + "Criterion.Covers",
 }
+# What else the proposition of a kind is stated with. The domain of a cover is the
+# range of a model on a subdomain; the model and the subdomain have Lean reviews.
+ALSO = {"covers": (PREFIX + "Model.range",)}
 
 
 def interface(path=None):
@@ -57,9 +62,9 @@ def units(rows, declarations, root=None):
     for row in rows:
         if not row.get("statement"):
             continue
-        name = DEFINITIONS[row["kind"]]
-        require(name in declarations, f"{name} is not in the Core interface snapshot")
-        found[name] = declarations[name]
+        for name in (DEFINITIONS[row["kind"]], *ALSO.get(row["kind"], ())):
+            require(name in declarations, f"{name} is not in the Core interface snapshot")
+            found[name] = declarations[name]
         predicate = row.get("hypothesis")
         if predicate:
             source = root / (predicate["module"].replace(".", "/") + ".lean")
