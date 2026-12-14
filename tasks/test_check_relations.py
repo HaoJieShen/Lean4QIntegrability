@@ -7,10 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from check_relations import DEFINITIONS, approve, approved, unapproved, units
+from check_relations import ALSO, DEFINITIONS, approve, approved, unapproved, units
 from model_review.storage import read, save
 
 SPECIALIZES, IMPLIES = DEFINITIONS["specialization"], DEFINITIONS["implies"]
+COVERS, (RANGE,) = DEFINITIONS["covers"], ALSO["covers"]
 INTERFACE = {SPECIALIZES: "structure aaaa", IMPLIES: "def bbbb"}
 SPECIAL = {"kind": "specialization", "statement": "Tasks.Specializations.M.periodic.a_to_M_b"}
 WAITING = {"kind": "implies", "statement": None}
@@ -63,6 +64,19 @@ class RelationApprovalTests(unittest.TestCase):
         first = read(self.path)[0]
         self.assertEqual(self.sign(found), missing)
         self.assertEqual(read(self.path)[0], first)
+
+    def test_a_cover_needs_its_definition_and_the_range_of_a_model(self):
+        cover = {"kind": "covers", "statement": "Tasks.Relations.cover.periodic", "hypothesis": None}
+        interface = INTERFACE | {COVERS: "def cccc", RANGE: "def dddd"}
+        found = units([cover], interface)
+        self.assertEqual(found, {COVERS: "def cccc", RANGE: "def dddd"})
+        self.sign(found)
+        # A change to either definition changes what every cover says.
+        changed = units([cover], interface | {RANGE: "def eeee"})
+        self.assertEqual(unapproved(changed, approved(self.path)), {RANGE: "def eeee"})
+        with self.assertRaisesRegex(ValueError, "Model.range is not in the Core interface snapshot"):
+            units([cover], INTERFACE | {COVERS: "def cccc"})
+        self.assertEqual(units([cover | {"statement": None}], INTERFACE), {})
 
     def test_a_hypothesis_predicate_is_bound_to_its_source_file(self):
         found = units([self.implication()], INTERFACE, self.root)

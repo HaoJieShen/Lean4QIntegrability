@@ -635,6 +635,16 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ReshetikhinCondition"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Factor $J=cuu^{\mathsf T}$ ($c\ne0$) and split $b=au+v$ with $a\ne0$, $v\ne0$, $u\cdot v=0$; let $S=u\cdot\sigma$, $V=v\cdot\sigma$, and $D=S\otimes V-V\otimes S$. Every generating bond density $h$ fixes the exchange and total one-site field. Pairing $[h_{12}+h_{23},[h_{12},h_{23}]]$ with $D_{12}+D_{23}$ kills every $K_{23}-K_{12}$ and equals $32ca\|u\|^4\|v\|^2\ne0$.'
+summary_zh = '写 $J=cuu^{\mathsf T}$（$c\ne0$）并分解 $b=au+v$（$a\ne0$，$v\ne0$，$u\cdot v=0$），记 $S=u\cdot\sigma$、$V=v\cdot\sigma$、$D=S\otimes V-V\otimes S$。任意生成键密度 $h$ 确定交换项与总单点场；以 $D_{12}+D_{23}$ 与 $[h_{12}+h_{23},[h_{12},h_{23}]]$ 求迹，消去任意 $K_{23}-K_{12}$ 且得 $32ca\|u\|^4\|v\|^2\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
 condition = "xyzZeroField"
 boundary = "periodic"
 expectation = "holds"
@@ -664,13 +674,33 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
-criterion = "ReshetikhinCondition"
-condition = "isingMixed"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxx"
 boundary = "periodic"
-expectation = "fails"
+expectation = "holds"
+summary = 'For $J = aI$, the bond density $u$ solves the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and both $u$ and $K_0$ commute with $F\otimes I + I\otimes F$ ($F = b\cdot\sigma$). With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ satisfy the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '对 $J = aI$，键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，且对任意 $F = b\cdot\sigma$，$u$ 与 $K_0$ 均与 $F\otimes I + I\otimes F$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
 scientific_status = "explicit_witness"
-summary = 'Factor $J=cuu^{\mathsf T}$ ($c\ne0$) and split $b=au+v$ with $a\ne0$, $v\ne0$, $u\cdot v=0$; let $S=u\cdot\sigma$, $V=v\cdot\sigma$, and $D=S\otimes V-V\otimes S$. Every generating bond density $h$ fixes the exchange and total one-site field. Pairing $[h_{12}+h_{23},[h_{12},h_{23}]]$ with $D_{12}+D_{23}$ kills every $K_{23}-K_{12}$ and equals $32ca\|u\|^4\|v\|^2\ne0$.'
-summary_zh = '写 $J=cuu^{\mathsf T}$（$c\ne0$）并分解 $b=au+v$（$a\ne0$，$v\ne0$，$u\cdot v=0$），记 $S=u\cdot\sigma$、$V=v\cdot\sigma$、$D=S\otimes V-V\otimes S$。任意生成键密度 $h$ 确定交换项与总单点场；以 $D_{12}+D_{23}$ 与 $[h_{12}+h_{23},[h_{12},h_{23}]]$ 求迹，消去任意 $K_{23}-K_{12}$ 且得 $32ca\|u\|^4\|v\|^2\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Uniaxial symmetric $J$ gives bond density $u$ solving the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and a simple-axis field $F = b\cdot\sigma$ makes $F\otimes I + I\otimes F$ commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ solve the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '单轴对称 $J$ 的键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，沿单重轴的 $F = b\cdot\sigma$ 使 $F\otimes I + I\otimes F$ 与 $u$、$K_0$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Normal nonsymmetric $J$ gives bond density $u$ solving the static identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$, and $(J-J^{\mathsf T})b=0$ makes $F\otimes I+I\otimes F$ ($F=b\cdot\sigma$) commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ hold on $t\in(-1,1)$.'
+summary_zh = '正规非对称 $J$ 的 $u$ 以矩阵 $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$ 交换项 $K_0$ 满足静态恒等式，$(J-J^{\mathsf T})b=0$ 使 $F\otimes I+I\otimes F$（$F=b\cdot\sigma$）与 $u$、$K_0$ 对易；$W(t)=\exp(itF)$ 时 $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$、$K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 成立。'
+scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
