@@ -12,10 +12,10 @@ Each kind of contribution has its own guide, kept in the directory it applies to
 | A Lean formalization of a criterion | Lean source and a TOML mapping alongside the criterion specification | [Formalize a criterion in Lean](Lean4QIntegrability/Criteria/README.md) |
 | An expected result | A `[[task]]` entry in the task registry | [Submit an expected result](tasks/registry/README.md) |
 | An exact specialization between models | A `[[specialization]]` entry in the task registry | [Submit a specialization between models](tasks/registry/specializations.md) |
-| A relation between criteria (`implies`, `excludes`) | A document in the knowledge base and a `[relation]` table in the TOML file beside it | [Relations between criteria](catalog/knowledge/README.md#relations-between-criteria) |
+| A relation between criteria (`implies`, `excludes`, `covers`) | A document in the knowledge base and a `[relation]` table in the TOML file beside it | [Relations between criteria](catalog/knowledge/README.md#relations-between-criteria) |
 | A proof | Lean source that compiles and an entry in the verification targets | [Submit a proof](Lean4QIntegrability/Results/README.md) |
 
-The witness or the argument behind an expected result is written in the `summary` of its entry. The [knowledge base](catalog/knowledge/README.md) collects theorems that stand on their own: lemmas, reusable witnesses and theorems outside these three kinds of relation. It gains an entry only when a maintainer decides to admit it, so propose one in an issue or in your PR.
+The witness or the argument behind an expected result is written in the `summary` of its entry. The [knowledge base](catalog/knowledge/README.md) collects theorems that stand on their own: lemmas, reusable witnesses and theorems outside these four kinds of relation. It gains an entry only when a maintainer decides to admit it, so propose one in an issue or in your PR.
 
 The contributions form a pipeline, and a different person can take each step.
 
@@ -57,7 +57,7 @@ Some checks pass only once the PR holds a signed receipt or a signed approval. T
 | Contribution | Check that waits for a signature | Who signs |
 | --- | --- | --- |
 | An expected result, a draft of a model or criterion specification, a proof | None | No one |
-| A specialization, a criterion relation without extra hypotheses | Usually none. `relations` waits when a proposition uses the definition of the relation, `Model.Specializes`, `Criterion.Implies` or `Criterion.Excludes`, for the first time | A maintainer approves the definition |
+| A specialization, a criterion relation without extra hypotheses | Usually none. `relations` waits when a proposition uses the definition of the relation, `Model.Specializes`, `Criterion.Implies`, `Criterion.Excludes` or `Criterion.Covers` (together with `Model.range`), for the first time | A maintainer approves the definition |
 | A criterion relation with extra hypotheses | `relations` | A maintainer approves the hypothesis predicate |
 | A complete model specification | `model-review` | The person running the review issues the receipt. A domain reviewer adds an approval when the review requires a human decision |
 | A complete criterion specification | `criterion-review` | The same |
