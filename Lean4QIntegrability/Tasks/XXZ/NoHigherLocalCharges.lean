@@ -8,6 +8,13 @@ public import Lean4QIntegrability.Models.XXZ.Conditions
 
 namespace Lean4QIntegrability.Tasks.XXZ.NoHigherLocalCharges
 
+namespace openFree
+
+nonrec abbrev xxx : Prop :=
+  FailsClaim XXZ.openFree NoHigherLocalCharges.openFree XXZ.xxx
+
+end openFree
+
 namespace periodic
 
 nonrec abbrev xx : Prop :=
