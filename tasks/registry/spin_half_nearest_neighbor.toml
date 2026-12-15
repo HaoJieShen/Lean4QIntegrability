@@ -990,3 +990,23 @@ expectation = "not_applicable"
 summary = 'A rank-two exchange matrix with equal left and right kernels has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Taking $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ linearly independent of $J$ gives a second strict two-local periodic sum $X$ with $[H_N,X]\in\mathcal{L}_{N,2}$ for every uniform field and all $N\ge6$, refuting two-local uniqueness.'
 summary_zh = '左右零空间相同的秩二交换矩阵具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。取其中与 $J$ 线性无关的 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ ，对任意均匀场及所有 $N\ge6$ 都得到另一严格两局域周期和 $X$ 满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'For $J=aI$, $F=b\cdot\sigma$, $D(t)=e^{itF}$ and $s=u-v$, take $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$. Simultaneous rotations commute with the swap. At zero the density is $a(2P-I)+F_1$ with nonzero exchange.'
+summary_zh = '令 $J=aI$，$F=b\cdot\sigma$，$D(t)=e^{itF}$，$s=u-v$，取 $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$。同步旋转与置换对易。零点密度为 $a(2P-I)+F_1$，交换项非零。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The field on the first site represents the family. Projecting any representing density onto the strict two-site part recovers the exchange, zero here. This contradicts condition 4 for every candidate.'
+summary_zh = '把磁场项放在第一格点即得代表链族的密度。任一代表密度的严格两格点投影均为交换项，在此恒为零。所有候选解都违反判别条件第 4 项。'
+scientific_status = "explicit_witness"
