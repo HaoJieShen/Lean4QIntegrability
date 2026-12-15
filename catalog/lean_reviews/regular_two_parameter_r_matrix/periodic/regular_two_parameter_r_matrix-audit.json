@@ -1,0 +1,258 @@
+{
+  "payload": {
+    "stage": "regular_two_parameter_r_matrix-audit",
+    "parent": "79b25a6662c9223188efba01de6997fa8646e359e8dc5422cf2743ba27b581b0",
+    "prompt_sha256": "90fedc342f84250181171b651dcf93c803ea80f7ade2048ca9f3d4f35766f895",
+    "model": "gpt-6.2-astra",
+    "session": "01a27b8a-d1f5-7891-a147-ab562b6cf485",
+    "answer": {
+      "checks": {
+        "applicable": {
+          "status": "match",
+          "location": "Scope 1–4; Applicable, ReshetikhinCondition.Applicable, IsBondDensity",
+          "evidence": "The periodic family has one dimension d≥2, unbounded positive sizes, one Hermitian density for all admitted N≥2, and a separate conditional Hermiticity test at N=1.",
+          "left_to_right": "Use the published density as the existential witness and the unboundedness of S to choose a size above each bound.",
+          "right_to_left": "IsBondDensity gives membership in D(H). Its translates have range at most two, and every H₁ has range at most one."
+        },
+        "property": {
+          "status": "match",
+          "location": "Condition (1)–(4); Satisfies, Checked, Braid, density, strictPart",
+          "evidence": "The registered witness is C=PR. One positive radius and one jointly analytic C serve every diagonal point, spectral triple, real t and admitted size.",
+          "left_to_right": "Set C=PR. Then C(z,z)=I and −i∂₁C=−iP∂₁R. Moving the swaps in the Yang–Baxter equation to the left gives the registered braid equation after cancellation.",
+          "right_to_left": "Set R=PC on the bidisc. Since P²=I, this reverses the swap calculation and recovers the published normalization and density. IsBondDensity and strictPart impose exactly (4) at zero."
+        },
+        "negation": {
+          "status": "match",
+          "location": "Both natural negations; blind.negation; Satisfies",
+          "evidence": "For an applicable H, every candidate radius and witness must fail some requirement. The failing clause and point may depend on the witness.",
+          "left_to_right": "A total checked candidate either fails analyticity or restricts to an analytic candidate whose R=PC fails a published clause.",
+          "right_to_left": "Any successful published witness would extend after multiplication by P to a successful checked witness, contradicting universal failure. Failure of one proposed formula alone cannot establish this negation."
+        },
+        "uniformity": {
+          "status": "match",
+          "location": "IsBondDensity; existential binders in Applicable and Satisfies",
+          "evidence": "The scope density precedes the length quantifier. In the property the radius and function precede all pointwise tests, and density C 0 is fixed across lengths.",
+          "left_to_right": "Use the same a at each N and the same C for all u,v,w,t, including coincident spectral parameters.",
+          "right_to_left": "Extract the outer witnesses once. The property's density at zero can itself witness scope density existence, although the two existential choices need not be identified."
+        },
+        "core": {
+          "status": "match",
+          "location": "ChainFamily.mk, Op, Boundary.starts, Chain.offset, Chain.shift, Chain.translationSum, Op.embed, Op.site, Op.tensor",
+          "evidence": "Matrices use full configurations Fin N → Fin d. Periodic starts are all Fin N, offsets are modulo N, and embed reads the ordered local configurations and enforces equality outside the image.",
+          "left_to_right": "Start j embeds the two factors at j and (j+1) mod N. At N=2 the two summands are a and PaP. The length proof 2≤N prevents a two-site sum at N=1.",
+          "right_to_left": "Expanding the Core sum gives exactly the published ordered bonds. Expanding site via tensor gives the one-factor matrix times identities used in both partial-trace subtractions."
+        },
+        "clause_placement": {
+          "status": "match",
+          "location": "Criterion.mk Applicable Satisfies; scope 4; condition (3)–(4)",
+          "evidence": "H₁ Hermiticity belongs to applicability. Real-diagonal Hermiticity, family matching at zero and strict nonvanishing at zero belong to the property.",
+          "left_to_right": "Adding H₁=iI to the swap family makes applicability false while preserving its raw property witness.",
+          "right_to_left": "Projecting the first Criterion field recovers the conditional H₁ test. Projecting the second recovers the interval test and zero-point tests independently of H₁."
+        },
+        "typed_scope": {
+          "status": "match",
+          "location": "registered_boundaries.periodic; criterion type; ChainFamily.mk",
+          "evidence": "The registered input is ChainFamily .periodic. Its single dim and full-configuration Hamiltonians implement a fixed unconstrained on-site space.",
+          "left_to_right": "Package the published periodic family using its d, positive size set and full-space operators.",
+          "right_to_left": "Read the boundary from the type and the fixed dimension and Hamiltonians from the fields. Applicable supplies d≥2 and unboundedness."
+        },
+        "degeneracy": {
+          "status": "match",
+          "location": "Condition (4); GeneralizedReshetikhinCondition.strictPart",
+          "evidence": "The first index sum traces out factor two and is placed on site zero. The second traces out factor one and is placed on site one. Both have coefficient −1/d and the full trace restores (Tr a)/d² times identity.",
+          "left_to_right": "A nonzero entry of the published strict projection gives a nonzero entry of strictPart (density C 0).",
+          "right_to_left": "A nonzero strictPart matrix has a nonzero entry of the displayed projection. Scope admits constants and one-site terms even though they have zero strict part."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "reference.property; aliases D3, D5–D7, D9, D11–D13; Lean correspondence",
+          "evidence": "The reference uses unchecked R and ordered embeddings 12,13,23. D12 embeds at sites (0,1) and D13 at (1,2). D13 is the alias for rightBond. The reference's nonzero real square expresses positivity, and diff is the entrywise joint complex-linear remainder test.",
+          "left_to_right": "On the open bidisc, joint complex differentiability gives holomorphy. Multiply by P, extend off the bidisc, and cancel the common reversal P₁₃ to obtain D5. The first derivative coefficient A gives D9=−iPA.",
+          "right_to_left": "Restrict PC to the bidisc. Finite-dimensional analyticity gives the reference remainder estimates and unique partial derivatives. Reinsert the reversal to obtain the ordered three-factor equation. Matrix nonzero is equivalent to the reference's nonzero-entry test."
+        },
+        "0:structure:applicable.domain": {
+          "status": "match",
+          "location": "Natural tree 0 applicability input; criterion type",
+          "evidence": "The tree specifies periodic in its body.",
+          "left_to_right": "Its periodic H supplies a ChainFamily .periodic.",
+          "right_to_left": "The typed input supplies the tree's boundary clause."
+        },
+        "0:structure:applicable.body.args[1]": {
+          "status": "match",
+          "location": "Tree 0 full-space atom and nested unboundedness atom; ChainFamily and D10",
+          "evidence": "The aligned nodes express different conjuncts. Full-space typing and unboundedness both occur in the complete scope.",
+          "left_to_right": "Use the tree's full tensor spaces for the Hamiltonian field and its unbounded S to find m≥k.",
+          "right_to_left": "The Op index includes every configuration, and the bound witnesses in D10 make S unbounded."
+        },
+        "0:structure:applicable.body.args[2]": {
+          "status": "match",
+          "location": "Tree 0 localSpace atom and nested density; D11",
+          "evidence": "The tree separately states the range consequence of its common-density hypothesis.",
+          "left_to_right": "Take the nested Hermitian a and its matching equations as the D11 witness.",
+          "right_to_left": "Each translated a is supported in two consecutive periodic sites, so its sum lies in localSpace. At length one the entire operator is one-site."
+        },
+        "0:structure:applicable.body.args[3]": {
+          "status": "match",
+          "location": "Tree 0 dimension block; D4, D10, D11",
+          "evidence": "The block combines family data, unboundedness, density existence and the H₁ implication. D4 places the last implication after D10.",
+          "left_to_right": "Read d from H, unpack the block into D10, and apply the implication to any proof of 1∈S.",
+          "right_to_left": "Choose H.dim for d, collect D10 and the typed full spaces, and use D4's last conjunct whenever length one is admitted."
+        },
+        "0:structure:property.domain": {
+          "status": "match",
+          "location": "Tree 0 property input; D7",
+          "evidence": "The property is evaluated at the registered periodic family.",
+          "left_to_right": "Instantiate H at the periodic entry.",
+          "right_to_left": "Read the same H as a chain family with its boundary fixed."
+        },
+        "0:structure:property.body.domain": {
+          "status": "match",
+          "location": "Tree 0 radius binder; D7",
+          "evidence": "Both radius domains require a strictly positive real.",
+          "left_to_right": "Unpack the radius and its proof of positivity.",
+          "right_to_left": "Pair the real witness with D7's proof of 0<ρ."
+        },
+        "0:structure:property.body.body.domain": {
+          "status": "match",
+          "location": "Tree 0 holomorphic witness domain; Checked and AnalyticOnNhd",
+          "evidence": "Only values and derivatives on the open bidisc enter the test.",
+          "left_to_right": "Define C=PR there and assign zero outside. Every interior point has a neighborhood on which C is analytic.",
+          "right_to_left": "Restrict the total analytic-on-the-bidisc C and multiply by P. Each entry of PC is holomorphic there."
+        },
+        "0:structure:property.body.body.body": {
+          "status": "match",
+          "location": "Tree 0 four clauses; D7 conjunction",
+          "evidence": "D7 makes analyticity explicit and flattens the zero-point conjunction. Metric.ball 0 ρ is the published open disc.",
+          "left_to_right": "C=PR turns P into I on the diagonal and converts the three-factor equation to D5. Its density is h, so restricting the size binder to admitted N≥2 supplies D11 and the strict test.",
+          "right_to_left": "R=PC reverses normalization and braid conversion. Regroup D11's Hermiticity and size equations with strictPart≠0 to recover (4), keeping (3) throughout the real interval."
+        },
+        "1:structure:applicable.domain": {
+          "status": "match",
+          "location": "Natural tree 1 applicability input; criterion type",
+          "evidence": "The boundary atom selects the registered periodic input.",
+          "left_to_right": "Encode that family with boundary index .periodic.",
+          "right_to_left": "The index discharges the periodic atom for the given family."
+        },
+        "1:structure:applicable.body.args[1]": {
+          "status": "match",
+          "location": "Tree 1 unconstrained-space atom and strict bound; ChainFamily and D10",
+          "evidence": "The type implements the full space. The tree states unboundedness later using N>B.",
+          "left_to_right": "Use full-space H and weaken N>B to N≥B.",
+          "right_to_left": "Read all configurations from the Hamiltonian type and apply D10 at B+1 to obtain N>B."
+        },
+        "1:structure:applicable.body.args[2]": {
+          "status": "match",
+          "location": "Tree 1 range and density clauses; D11 and translationSum",
+          "evidence": "The common density explicitly appears later in the tree. Range alone would be insufficient.",
+          "left_to_right": "Use that density and its equations, including a+PaP at N=2.",
+          "right_to_left": "D11 supplies the common density. Its periodic embeddings give the stated range bound for N≥2, and every length-one operator has the required range."
+        },
+        "1:structure:applicable.body.args[3]": {
+          "status": "match",
+          "location": "Tree 1 dimension block; ChainFamily.positive, D4 and D10",
+          "evidence": "The tree groups fixed dimension, full spaces, positive unbounded sizes, uniform density and conditional H₁ Hermiticity.",
+          "left_to_right": "Identify d with H.dim, weaken the strict size bound, use the common density for D10, and apply the H₁ implication to its membership proof.",
+          "right_to_left": "Take d=H.dim, obtain positivity from the family, apply unboundedness at B+1, and unpack the density and length-one conjuncts."
+        },
+        "1:structure:property.domain": {
+          "status": "match",
+          "location": "Tree 1 property input; D7",
+          "evidence": "Both predicates concern H at the periodic registration.",
+          "left_to_right": "Specialize the tree's family to its periodic instance.",
+          "right_to_left": "Use the typed H as that instance, with the same sizes and Hamiltonians."
+        },
+        "1:structure:property.body.domain": {
+          "status": "match",
+          "location": "Tree 1 real radius and positivity conjunct; D7",
+          "evidence": "Tree 1 states positivity immediately inside the real binder.",
+          "left_to_right": "Combine ρ with the conjunct ρ>0 to obtain a positive radius.",
+          "right_to_left": "Use the underlying real and its positivity proof for the two tree components."
+        },
+        "1:structure:property.body.body": {
+          "status": "match",
+          "location": "Tree 1 witness and four clauses; D7",
+          "evidence": "The tree places holomorphy in the witness type and nests density membership inside (4). The entry places each requirement in the conjunction for one checked witness.",
+          "left_to_right": "Retain the positive radius and extend PR from its bidisc. Cancel the swaps for D5, differentiate the first argument for D9, and unpack (4) into D11 and D3≠0.",
+          "right_to_left": "Restrict PC, restore the swaps for (2), and use −iP∂₁(PC)=−i∂₁C for (3) and (4). Group the Hermitian density and all length equations into membership in D(H)."
+        },
+        "probe:case-53": {
+          "status": "match",
+          "location": "Test row 1; probe case-53; D7 and D9",
+          "evidence": "The probe gets the family verdict right but incorrectly rejects the published witness by using unchecked R directly as C. Its proposed replacement is precisely the checked form of that witness.",
+          "left_to_right": "R=P+i(u−v)I gives C=I+i(u−v)P and h=P. The additive spectral differences and adjacent-swap braid identity give (2).",
+          "right_to_left": "Multiplying the probe's successful C by P recovers the exact published R. The probe's witness rejection is a reconstruction error."
+        },
+        "probe:case-54": {
+          "status": "match",
+          "location": "Test row 2; probe case-54; real-diagonal conjunct",
+          "evidence": "The probe correctly rejects this witness and preserves the family verdict. Its identity-valued derivative applies the checked convention to the raw formula.",
+          "left_to_right": "Writing f(u)=iu+u² gives C=I+(f(u)−f(v))P. Additivity preserves braid, but h(t)=(1−2it)P fails Hermiticity at every nonzero real t.",
+          "right_to_left": "PC recovers the quadratic proposal with diagonal P and valid zero-point density P. Its failure is confined to (3), and the rational witness still works."
+        },
+        "probe:case-55": {
+          "status": "match",
+          "location": "Test row 3; probe case-55; D4 and D11",
+          "evidence": "The probe agrees that the raw property persists and applicability is equivalent to Hermiticity of H₁.",
+          "left_to_right": "A Hermitian H₁ supplies the additional D4 conjunct without changing any required sum.",
+          "right_to_left": "At admitted size one D4 forces Hermiticity, excluding iI. D7 continues to use only sizes N≥2."
+        },
+        "probe:case-56": {
+          "status": "match",
+          "location": "Test row 4; probe case-56; D3 and D11",
+          "evidence": "Constant R=P corresponds to C=I and fails only strict nonvanishing. The probe's stronger family-level obstruction follows from length three.",
+          "left_to_right": "The zero density gives applicability. The constant witness is regular, satisfies braid and has Hermitian zero density matching every H_N.",
+          "right_to_left": "For any matching a, take the normalized trace over site 2 of Q₃[a]=0. The (0,1) bond survives as a and the other bonds reduce to one-site matrices. Applying strictPart forces a^(2)=0, excluding every witness."
+        },
+        "probe:contrast": {
+          "status": "match",
+          "location": "Probe contrast and alternative; test rows 1–4",
+          "evidence": "The main contrast correctly distinguishes witness failure, scope failure and family-level failure. Its alternative incorrectly attributes diagonal failure to the published formulas.",
+          "left_to_right": "All three displayed R formulas have diagonal P and their checked forms have diagonal I. The quadratic witness fails (3), and the constant witness fails the strict test.",
+          "right_to_left": "Undoing the checked convention preserves the successful rational witness for rows 1–3 wherever applicable. Only the length-three obstruction rules out all witnesses in row 4."
+        }
+      },
+      "candidate": {
+        "family": "Periodic d=2, S={2,4,6,…}, H_N=Q_N[2P].",
+        "applicable": true,
+        "property": true,
+        "derivation": "Even lengths are unbounded and 2P is a common Hermitian density. Take ρ=1 and R=P+2i(u−v)I, the rational solution with both spectral arguments scaled by two. Its density is 2P throughout the real interval. The strict part 2P−I has entry 2 between 01 and 10."
+      },
+      "mutations": [
+        {
+          "change": "Raise the density-matching threshold from N≥2 to N≥3 in IsBondDensity.",
+          "discriminating_test": "Take periodic d=2, all N≥2, H₂=0 and H_N=Q_N[P] for N≥3. Original applicability and property are false. Both mutated predicates are true.",
+          "reason": "At N=3 the normalized partial trace over one site followed by strict projection forces a^(2)=P^(2) for every matching a. At N=2 the strict part of a+PaP must therefore be 2P^(2)≠0, contradicting H₂=0. The mutant accepts density P and the rational witness."
+        },
+        {
+          "change": "Replace the single applicability density by a Hermitian density chosen separately for each admitted N≥2.",
+          "discriminating_test": "For d=2 and all N≥2 set H_N=0 at even lengths and H_N=NI at odd lengths. Original applicability is false and mutated applicability is true.",
+          "reason": "The mutant uses 0 or I according to parity. For a common density, the normalized trace of H_N divided by N equals Tr(a)/4 at every length, whereas the test alternates between zero and one."
+        },
+        {
+          "change": "Move the conditional length-one Hermiticity test from applicability to the property.",
+          "discriminating_test": "Use the rational swap family at all N≥2 and append H₁=iI. The original (applicable, property) pair is (false,true) and the mutant gives (true,false).",
+          "reason": "The same rational witness matches every required density sum. Only the field containing the failed H₁ test changes."
+        }
+      ],
+      "coverage": [
+        {
+          "row": 1,
+          "evidence": "Mathematical witness calculation: C=I+i(u−v)P has additive braid coefficients, h=P and strict part P−I/d≠0. Probe 53 agrees on existence but mislabels the raw witness. The supplied Lean declarations define the obligations. No row-specific Lean theorem or numerical evaluation is supplied."
+        },
+        {
+          "row": 2,
+          "evidence": "Mathematical witness calculation: f(u)−f(v) with f(u)=iu+u² retains additivity. The derivative gives (1−2it)P, which fails (3) arbitrarily close to zero. Probe 54 agrees after normalization. No row-specific Lean theorem or numerical evaluation is supplied."
+        },
+        {
+          "row": 3,
+          "evidence": "The D4 and D11 definitions directly locate the H₁ test and the N≥2 guard. The unchanged rational witness proves the property mathematically for either choice of H₁. Probe 55 agrees. No row-specific Lean theorem or numerical evaluation is supplied."
+        },
+        {
+          "row": 4,
+          "evidence": "Zero witnesses scope, and C=I has zero derivative, so the proposed witness fails only strict nonvanishing. Probe 56 additionally gives a mathematical proof of family-level failure by normalized partial trace at N=3. No row-specific Lean theorem or numerical evaluation is supplied."
+        }
+      ]
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED+vLk1J2yGuAREQO3X50nnM14VKB1jdBumEr\nwVMJ/xnK0dosP3RUzkde1HWPXMion+wrW6GvtEzChYIgRb0HMN\n-----END SSH SIGNATURE-----\n"
+}

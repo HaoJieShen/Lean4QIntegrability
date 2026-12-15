@@ -1,0 +1,193 @@
+{
+  "payload": {
+    "stage": "regular_two_parameter_r_matrix-original-blind",
+    "parent": "1d97446cd4ca299d2d50839b01c43afe6efcca26b8233aa3fdc9bbec9d71f199",
+    "prompt_sha256": "39d40d9c033adb165bdcb55974780f3cd4d36835c1133b209ab65fe36c9fa364",
+    "model": "gpt-6.2-astra",
+    "session": "01a27b8a-116f-7c42-bbc3-dc522db6239c",
+    "answer": {
+      "applicable": {
+        "op": "given",
+        "name": "H",
+        "domain": "ChainFamily(periodic)",
+        "depends": [],
+        "body": {
+          "op": "and",
+          "args": [
+            {
+              "op": "atom",
+              "text": "2 ≤ dim(@H)"
+            },
+            {
+              "op": "forall",
+              "name": "k",
+              "domain": "ℕ",
+              "depends": [],
+              "body": {
+                "op": "exists",
+                "name": "m",
+                "domain": "sizes(@H)",
+                "depends": [
+                  "H",
+                  "k"
+                ],
+                "body": {
+                  "op": "atom",
+                  "text": "@k ≤ @m"
+                }
+              }
+            },
+            {
+              "op": "exists",
+              "name": "h",
+              "domain": "Op(Fin(dim(@H)), Fin(2))",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "atom",
+                    "text": "IsHermitian(@h)"
+                  },
+                  {
+                    "op": "forall",
+                    "name": "n",
+                    "domain": "{n ∈ sizes(@H) | 2 ≤ n}",
+                    "depends": [
+                      "H"
+                    ],
+                    "body": {
+                      "op": "atom",
+                      "text": "translationSum(periodic, length = @n, density = @h) = hamiltonian(@H, @n)"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "forall",
+              "name": "p",
+              "domain": "proofs of 1 ∈ sizes(@H)",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "atom",
+                "text": "IsHermitian(hamiltonian(@H, 1, @p))"
+              }
+            }
+          ]
+        }
+      },
+      "property": {
+        "op": "given",
+        "name": "H",
+        "domain": "ChainFamily(periodic)",
+        "depends": [],
+        "body": {
+          "op": "exists",
+          "name": "r",
+          "domain": "positive real numbers",
+          "depends": [
+            "H"
+          ],
+          "body": {
+            "op": "exists",
+            "name": "R",
+            "domain": "ℂ × ℂ → Op(Fin(dim(@H)), Fin(2))",
+            "depends": [
+              "H",
+              "r"
+            ],
+            "body": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "atom",
+                  "text": "AnalyticOnNhd(ℂ, @R, Bℂ(0,@r) × Bℂ(0,@r))"
+                },
+                {
+                  "op": "forall",
+                  "name": "z",
+                  "domain": "Bℂ(0,@r)",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "@R(@z,@z) = I"
+                  }
+                },
+                {
+                  "op": "forall",
+                  "name": "u",
+                  "domain": "Bℂ(0,@r)",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "forall",
+                    "name": "v",
+                    "domain": "Bℂ(0,@r)",
+                    "depends": [
+                      "r"
+                    ],
+                    "body": {
+                      "op": "forall",
+                      "name": "w",
+                      "domain": "Bℂ(0,@r)",
+                      "depends": [
+                        "r"
+                      ],
+                      "body": {
+                        "op": "atom",
+                        "text": "D13(@R(@u,@v)) * D12(@R(@u,@w)) * D13(@R(@v,@w)) = D12(@R(@v,@w)) * D13(@R(@u,@w)) * D12(@R(@u,@v))"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "forall",
+                  "name": "t",
+                  "domain": "{t ∈ ℝ | -@r < t < @r}",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "IsHermitian(-i • ∂₁@R(@t,@t))"
+                  }
+                },
+                {
+                  "op": "atom",
+                  "text": "IsHermitian(-i • ∂₁@R(0,0))"
+                },
+                {
+                  "op": "forall",
+                  "name": "n",
+                  "domain": "{n ∈ sizes(@H) | 2 ≤ n}",
+                  "depends": [
+                    "H"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "translationSum(periodic, length = @n, density = -i • ∂₁@R(0,0)) = hamiltonian(@H, @n)"
+                  }
+                },
+                {
+                  "op": "atom",
+                  "text": "D3(-i • ∂₁@R(0,0)) ≠ 0"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "negation": "Exhibit an applicable periodic family H and prove that every positive radius r and every candidate R fail at least one requirement. For each pair, it suffices to show failure of complex analyticity at some point of the bidisc, a diagonal value different from the identity, a triple violating the stated product equality, a real t in (-r,r) where -i times the first complex partial derivative at (t,t) is non-Hermitian, an admitted length n ≥ 2 where the periodic sum of the density derived at zero differs from H(n), or vanishing of D3 of that density. The failing requirement and its witness may depend on r and R.",
+      "ambiguities": []
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAvPNaNt4+JIMMMFD34tCkAojX2hC0+F3BUMP\n2DZCN3/IuCE1F4orL8V3k5Bm2+KS1n/YTaDd3VnrhwbqqBeWIK\n-----END SSH SIGNATURE-----\n"
+}

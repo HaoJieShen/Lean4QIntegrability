@@ -1,0 +1,26 @@
+{
+  "payload": {
+    "stage": "regular_two_parameter_r_matrix-crosswalk",
+    "parent": "d53d99a3f3be9cee4892a3df661fc92d48a4fd5e137ea8807cdced42442cc220",
+    "prompt_sha256": "47eae98526e76b69131c8769aaf52430e7f798831276551eddb58da3d942cf7b",
+    "model": "gpt-6.2-astra",
+    "session": "01a27b8d-16e2-71b0-87e4-694ce2cbef40",
+    "answer": {
+      "lean:RegularTwoParameterRMatrix.criterion": {
+        "status": "match",
+        "location": "Lean4QIntegrability/Criteria/RegularTwoParameterRMatrix/Basic.lean, declarations `criterion`, `Applicable`, `Satisfies`, `Checked`, `Braid`, and `density`.",
+        "evidence": [
+          "Registration and input. The elaborated declaration is `Criterion.mk Applicable Satisfies` at type `Criterion (ChainFamily Boundary.periodic)`. `ChainFamily` fixes one dimension d, requires every allowed length to be positive, and assigns each allowed N a complex matrix indexed by configurations `Fin N → Fin d`. This is the full tensor-product space in the `chainFamily` and sites catalogs.",
+          "Scope. `ReshetikhinCondition.Applicable` requires d ≥ 2, an allowed N ≥ B for every natural bound B, and one Hermitian two-site density witnessing the family equations at every allowed N ≥ 2. The density may contain scalar and one-site terms. `Applicable` additionally requires H₁ to be Hermitian whenever 1 is allowed. At length one this is the only Hamiltonian check.",
+          "Periodic density sum. `IsBondDensity` uses `translationSum periodic`. `Boundary.starts` includes every start j exactly once, `Chain.shift` sends local index k to (j+k) mod N, and `Op.embed` preserves this factor order and acts by identity elsewhere. This implements the catalog’s `densitySum` on two consecutive sites, including both (0,1) and (1,0) at N = 2.",
+          "Existence and clause (1). For each family, `Satisfies` chooses one real ρ > 0 and one `C : Checked H.dim` shared by all clauses. On the open bidisc, `AnalyticOnNhd ℂ C` expresses joint analyticity of the finite matrix, equivalently of every entry. Any bidisc witness can be assigned arbitrary values outside it. The invertible change C = PR preserves analyticity, and P² = I makes C(z,z) = I equivalent to R(z,z) = P for every complex z in the disc.",
+          "Clause (2). The shifts defining `leftBond` and `rightBond` place the two factors on sites 12 and 23 respectively in one-based notation. Substituting R = PC in the ordered Yang–Baxter equation and moving the swaps to the left gives the same reversal P₁₃ on both sides. Cancelling it gives exactly `Braid`: C₂₃(u,v) C₁₂(u,w) C₂₃(v,w) = C₁₂(v,w) C₂₃(u,w) C₁₂(u,v). The three disc quantifiers are independent and include coincident parameters.",
+          "Clause (3). `density C t` takes the complex derivative of u ↦ C(u,t) at u = t with t held fixed, then multiplies by −i. Since P is constant, this is −iP ∂₁R(t,t). `Satisfies` requires Hermiticity for every real t in the open interval (−ρ,ρ).",
+          "Clause (4). `IsBondDensity H (density C 0)` requires h(0) itself to be Hermitian and reproduce the family at every allowed N ≥ 2. The separate scope witness need not be chosen in advance as h(0). For a = h(0), `strictPart` traces over the second and first factors respectively, places the results on sites 0 and 1 via `Op.site`, subtracts each with coefficient 1/d, and adds (Tr a)/d² times the identity. Its nonzero test and the family equations apply only at zero.",
+          "No previous declaration was supplied for comparison."
+        ]
+      }
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBB9anSgXcMvj46fzkI6WHSW2e1pur07GVAkD\nKxecUkecHDiCfsgDIs+Pywpn3jt+41fJnMGooxBJRXGpdpc1YM\n-----END SSH SIGNATURE-----\n"
+}

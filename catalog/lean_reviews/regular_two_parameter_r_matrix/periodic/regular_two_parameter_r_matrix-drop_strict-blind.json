@@ -1,0 +1,219 @@
+{
+  "payload": {
+    "stage": "regular_two_parameter_r_matrix-drop_strict-blind",
+    "parent": "21cc47af962f76260d47a331c0f330d506d74d8b0aac5b8b4c2a2f7315034b1d",
+    "prompt_sha256": "9b8295605cf5aae24938efa1b918f6b77bb30a49d5e9b2aac57ffd3baecdd8c8",
+    "model": "gpt-6.2-astra",
+    "session": "01a27b8c-7493-7690-9e1d-5387f619a2ad",
+    "answer": {
+      "applicable": {
+        "op": "given",
+        "name": "H",
+        "domain": "ChainFamily(periodic)",
+        "depends": [],
+        "body": {
+          "op": "and",
+          "args": [
+            {
+              "op": "atom",
+              "text": "2 ≤ dim(@H)"
+            },
+            {
+              "op": "forall",
+              "name": "bound",
+              "domain": "ℕ",
+              "depends": [],
+              "body": {
+                "op": "exists",
+                "name": "size",
+                "domain": "sizes(@H)",
+                "depends": [
+                  "H",
+                  "bound"
+                ],
+                "body": {
+                  "op": "atom",
+                  "text": "@bound ≤ @size"
+                }
+              }
+            },
+            {
+              "op": "exists",
+              "name": "h",
+              "domain": "Op(Fin(dim(@H)), Fin(2))",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "atom",
+                    "text": "IsHermitian(@h)"
+                  },
+                  {
+                    "op": "forall",
+                    "name": "n",
+                    "domain": "ℕ",
+                    "depends": [],
+                    "body": {
+                      "op": "forall",
+                      "name": "p",
+                      "domain": "proof of @n ∈ sizes(@H)",
+                      "depends": [
+                        "H",
+                        "n"
+                      ],
+                      "body": {
+                        "op": "forall",
+                        "name": "q",
+                        "domain": "proof of 2 ≤ @n",
+                        "depends": [
+                          "n"
+                        ],
+                        "body": {
+                          "op": "atom",
+                          "text": "translationSum(periodic, @q, @h) = hamiltonian(@H, @n, @p)"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "forall",
+              "name": "pOne",
+              "domain": "proof of 1 ∈ sizes(@H)",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "atom",
+                "text": "IsHermitian(hamiltonian(@H, 1, @pOne))"
+              }
+            }
+          ]
+        }
+      },
+      "property": {
+        "op": "given",
+        "name": "H",
+        "domain": "ChainFamily(periodic)",
+        "depends": [],
+        "body": {
+          "op": "exists",
+          "name": "r",
+          "domain": "positive real numbers",
+          "depends": [
+            "H"
+          ],
+          "body": {
+            "op": "exists",
+            "name": "R",
+            "domain": "(ℂ × ℂ) → Op(Fin(dim(@H)), Fin(2))",
+            "depends": [
+              "H",
+              "r"
+            ],
+            "body": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "atom",
+                  "text": "AnalyticOnNhd(ℂ, @R, ballℂ(0, @r) × ballℂ(0, @r))"
+                },
+                {
+                  "op": "forall",
+                  "name": "z",
+                  "domain": "ballℂ(0, @r)",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "@R(@z, @z) = 1"
+                  }
+                },
+                {
+                  "op": "forall",
+                  "name": "u",
+                  "domain": "ballℂ(0, @r)",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "forall",
+                    "name": "v",
+                    "domain": "ballℂ(0, @r)",
+                    "depends": [
+                      "r"
+                    ],
+                    "body": {
+                      "op": "forall",
+                      "name": "w",
+                      "domain": "ballℂ(0, @r)",
+                      "depends": [
+                        "r"
+                      ],
+                      "body": {
+                        "op": "atom",
+                        "text": "embed(shift(1, D2), @R(@u, @v)) * embed(shift(0, D2), @R(@u, @w)) * embed(shift(1, D2), @R(@v, @w)) = embed(shift(0, D2), @R(@v, @w)) * embed(shift(1, D2), @R(@u, @w)) * embed(shift(0, D2), @R(@u, @v))"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "forall",
+                  "name": "t",
+                  "domain": "real open interval (-@r, @r)",
+                  "depends": [
+                    "r"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "IsHermitian((-i) • (∂₁@R)(@t, @t))"
+                  }
+                },
+                {
+                  "op": "atom",
+                  "text": "IsHermitian((-i) • (∂₁@R)(0, 0))"
+                },
+                {
+                  "op": "forall",
+                  "name": "n",
+                  "domain": "ℕ",
+                  "depends": [],
+                  "body": {
+                    "op": "forall",
+                    "name": "p",
+                    "domain": "proof of @n ∈ sizes(@H)",
+                    "depends": [
+                      "H",
+                      "n"
+                    ],
+                    "body": {
+                      "op": "forall",
+                      "name": "q",
+                      "domain": "proof of 2 ≤ @n",
+                      "depends": [
+                        "n"
+                      ],
+                      "body": {
+                        "op": "atom",
+                        "text": "translationSum(periodic, @q, (-i) • (∂₁@R)(0, 0)) = hamiltonian(@H, @n, @p)"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "negation": "Exhibit an applicable periodic family H and prove that every positive radius r and every candidate R for H fail at least one requirement. For each pair, it suffices to establish failure of complex analyticity at a point of the open bidisc, a diagonal point in the disc where R differs from the identity, a triple in the disc where the displayed matrix products differ, a real t in (-r,r) where (-i) times the first complex partial derivative at (t,t) is non-Hermitian, or an admitted size n ≥ 2 where the periodic translation sum of that density at zero differs from H's Hamiltonian. The failing requirement and its witness may depend on r and R.",
+      "ambiguities": []
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEC2BuV5XAn99Qdv1CQAr9ITij8gYrWlJ/O6qc\nxGLpO7AL9X46/nQJqfnRzjolE9dp9MGf3YskRuZChyBjsawLgO\n-----END SSH SIGNATURE-----\n"
+}

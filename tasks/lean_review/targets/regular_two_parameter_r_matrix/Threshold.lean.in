@@ -1,0 +1,14 @@
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open ReshetikhinCondition (IsBondDensity)
+
+theorem thresholdAccepted : criterion.applicable threshold ∧ criterion.property threshold := by
+  have gen : IsBondDensity threshold (flipTwo 2) := by
+    refine ⟨flipHermitian, ?_⟩
+    intro N _ h
+    simp [threshold, show N ≠ 2 by omega, spinSum]
+  refine ⟨⟨⟨le_rfl, above, _, gen⟩, ?_⟩, swapCase le_rfl gen⟩
+  intro h
+  exact absurd h (by decide : ¬2 ≤ 1)
+
+end ReviewChecks

@@ -1,0 +1,115 @@
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open ReshetikhinCondition (IsBondDensity)
+open scoped Matrix.Norms.Operator
+
+-- A constant product vector sees N copies of the same diagonal entry.
+private theorem vacuum {N : ℕ} (h : 2 ≤ N) (A : Two 2) :
+    spinSum h A (fun _ => 0) (fun _ => 0) = (N : ℂ) * A (fun _ => 0) (fun _ => 0) := by
+  simp [spinSum, Chain.translationSum, Boundary.starts, Matrix.sum_apply, Op.embed_apply,
+    Function.comp_def]
+
+private theorem impossible (A : Two 2) (h : spinSum (N := 2) (by decide) A = 0)
+    (k : spinSum (N := 3) (by decide) A (fun _ => 0) (fun _ => 0) = 3) : False := by
+  have e := vacuum (N := 2) (by decide) A
+  rw [h] at e
+  rw [vacuum] at k
+  norm_num at e k
+  exact zero_ne_one (e.symm.trans k)
+
+private theorem noThreshold (A : Two 2) : ¬ IsBondDensity threshold A := by
+  intro h
+  apply impossible A (h.2 2 (show 2 ≤ 2 by decide) (by decide))
+  have e : spinSum (N := 3) (by decide) A = spinSum (N := 3) (by decide) (flipTwo 2) :=
+    h.2 3 (show 2 ≤ 3 by decide) (by decide)
+  rw [e]
+  rw [vacuum]
+  simp [flipTwo, swap_apply, Function.comp_def]
+
+theorem thresholdRejected : ¬ criterion.applicable threshold ∧ ¬ criterion.property threshold := by
+  constructor
+  · rintro ⟨⟨_,_,a,ha⟩,_⟩
+    exact noThreshold a ha
+  · rintro ⟨_,_,C,_,_,_,_,h,_⟩
+    exact noThreshold (density C 0) h
+
+theorem parityOutside : ¬ criterion.applicable parity := by
+  rintro ⟨⟨_,_,a,ha⟩,_⟩
+  apply impossible a
+  · exact (ha.2 2 (show 2 ≤ 2 by decide) (by decide)).trans (by simp [parity, show Even 2 by decide])
+  · have e : spinSum (N := 3) (by decide) a = (3 : ℂ) • 1 := by
+      exact (ha.2 3 (show 2 ≤ 3 by decide) (by decide)).trans (by simp [parity, show ¬Even 3 by decide])
+    rw [e]
+    simp
+
+theorem lengthOne : ¬ criterion.applicable (oneSite Complex.I) ∧
+    criterion.property (oneSite Complex.I) := by
+  refine ⟨fun h => badOne (h.2 _), swapCase (by exact le_rfl) ⟨flipHermitian, ?_⟩⟩
+  intro N _ h
+  simp [oneSite, h, spinSum]
+
+theorem goodOne : criterion.applicable (oneSite 0) ∧ criterion.property (oneSite 0) := by
+  have h : IsBondDensity (oneSite 0) (flipTwo 2) := by
+    refine ⟨flipHermitian, ?_⟩
+    intro N _ hn
+    simp [oneSite, hn, spinSum]
+  refine ⟨⟨⟨le_rfl,fun m => ⟨m+1,Nat.zero_lt_succ _,Nat.le_succ _⟩,_,h⟩,?_⟩,swapCase le_rfl h⟩
+  intro _
+  simp [oneSite]
+
+end ReviewChecks
+
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open ReshetikhinCondition (IsBondDensity)
+open scoped Matrix.Norms.Operator
+
+private abbrev doubled : Two 2 := (2 : ℂ) • flipTwo 2
+
+private abbrev evenSwap : ChainFamily .periodic where
+  dim := 2
+  sizes := {N | 2 ≤ N ∧ Even N}
+  positive _ h := Nat.lt_of_lt_of_le (by decide : 0 < 2) h.1
+  hamiltonian _ h := spinSum h.1 doubled
+
+private theorem doubledSelf : doubled.IsHermitian := by
+  rw [Matrix.IsHermitian, doubled, Matrix.conjTranspose_smul, flipHermitian.eq]
+  simp
+
+private theorem doubleGen : IsBondDensity evenSwap doubled :=
+  ⟨doubledSelf,fun _ _ _ => rfl⟩
+
+theorem evenCandidate : criterion.applicable evenSwap ∧ criterion.property evenSwap := by
+  let f := fun u : ℂ => Complex.I * 2 * u
+  have value (t : ℝ) : density (rational 2 f) t = doubled := by
+    rw [rationalDensity f t _ ((hasDerivAt_id' (t : ℂ)).const_mul (Complex.I * 2))]
+    simp [← mul_assoc, doubled]
+  refine ⟨⟨⟨le_rfl, ?_,_,doubleGen⟩,?_⟩, 1,one_pos,rational 2 f,?_,?_,
+    fun u _ v _ w _ => rationalBraid f u v w,?_,?_,?_⟩
+  · intro m
+    exact ⟨(m+1)+(m+1),⟨by omega, m+1,rfl⟩,by omega⟩
+  · intro h
+    exact absurd h.1 (by decide : ¬2 ≤ 1)
+  · intro p _
+    exact analyticAt_const.add (((analyticAt_const.mul analyticAt_fst).sub
+      (analyticAt_const.mul analyticAt_snd)).smul analyticAt_const)
+  · intro z _
+    simp [rational]
+  · intro t _
+    rw [value]
+    exact doubledSelf
+  · rw [value]
+    exact doubleGen
+  · rw [value]
+    intro h
+    let x : Fin 2 → spin := ![0,1]
+    let y : Fin 2 → spin := ![1,0]
+    have e : x ∘ Equiv.swap 0 1 = y := by funext i; fin_cases i <;> rfl
+    have ne : x ≠ y := by decide
+    have h₀ : x 0 ≠ y 0 := by decide
+    have h₁ : x 1 ≠ y 1 := by decide
+    have cell := congrFun₂ h x y
+    norm_num [GeneralizedReshetikhinCondition.strictPart, Op.site, Op.tensor_apply,
+      Fin.prod_univ_two, h₀, h₁, ne, doubled, flipTwo, swap_apply, e] at cell
+
+end ReviewChecks

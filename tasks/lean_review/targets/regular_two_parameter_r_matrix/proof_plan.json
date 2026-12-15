@@ -1,0 +1,15 @@
+{
+  "regular_two_parameter_r_matrix/periodic": {
+    "mutations": {
+      "b3519d8667894bceb3886e7ef3bdbe1357c7e0f5009f4ba9adc6ef9dba91a8f8": "threshold_three",
+      "e51ead18df874adfb683cf8fc398fc79d32a0812fe441498e0cdd9ca53cbb263": "sizewise_density",
+      "4aa6242c9a2de047b54b0cac212a4ac687d29872a712063e3050c037034f31ca": "move_one"
+    },
+    "candidate": {
+      "sha256": "8bfb59c49e9379d501fc707cf9c2c1a20cd45ae14b909b3ec4ec3b149535929c",
+      "theorems": [
+        "evenCandidate"
+      ]
+    }
+  }
+}

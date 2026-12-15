@@ -1,0 +1,11 @@
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+
+theorem movedOne : criterion.applicable (oneSite Complex.I) ∧
+    ¬ criterion.property (oneSite Complex.I) := by
+  refine ⟨⟨le_rfl, fun m => ⟨m+1,Nat.zero_lt_succ _,Nat.le_succ _⟩,flipTwo 2,
+    flipHermitian,?_⟩,fun h => badOne (h.1 _)⟩
+  intro N _ hn
+  simp [oneSite, hn, spinSum]
+
+end ReviewChecks

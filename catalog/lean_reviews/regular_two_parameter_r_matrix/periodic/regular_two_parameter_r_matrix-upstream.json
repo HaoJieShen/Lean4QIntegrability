@@ -1,0 +1,533 @@
+{
+  "payload": {
+    "target": "regular_two_parameter_r_matrix",
+    "specification": {
+      "sections": {
+        "Criterion condition": "281c0cd5ff15f047ac7c0ce7f59dd385b3504a0de76404444248e86cb3230a28",
+        "Scope": "8527887d21853a0edf52c74480ba813ba79ac7df2e1785b49b38d986041bc845",
+        "Test cases": "7a0b1e40ad342f8007aa5c9a2a401ee6c921c4a3a7d046c3da57a1ad12c8fd63",
+        "Lean correspondence": "9ca6988cbbcecdc9caf27a8bdd97e0915fb1e6f5b611078e9cf3cfa0b20bc6c5"
+      },
+      "catalogs": {
+        "catalog/sites.md": {
+          "General conventions": "a0eccd1afa063ca5e944530cf0ca9f84bd0a0a5d18e3472001b1808fe70c00e1"
+        },
+        "catalog/boundaries.md": {
+          "General conventions": "da2f130ac71e9a3606bb1afd6a931bc4dcb79ecb5a319472c82d5c3ae07de5e3",
+          "periodic": "e432af0173b38df0d878f76f1f8b0aa14455ad18f44d4f81e2fe37541e0076bc"
+        },
+        "catalog/terms.md": {
+          "General conventions": "e2cf260420e001622b7ab8988c7b435a01928eff7c32251eb64dd5a15cf4e955",
+          "chainFamily": "9bd5919c1ebc95b6675f4fae708ab0d08d8f7045fa11d0b2410e4bf41eafdeac",
+          "localSpace": "4cf0238ab8db8b94ea43d6863846c980f0645dfa6ad8ab694f1da963b32b23f1",
+          "densitySum": "81925e882d283f725c725000673ececa50a5fa423eebb3bd93816f45a1ffce54"
+        }
+      }
+    },
+    "upstream_payload_sha256": "aa4c360897cbee639b8567de67d3fb1fb6bd6aed5aa57f973dced71b741f7888",
+    "evidence": {
+      "trees": [
+        {
+          "applicable": {
+            "op": "given",
+            "name": "H",
+            "domain": "chainFamily",
+            "depends": [],
+            "body": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "atom",
+                  "text": "@H 的边界为 periodic，模型参数在整个链族中取固定值。"
+                },
+                {
+                  "op": "atom",
+                  "text": "@H 无物理约束，也不选取对称性扇区；每个格点使用同一个符合目录一般张量积约定的在位空间，允许任一此类在位类型。"
+                },
+                {
+                  "op": "forall",
+                  "name": "N",
+                  "domain": "S(@H)",
+                  "depends": [
+                    "H"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "@H[@N] ∈ localSpace(@N,2)，即属于全链恒等与支撑于至多两个连续格点的算符的复线性张成空间，连续区间可周期绕回。"
+                  }
+                },
+                {
+                  "op": "exists",
+                  "name": "d",
+                  "domain": "Nat",
+                  "depends": [
+                    "H"
+                  ],
+                  "body": {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "atom",
+                        "text": "@d = dim V(@H) ≥ 2，V(@H) = ℂ^(@d) 在所有允许长度上固定。"
+                      },
+                      {
+                        "op": "forall",
+                        "name": "N",
+                        "domain": "S(@H)",
+                        "depends": [
+                          "H"
+                        ],
+                        "body": {
+                          "op": "atom",
+                          "text": "𝓗_@N = V(@H)^{⊗@N}，@H[@N] ∈ End(𝓗_@N)。"
+                        }
+                      },
+                      {
+                        "op": "atom",
+                        "text": "S(@H) 是正整数的无界子集，因而非空。"
+                      },
+                      {
+                        "op": "exists",
+                        "name": "a",
+                        "domain": "End(V(@H)^{⊗2})",
+                        "depends": [
+                          "H",
+                          "d"
+                        ],
+                        "body": {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "atom",
+                              "text": "@a† = @a；允许 @a 含常数项及单格点项。"
+                            },
+                            {
+                              "op": "forall",
+                              "name": "N",
+                              "domain": "S(@H)",
+                              "depends": [
+                                "H"
+                              ],
+                              "body": {
+                                "op": "implies",
+                                "args": [
+                                  {
+                                    "op": "atom",
+                                    "text": "@N ≥ 2"
+                                  },
+                                  {
+                                    "op": "atom",
+                                    "text": "densitySum_@N(@a) = Σ_{j=0}^{@N−1} (@a)_{j,(j+1) mod @N} = @H[@N]，等式在 End(V(@H)^{⊗@N}) 上成立。嵌入按所列因子顺序，在其余因子上作用为恒等；@N=2 时两个有向项均计入。"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "op": "implies",
+                        "args": [
+                          {
+                            "op": "atom",
+                            "text": "1 ∈ S(@H)"
+                          },
+                          {
+                            "op": "atom",
+                            "text": "@H[1]† = @H[1] 于 End(V(@H))。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "property": {
+            "op": "given",
+            "name": "H",
+            "domain": "chainFamily",
+            "depends": [],
+            "body": {
+              "op": "exists",
+              "name": "rho",
+              "domain": "{r ∈ Real : r > 0}",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "exists",
+                "name": "R",
+                "domain": "𝒪(D(@rho) × D(@rho), End(V(@H)^{⊗2}))",
+                "depends": [
+                  "H",
+                  "rho"
+                ],
+                "body": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "forall",
+                      "name": "z",
+                      "domain": "D(@rho) = {s ∈ Complex : |s| < @rho}",
+                      "depends": [
+                        "rho"
+                      ],
+                      "body": {
+                        "op": "atom",
+                        "text": "@R(@z,@z) = P 于 End(V(@H)^{⊗2})，P(x⊗y)=y⊗x；𝒪 要求每个矩阵元在整个开双圆盘上联合全纯。"
+                      }
+                    },
+                    {
+                      "op": "forall",
+                      "name": "u",
+                      "domain": "D(@rho)",
+                      "depends": [
+                        "rho"
+                      ],
+                      "body": {
+                        "op": "forall",
+                        "name": "v",
+                        "domain": "D(@rho)",
+                        "depends": [
+                          "rho"
+                        ],
+                        "body": {
+                          "op": "forall",
+                          "name": "w",
+                          "domain": "D(@rho)",
+                          "depends": [
+                            "rho"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "@R₁₂(@u,@v) @R₁₃(@u,@w) @R₂₃(@v,@w) = @R₂₃(@v,@w) @R₁₃(@u,@w) @R₁₂(@u,@v) 于 End(V(@H)^{⊗3})，下标指定有序因子，包括参数重合的情形。"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "forall",
+                      "name": "t",
+                      "domain": "{s ∈ Real : −@rho < s < @rho}",
+                      "depends": [
+                        "rho"
+                      ],
+                      "body": {
+                        "op": "atom",
+                        "text": "h_@R(@t)† = h_@R(@t) 于 End(V(@H)^{⊗2})，其中 h_@R(s) = −iP (d/du)@R(u,s)|_{u=s}，求导时第二个参数固定。"
+                      }
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "atom",
+                          "text": "h_@R(0)† = h_@R(0) 于 End(V(@H)^{⊗2})。"
+                        },
+                        {
+                          "op": "forall",
+                          "name": "N",
+                          "domain": "S(@H)",
+                          "depends": [
+                            "H"
+                          ],
+                          "body": {
+                            "op": "implies",
+                            "args": [
+                              {
+                                "op": "atom",
+                                "text": "@N ≥ 2"
+                              },
+                              {
+                                "op": "atom",
+                                "text": "Σ_{j=0}^{@N−1} (h_@R(0))_{j,(j+1) mod @N} = @H[@N] 于 End(V(@H)^{⊗@N})。"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "op": "atom",
+                          "text": "令 b=h_@R(0)，d=dim V(@H)，I 为 V(@H) 上的恒等，则 b − (Tr₂ b/d)⊗I − I⊗(Tr₁ b/d) + (Tr b/d²)I⊗I ≠ 0 于 End(V(@H)^{⊗2})。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "negation": "设 H 满足 applicable。否定 property 等价于证明：对每个实数 ρ>0 及每个在 Dρ×Dρ 上逐矩阵元联合全纯的 E 值 R，至少有下列一项成立：某个复参数 z∈Dρ 有 R(z,z)≠P；某个 (u,v,w)∈Dρ³ 在 V^{⊗3} 上违反第 (2) 式；某个实数 |t|<ρ 有 h(t)†≠h(t)；某个允许的 N≥2 有 Q_N[h(0)]≠H_N；或 h(0)^{(2)}=0。h(0) 不自伴已由 t=0 的情形覆盖。反例参数或长度可随候选见证而变。一个充分证据是证明非空的 𝒟(H) 中每个密度的严格二体投影都为零，此时任何候选都无法满足第 (4) 项。单个 R 失败只排除该见证；适用前提失败则属于范围之外。"
+        },
+        {
+          "applicable": {
+            "op": "given",
+            "name": "H",
+            "domain": "chainFamily",
+            "depends": [],
+            "body": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "atom",
+                  "text": "@H 的边界为 periodic，模型参数在整个族中固定。"
+                },
+                {
+                  "op": "atom",
+                  "text": "@H 无物理约束。"
+                },
+                {
+                  "op": "forall",
+                  "name": "N",
+                  "domain": "S(@H)",
+                  "depends": [
+                    "H"
+                  ],
+                  "body": {
+                    "op": "atom",
+                    "text": "@H[@N] ∈ L_{@N,2}（localSpace），即属于恒等与支撑在至多两个周期连续站点上的算符的复线性张成空间。"
+                  }
+                },
+                {
+                  "op": "exists",
+                  "name": "d",
+                  "domain": "Nat",
+                  "depends": [
+                    "H"
+                  ],
+                  "body": {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "atom",
+                        "text": "@d ≥ 2，@H 的各站点共有同一有序空间 V = ℂ^@d，任一符合目录通则的在位自由度均可。"
+                      },
+                      {
+                        "op": "forall",
+                        "name": "N",
+                        "domain": "S(@H)",
+                        "depends": [
+                          "H"
+                        ],
+                        "body": {
+                          "op": "atom",
+                          "text": "@H 在 @N 的物理空间为完整的 (ℂ^@d)^{⊗@N}，@H[@N] 为其上的线性算符。"
+                        }
+                      },
+                      {
+                        "op": "atom",
+                        "text": "S(@H) ⊆ {1,2,…}。"
+                      },
+                      {
+                        "op": "forall",
+                        "name": "B",
+                        "domain": "Nat",
+                        "depends": [],
+                        "body": {
+                          "op": "exists",
+                          "name": "N",
+                          "domain": "S(@H)",
+                          "depends": [
+                            "H",
+                            "B"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "@N > @B。"
+                          }
+                        }
+                      },
+                      {
+                        "op": "exists",
+                        "name": "a",
+                        "domain": "End((ℂ^@d)^{⊗2})",
+                        "depends": [
+                          "H",
+                          "d"
+                        ],
+                        "body": {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "atom",
+                              "text": "@a† = @a；允许常数和单站点成分。"
+                            },
+                            {
+                              "op": "forall",
+                              "name": "N",
+                              "domain": "S(@H)",
+                              "depends": [
+                                "H"
+                              ],
+                              "body": {
+                                "op": "implies",
+                                "args": [
+                                  {
+                                    "op": "atom",
+                                    "text": "@N ≥ 2。"
+                                  },
+                                  {
+                                    "op": "atom",
+                                    "text": "Σ_{j=0}^{@N−1} (@a)_{j,(j+1) mod @N} = @H[@N]，在完整链空间上按所列因子顺序放置，其余因子取恒等。@N = 2 时左端为 @a + P @a P，其中 P 交换两因子。"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "op": "implies",
+                        "args": [
+                          {
+                            "op": "atom",
+                            "text": "1 ∈ S(@H)。"
+                          },
+                          {
+                            "op": "atom",
+                            "text": "@H[1]† = @H[1] 在 ℂ^@d 上成立。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "property": {
+            "op": "given",
+            "name": "H",
+            "domain": "chainFamily",
+            "depends": [],
+            "body": {
+              "op": "exists",
+              "name": "rho",
+              "domain": "Real",
+              "depends": [
+                "H"
+              ],
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "atom",
+                    "text": "@rho > 0。"
+                  },
+                  {
+                    "op": "exists",
+                    "name": "R",
+                    "domain": "O(D(@rho) × D(@rho), End(V(@H)^{⊗2}))",
+                    "depends": [
+                      "H",
+                      "rho"
+                    ],
+                    "body": {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "forall",
+                          "name": "z",
+                          "domain": "D(@rho) = {ζ ∈ Complex : |ζ| < @rho}",
+                          "depends": [
+                            "rho"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "@R(@z,@z) = P，其中 V(@H) = ℂ^{d(@H)}，P(x⊗y)=y⊗x 在 V(@H)^{⊗2} 上作用。O 表示每个矩阵元在整个双圆盘上联合全纯。"
+                          }
+                        },
+                        {
+                          "op": "forall",
+                          "name": "u",
+                          "domain": "D(@rho)",
+                          "depends": [
+                            "rho"
+                          ],
+                          "body": {
+                            "op": "forall",
+                            "name": "v",
+                            "domain": "D(@rho)",
+                            "depends": [
+                              "rho"
+                            ],
+                            "body": {
+                              "op": "forall",
+                              "name": "w",
+                              "domain": "D(@rho)",
+                              "depends": [
+                                "rho"
+                              ],
+                              "body": {
+                                "op": "atom",
+                                "text": "(@R)_{12}(@u,@v) (@R)_{13}(@u,@w) (@R)_{23}(@v,@w) = (@R)_{23}(@v,@w) (@R)_{13}(@u,@w) (@R)_{12}(@u,@v) 在 V(@H)^{⊗3} 上成立，包括参数重合处；下标依次指定两个有序因子。"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "forall",
+                          "name": "t",
+                          "domain": "{x ∈ Real : −@rho < x < @rho}",
+                          "depends": [
+                            "rho"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "h_@R(@t)† = h_@R(@t) 在 V(@H)^{⊗2} 上成立，其中 h_@R(s) := −iP (∂/∂u)@R(u,s)|_{u=s}，求导时固定第二自变量。"
+                          }
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "and",
+                              "args": [
+                                {
+                                  "op": "atom",
+                                  "text": "h_@R(0)† = h_@R(0) 在 V(@H)^{⊗2} 上成立。"
+                                },
+                                {
+                                  "op": "forall",
+                                  "name": "N",
+                                  "domain": "S(@H)",
+                                  "depends": [
+                                    "H"
+                                  ],
+                                  "body": {
+                                    "op": "implies",
+                                    "args": [
+                                      {
+                                        "op": "atom",
+                                        "text": "@N ≥ 2。"
+                                      },
+                                      {
+                                        "op": "atom",
+                                        "text": "Σ_{j=0}^{@N−1} (h_@R(0))_{j,(j+1) mod @N} = @H[@N] 在 V(@H)^{⊗@N} 上成立（densitySum）。"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "op": "atom",
+                              "text": "令 a = h_@R(0)，d = d(@H)，I = Id_{V(@H)}。a^(2) = a − (Tr₂ a/d)⊗I − I⊗(Tr₁ a/d) + (Tr a/d²) I⊗I ≠ 0 于 End(V(@H)^{⊗2})。"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "negation": "在 applicable(H) 成立时，对每个实数 ρ>0 和每个在 Dρ×Dρ 上逐矩阵元联合全纯的 R:Dρ×Dρ→End(V^{⊗2})，须证明至少一项失败：某个复数 z∈Dρ 有 R(z,z)≠P；某个 (u,v,w)∈Dρ³ 使三因子等式失败；某个实数 |t|<ρ 使 h(t) 非自伴；h(0) 非自伴或存在允许的 N≥2 使其周期密度和不等于 H_N；或 h(0)^(2)=0。失败项及反例点可随 (ρ,R) 改变。一个足够的全称障碍是证明每个 a∈𝒟(H) 都有 a^(2)=0，因为任何通过零点匹配的见证都必须从这个非空集合取密度。单个候选失败不足以否定存在性。"
+        }
+      ]
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECmNnDbeAsFlEkQz83tj5t+in0t4NNip/D4zt\nHQJQf9bReQwOpQml/EQJNGCa2WLneWsT2ahSlZuJ7r+pjUV8kJ\n-----END SSH SIGNATURE-----\n"
+}
