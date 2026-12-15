@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "format": "lean-condition-v2",
+    "reviewer_model": "gpt-6.2-astra",
+    "target": "spin_half_nearest_neighbor",
+    "condition": "all",
+    "declaration": "SpinHalfNearestNeighbor.all",
+    "policy": {
+      "tasks/lean_review/Inspect.lean": "a46114438e56518ff39da06d4477b73242d7bb21290d40383334a83e09f745a3",
+      "tasks/lean_review/checks.py": "f1c3fe83b91b7f81aae0e9af7bf9fc53f5d5aac3e16bd48df499073970b21ed6",
+      "tasks/lean_review/condition-reference.md": "43aa08418eea9a2fed98905cd3a1a366707b2c422ba9d1cb8d015a8c3c9a88d9",
+      "tasks/lean_review/condition-reveal.md": "ce5007bae93641b164ab787be7fa8974dd2ad1443bf87943aa3431a3ddec94ce",
+      "tasks/lean_review/conditions.py": "b0222d074ed9465a1a951e79f8756cfb501daf42444c8ba517aa194cb78d20be",
+      "tasks/lean_review/evidence.py": "236f1c71c4bc6150dbe4ada7460c187b2a7a79c57f93b3d146bc28de443ae48e",
+      "tasks/lean_review/packet.py": "f04c8f597ebf9a7fb973e256ec58cd5ed4e8130479021d4ce0560dc08fff3c69",
+      "tasks/lean_review/pipeline.py": "6365c5d6a843646506929e9d862b94c8908b6a58ff43b37947f00da5388d5d3e",
+      "tasks/lean_review/registry.py": "4c0d639c76d741ea12ad7b4319a586400572311cb8e845c433ff878c41bb7a6f",
+      "tasks/lean_review/sessions.py": "3867065acd72a10cf18900807a95f02fe222c62d0090f10a473eeefb386e4d28",
+      "tasks/lean_review/targets/spin_half/spin_half_nearest_neighbor/conditions/all.lean": "41c2b93d0accd6544b620b3fcac021c2857d871ff58b59f99d10a1d7f15f2516",
+      "tasks/lean_review/units.py": "98a95b5caa5b8a2a2ac22a491262c1a2b984ff723c0b363cc2e24980a8461512",
+      "tasks/model_review/evaluate.py": "d9a8656485f81a1bc7c88720a11034d0ae8d99157cd5ee4afa5e17416286dba4",
+      "tasks/model_review/signatures.py": "5f878e61beb065b3ebc570bb207a8b99c53131e7c6f0ae283e447fb1ec50bafe",
+      "tasks/review_catalogs.py": "501572eb72a687551ea85070634dbff82b653cbc80255abe4012b6617a89c617"
+    },
+    "stages": {
+      "reference": "4c453d722b4a0b68858d71e04ae8fdaf8ce38da241e69c81835382a9dfa14b66",
+      "definition": "172248ef24a2d5fbd8e2fa89047a2412554722ca5aa7475d91c37d40ab51e1c5",
+      "reveal": "fba8aea951d5056eab832ce7c75bed0dcf7da4db454e212cdec39a12e4a81d23"
+    },
+    "result": {
+      "binding": {
+        "sections": {
+          "Parameters and subdomains": "d1b1dfe0dd79676907301e357e644aa37e595f077c8e5faf39835efed823b35b",
+          "Subdomain": "f7b881e4b77e007350e3fd24f6ab42575393ba17a92ef04e45930ee01c7b387e",
+          "Lean notes": "31009c471f06c66ff628bf3f16476ec8aff0f1dcc563d9b2cb243f1b9d59861f"
+        },
+        "catalogs": {
+          "catalog/sites.md": {
+            "General conventions": "a0eccd1afa063ca5e944530cf0ca9f84bd0a0a5d18e3472001b1808fe70c00e1"
+          },
+          "catalog/boundaries.md": {
+            "General conventions": "da2f130ac71e9a3606bb1afd6a931bc4dcb79ecb5a319472c82d5c3ae07de5e3"
+          }
+        },
+        "registration": {
+          "id": "SpinHalfNearestNeighbor",
+          "module": "Lean4QIntegrability.Models.SpinHalfNearestNeighbor.Conditions",
+          "condition": "all",
+          "sizes": null,
+          "roots": [
+            "Lean4QIntegrability.SpinHalfNearestNeighbor.all"
+          ]
+        },
+        "fields": {
+          "J": "J",
+          "b": "b"
+        },
+        "constants": {
+          "Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters": "63fe6a1a0403be8f1754151a1f7927c02d8308529cb90de78f48a17c126d174f",
+          "Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters.J": "02cd4c1f723b73c46c9f3a34ef164fe09daff4e618c28a1784b97e240c2b0274",
+          "Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters.b": "7559f00e0046e58121238739c7e9c4fa4cff1a50b18642d769bc7913b596911a",
+          "Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters.mk": "66b32289c972389e3c7c10b674dc7cd87023d32499c93eeed506a4bb8d4adcd2",
+          "Lean4QIntegrability.SpinHalfNearestNeighbor.all": "648969c347818a9b963e6b073975374d415aa08ce768a08189236dd67050813d"
+        },
+        "files": {
+          "lake-manifest.json": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        }
+      },
+      "kernel": {
+        "reference": "fun (p : Parameters) => True",
+        "sizes": {
+          "reference": null,
+          "registered": null,
+          "proved": false
+        },
+        "axioms": {
+          "equivalent": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "checks": {
+        "condition": {
+          "status": "match",
+          "location": "Subdomain row `all`, `SpinHalfNearestNeighbor.all`, and `Parameters.mk`",
+          "evidence": "The constructor accepts every real 3×3 matrix J and real three-component vector b. The predicate returns True for every such pair."
+        },
+        "sizes": {
+          "status": "match",
+          "location": "Parameters and subdomains, `registered_sizes`",
+          "evidence": "The specification admits every allowed size of either boundary. The registered size set is null, so every model chain length is admitted."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "Lean notes row `all` and the definition of `SpinHalfNearestNeighbor.all`",
+          "evidence": "The body is `fun (v0 : Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters) => True`, so it returns True without reading its argument."
+        }
+      }
+    },
+    "verdict": {
+      "decision": "pass",
+      "findings": []
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEButcVH1mfvK6lZvGLOCxJoxz4MDxDYyM/onL\nAi70yEcv5PGddG7Xjqbo3eGSm9koXJ3XQ4AWccDs+uAJcFqc4I\n-----END SSH SIGNATURE-----\n"
+}
