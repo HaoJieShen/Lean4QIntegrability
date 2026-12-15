@@ -32,7 +32,7 @@ The TOML file has the same name as the document. For example, `my_theorem.toml` 
 
 ## Relations between criteria
 
-A theorem whose statement is exactly “criterion A implies criterion B”, “criterion A excludes criterion B” or “several criteria cover a subdomain of a model” is a criterion relation. Its shape is fixed, so the requirements are stricter than for other theorems, and in return scripts can use it directly. Its statement, extra hypotheses, rationale and sources are still written in the document. The TOML file only marks the shape. You can also fill in the “提交判据关系” (submit a criterion relation) form under **Issues → New issue** on GitHub, and a maintainer or a volunteer will write it up.
+A theorem whose statement is exactly “criterion A implies criterion B”, “criterion A excludes criterion B” or “several criteria cover a subdomain of a model” is a criterion relation. Its shape is fixed, so the requirements are stricter than for other theorems, and in return scripts can use it directly. Its statement, extra hypotheses, rationale and sources are still written in the document. The TOML file only marks the shape. You can also [submit a criterion relation](https://github.com/rainshed/Lean4QIntegrability/issues/new?template=criterion_relation.yml) under **Issues → New issue** on GitHub. A maintainer or volunteer will write it up.
 
 1. Write a document as described under “How to write”. Number each extra hypothesis in the “Hypotheses” section, and write a “Sources and rationale” section. When there is no extra hypothesis, say so in the “Hypotheses” section.
 2. Add a `[relation]` table to the TOML file beside the document. Fill in the criteria with IDs from the [criterion catalog](../criteria/INDEX.md).

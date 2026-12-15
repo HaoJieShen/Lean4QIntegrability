@@ -32,7 +32,7 @@ TOML 与文档同名，例如 `my_theorem.md` 旁是 `my_theorem.toml`。
 
 ## 判据之间的关系
 
-陈述恰好是「判据 A 蕴含判据 B」「判据 A 与判据 B 互斥」或「一组判据覆盖模型的一个子域」的定理是一条判据关系。它的形状固定，所以要求比其他定理严，换来的是脚本可以直接使用它。它的陈述、额外前提、理由和出处仍写在文档里，TOML 只标明形状。也可以在 GitHub 的 **Issues → New issue** 填「提交判据关系」表单，由维护者或认领者整理。
+陈述恰好是「判据 A 蕴含判据 B」「判据 A 与判据 B 互斥」或「一组判据覆盖模型的一个子域」的定理是一条判据关系。它的形状固定，所以要求比其他定理严，换来的是脚本可以直接使用它。它的陈述、额外前提、理由和出处仍写在文档里，TOML 只标明形状。也可以在 GitHub 的 **Issues → New issue** 填写[提交判据关系](https://github.com/rainshed/Lean4QIntegrability/issues/new?template=criterion_relation.yml)表单，由维护者或认领者整理。
 
 1. 按「怎么写」写一份文档，在「前提」一节逐项编号列出额外前提，并写「来源与依据」一节。没有额外前提时，在「前提」一节写明没有。
 2. 在文档旁的 TOML 里加 `[relation]` 表，判据填[判据目录](../criteria/INDEX.zh.md)中的 ID。
