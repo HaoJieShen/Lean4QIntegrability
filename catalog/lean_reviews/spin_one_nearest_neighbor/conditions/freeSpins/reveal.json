@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "stage": "reveal",
+    "parent": "33625a1db134be8e58fcf0bb97af74bfba4f457d0f327fcbee8f18be473463af",
+    "prompt_sha256": "db51b2abd84b0c6d79ba4864a814e2190a51ffd01d0e330f75c15fd8eab505d2",
+    "model": "gpt-6.2-astra",
+    "session": "01a27a00-1be8-7372-bf79-15be1ce4570a",
+    "answer": {
+      "checks": {
+        "condition": {
+          "status": "match",
+          "location": "freeSpins row and SpinOneNearestNeighbor.freeSpins",
+          "evidence": "Rank zero forces J = 0, and L forces every entry outside J to vanish. Conversely, K = 0 satisfies symmetry, L, and rank J = 0. This is exactly the registered predicate."
+        },
+        "sizes": {
+          "status": "match",
+          "location": "Size statement and registered_sizes",
+          "evidence": "The specification says every allowed size of both boundaries applies, and registered_sizes is null."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "Lean notes, freeSpins, and Parameters.mk",
+          "evidence": "B confines nonzero entries to the dipole block, which vanishes at rank zero. The definition tests only K = 0, and Parameters.mk accepts any real eight-component potential v."
+        }
+      }
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDqvosOvIT9FjLTN45Jkj2SZy5S9sW4xGereQ\nzuYwELA+rZhgbRRjSiIrck14+hbVGNl+/QgInVQeoBCfvF3BUD\n-----END SSH SIGNATURE-----\n"
+}

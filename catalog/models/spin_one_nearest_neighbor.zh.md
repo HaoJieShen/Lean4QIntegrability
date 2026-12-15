@@ -126,3 +126,9 @@ Akihiro Hokkyo 在 `Hokkyo2025` 第 II.1 节式 (2)–(3) 中将具有无迹因�
 ### 边界 `periodic`
 
 `SpinOneNearestNeighbor.periodic` 的允许尺寸恰为 $N\ge2$，单点维数为三。周期平移求和在两格点时包括两个取向，在每个允许链长上均包括闭合键。
+
+### 参数子域
+
+`freeSpins` 要求 $K=0$。在 $B$ 下只有偶极块可能非零，秩为零又使该块为零。单点势不受限制。
+
+`rankOneCommonProjector` 将交换写成 $K=c n n^{\mathsf T}$，其中 $c\ne0$ 为实数，实单位向量 $n$ 在末尾补五个零。这是对称秩一偶极块的谱分解，允许非零特征值取任一符号。算符 `axis` 即 $S^n$。不等于零和恒等算符的自伴幂等算符恰为非平凡正交投影，要求它与 `axis` 和 `potential` 都对易。

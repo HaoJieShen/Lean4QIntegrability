@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.SpinOneNearestNeighbor.NoHigherLocalCharges.Periodic"
+proof = "Lean4QIntegrability.Results.SpinOneNearestNeighbor.NoHigherLocalCharges.periodicRankOneCommonProjector"

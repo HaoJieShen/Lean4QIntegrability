@@ -1,0 +1,14 @@
+{
+  "payload": {
+    "stage": "reference",
+    "prompt_sha256": "8842c93953c0be6a866fefc1978eabc6c23aff1d0ff32b29627795ae837a32b4",
+    "model": "gpt-6.2-astra",
+    "session": "01a27a00-1be8-7372-bf79-15be1ce4570a",
+    "answer": {
+      "reference": "fun (p : Parameters) => ∀ i j : Fin 8, p.K i j = 0",
+      "sizes": null,
+      "rationale": "Rank zero forces every entry of the leading 3×3 block to vanish. L forces every remaining entry of K to vanish. Conversely, the zero matrix is symmetric, satisfies L, and has a rank-zero leading block. The row leaves v unrestricted. “All rows apply to every allowed size of both boundaries” gives sizes = null."
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAtM5dl6nx4suSki7KjW0Wt5pfcR9kxdqyAbB\nvRuGbcLIpOb4iUuow3iK1utqUBzOId5homjq9BNXs/SpzJfYUE\n-----END SSH SIGNATURE-----\n"
+}

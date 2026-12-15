@@ -53,3 +53,7 @@ zh = "8f3204229cfde7d074f9f4e1912f164bad03617ba3412d7bc93b65e461e68950"
 ["/uniform-nearest-neighbor-spin-1-chain/lean-correspondence/boundary-periodic"]
 en = "5985526a4d1f5258d1841e228208b5c2727d1773debed10d6bcbc5808236fa36"
 zh = "42c751d33141ebff7b9a5bb7f0b0d3461c059bd103b7723e6ffff54e94ac03a4"
+
+["/uniform-nearest-neighbor-spin-1-chain/lean-correspondence/parameter-subdomains"]
+en = "2e2c8a8cda9b17bfcd974240b5d718563d8cd733d7dfe5414761ccf490c6e5c7"
+zh = "78406cece42b03b2cda97f0eb64f09c3d48028d69d91d5060c3c6ac70e96e0c3"
