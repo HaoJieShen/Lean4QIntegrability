@@ -33,3 +33,11 @@ zh = "e8c50da0754463b762d4e08fef943107a58c430c8cd976bd7eea2fcf31c93289"
 ["SpinOneNearestNeighbor/openFree/rankOneCommonProjector/NoHigherLocalCharges/summary"]
 en = "0d7452df8f92edef24f4081ee626a0e83a060aae13809ac350f96d2fe828b6eb"
 zh = "19ba19ef07eb25653c4db2870a541396f802f831dcdb287c6565747dc869bc3a"
+
+["SpinOneNearestNeighbor/periodic/freeSpins/ThreeLocalConservedQuantity/summary"]
+en = "f409648fb9bac905312c6fa977d6098e16f00747d65741514ecbc633251fac8f"
+zh = "52ae7717f4daed388c2053fafb8b14cdac2572d9b8eb8c66cb9df60ce8560d00"
+
+["SpinOneNearestNeighbor/periodic/rankOneCommonProjector/ThreeLocalConservedQuantity/summary"]
+en = "4e45bfe1c9239b787d988116d2c57e2ebaaf5fcedd79571fdf99f74e3a124211"
+zh = "4b357a006cd898f3c4ebe700d18239b8539af1c22229272d45dd26ae1ae8af37"

@@ -87,3 +87,23 @@ expectation = "fails"
 summary = 'For every $N\ge 6$ the product $P_0P_1P_2$ of the common nontrivial sector projector commutes with the open Hamiltonian. It has exact range three, exceeding the interaction range of at most two. Such an open chain exists above every proposed threshold.'
 summary_zh = '对每个 $N\ge 6$，共同的非平凡扇区投影的乘积 $P_0P_1P_2$ 与开链哈密顿量对易。该乘积的确切范围为三，超过至多为二的相互作用范围。在任意给定阈值以上都存在这样的开链。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'With $K=0$, the spin-one bond density vanishes and every periodic bond density generating $H_N$ has zero strict two-site part ($u=0$). This violates the scope requirement that the strict two-site interaction be nonzero.'
+summary_zh = '当 $K=0$ 时自旋 1 键密度为零，每个生成 $H_N$ 的周期键密度其严格两格点部分均为零（$u=0$），违反了严格两格点相互作用非零的适用范围要求。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "ThreeLocalConservedQuantity"
+condition = "rankOneCommonProjector"
+boundary = "periodic"
+expectation = "holds"
+summary = 'For $K=c n n^{\mathsf T}$ ($c\ne0$, unit dipole $n$), $h=c S^n\otimes S^n+V\otimes I_3$ generates $H_N$ with strict two-site part $u=c S^n\otimes S^n\ne0$. Given a nontrivial orthogonal projector $P$ commuting with $S^n$ and $V$, on every ring $N\ge6$ the Hermitian product $Q=P_0P_1P_2$ commutes with $H_N$ and lies in $\mathcal L_{N,3}\setminus\mathcal L_{N,2}$.'
+summary_zh = '对 $K=c n n^{\mathsf T}$（$c\ne0$，$n$ 为单位偶极向量），$h=c S^n\otimes S^n+V\otimes I_3$ 生成 $H_N$ 且严格两格点部分 $u=c S^n\otimes S^n\ne0$。取与 $S^n$ 和 $V$ 对易的非平凡正交投影 $P$，在每个 $N\ge6$ 的环上自伴乘积 $Q=P_0P_1P_2$ 与 $H_N$ 对易且属于 $\mathcal L_{N,3}\setminus\mathcal L_{N,2}$。'
+scientific_status = "explicit_witness"
