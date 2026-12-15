@@ -346,6 +346,10 @@ zh = "d814b2be44557abf22f087db50ec7c2936bfd731637c00b2e9a14f2ad6dc9331"
 en = "ebaffc03f399baa392ad3136a48ff419dfdb986b11816dbbe4905e5be6ab03ee"
 zh = "71e11713e402d4c8bae2cc855578119bf364fc9914f9546a82b5e787b4632a90"
 
+["SpinHalfNearestNeighbor/periodic/isingMixed/ParametrizedReshetikhinCondition/summary"]
+en = "bd2bb581af84c5f4c505e6837e5ac17e3e755781c3d88cee3f4c6a7b13322f39"
+zh = "eb9bd52e32b070af51bc22d08a8f24d2baacea3cbf7cfd77751475e393c0d691"
+
 ["SpinHalfNearestNeighbor/periodic/xxx/ParametrizedReshetikhinCondition/summary"]
 en = "0bbcbeb1121da20671740a23be787bf26615e3fcd174b0c9e8213e3d801173e7"
 zh = "294b50ef2747e329d9c6b9d8c0b8827a6e9e1054596548c649e07c9ddf80d0a3"

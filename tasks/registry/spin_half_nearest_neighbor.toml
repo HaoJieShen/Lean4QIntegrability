@@ -745,6 +745,16 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ParametrizedReshetikhinCondition"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'In an oriented frame with $J=\mathrm{diag}(c,0,0)$ and $b=(a,0,d)$ ($cad\ne0$), any generating density $h(0)$ fixes the exchange and total field up to gauge $M$. For explicit difference-annihilating test operators $T_f$ and $S_f$, smooth $\Phi_{T_f}(t)\equiv0$ and $\Phi_{S_f}(0)=0$ satisfy $\mathrm{tr}(T_f L(E))=0$ and $\mathrm{tr}(T_f D(E))=\mathrm{tr}(S_f L(E))$, forcing $0=\Phi^{\prime}_{T_f}(0)-\Phi_{S_f}(0)=-192c^2ad^3\ne0$.'
+summary_zh = '在使 $J=\mathrm{diag}(c,0,0)$、$b=(a,0,d)$（$cad\ne0$）的定向标架中，任意生成键密度 $h(0)$ 仅差规范 $M$ 即唯一确定。构造消去差分项的测试算符 $T_f$ 与 $S_f$，光滑函数 $\Phi_{T_f}(t)\equiv0$ 与 $\Phi_{S_f}(0)=0$ 满足 $\mathrm{tr}(T_f L(E))=0$ 与 $\mathrm{tr}(T_f D(E))=\mathrm{tr}(S_f L(E))$，推出 $0=\Phi^{\prime}_{T_f}(0)-\Phi_{S_f}(0)=-192c^2ad^3\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
 condition = "xxx"
 boundary = "periodic"
 expectation = "holds"
