@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_chiralRankTwoInPlaneField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "1264e2cb281555b132f290ef895cc451273c78bed0ce90deda7c7bd2ce5f0394",
+  "proof_sha256": "5da855e9487dd8c38e73b88dbbf7546a9fc38c5a3016623b9b8d112222af8c68",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 396.52,
+  "boundary": "periodic",
+  "condition": "chiralRankTwoInPlaneField",
+  "criterion": "ReshetikhinCondition",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition.periodic.chiralRankTwoInPlaneField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.Nonintegrable",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicChiralRankTwoInPlaneFieldReshetikhin",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

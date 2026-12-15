@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "stage": "reveal",
+    "parent": "172248ef24a2d5fbd8e2fa89047a2412554722ca5aa7475d91c37d40ab51e1c5",
+    "prompt_sha256": "fb968d29355d4e6480935560ae9e7c82a42241a17fa3f2767b7e764fb3e0f1cf",
+    "model": "gpt-6.2-astra",
+    "session": "01a2791f-32a8-72a3-a7d7-c8351fc49859",
+    "answer": {
+      "checks": {
+        "condition": {
+          "status": "match",
+          "location": "Subdomain row `all`, `SpinHalfNearestNeighbor.all`, and `Parameters.mk`",
+          "evidence": "The constructor accepts every real 3×3 matrix J and real three-component vector b. The predicate returns True for every such pair."
+        },
+        "sizes": {
+          "status": "match",
+          "location": "Parameters and subdomains, `registered_sizes`",
+          "evidence": "The specification admits every allowed size of either boundary. The registered size set is null, so every model chain length is admitted."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "Lean notes row `all` and the definition of `SpinHalfNearestNeighbor.all`",
+          "evidence": "The body is `fun (v0 : Lean4QIntegrability.SpinHalfNearestNeighbor.Parameters) => True`, so it returns True without reading its argument."
+        }
+      }
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECfB677fLNMg8i6hIyVX6KyRTX/ivOhHUOUcr\nHKzT8HmpP6TwQXd8+9F1PMmvKVy6s1XMK/UkTGRhndb8niZx4L\n-----END SSH SIGNATURE-----\n"
+}

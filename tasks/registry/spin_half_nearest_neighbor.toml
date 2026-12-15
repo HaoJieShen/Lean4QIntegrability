@@ -80,6 +80,46 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xyzZeroField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the rank-three symmetric exchange into its principal frame gives $J=\mathrm{diag}(J_x,J_y,J_z)$ ($J_xJ_yJ_z\ne0$) and $b=0$. For every $N\ge4$, the open-chain Grabowski-Mathieu charge $Q_N^{(4)}=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]-4J_xJ_yJ_z\sum_{j=0}^{N-3}\vec\sigma_j\cdot\vec\sigma_{j+2}+\sum_{j=1}^{N-3}K_j$ commutes with $H_N$ and has $X_0Z_1Z_2X_3$ coefficient $4J_x^2J_y\ne0$, so its range exceeds $2$.'
+summary_zh = '将满秩对称交换转到主轴标架得 $J=\mathrm{diag}(J_x,J_y,J_z)$（$J_xJ_yJ_z\ne0$）与 $b=0$。对任意 $N\ge4$，开链 Grabowski-Mathieu 荷 $Q_N^{(4)}=\sum_{j=0}^{N-4}[h_j,[h_{j+1},h_{j+2}]]-4J_xJ_yJ_z\sum_{j=0}^{N-3}\vec\sigma_j\cdot\vec\sigma_{j+2}+\sum_{j=1}^{N-3}K_j$ 与 $H_N$ 对易且 $X_0Z_1Z_2X_3$ 系数为 $4J_x^2J_y\ne0$，作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xxzAxialField"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Aligning the simple axis along $z$ gives $J=\mathrm{diag}(J_\perp,J_\perp,J_\parallel)$ ($J_\perp J_\parallel\ne0$) and axial field $b_z Z$. The open-chain Grabowski-Mathieu charge $Q_N^{(4)}(J_\perp,J_\perp,J_\parallel)$ is $U(1)$-invariant around $z$, hence commutes with both the exchange and the axial field for every $N\ge4$, while its $X_0Z_1Z_2X_3$ coefficient $4J_\perp^3\ne0$ shows its range exceeds $2$.'
+summary_zh = '将单重轴转到 $z$ 方向得 $J=\mathrm{diag}(J_\perp,J_\perp,J_\parallel)$（$J_\perp J_\parallel\ne0$）与轴向场 $b_z Z$。开链 Grabowski-Mathieu 荷 $Q_N^{(4)}(J_\perp,J_\perp,J_\parallel)$ 具有绕 $z$ 轴的 $U(1)$ 不变性，从而对任意 $N\ge4$ 与交换项和轴向场均对易，且 $X_0Z_1Z_2X_3$ 系数 $4J_\perp^3\ne0$ 表明作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xxx"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Isotropic full-rank exchange $J=aI$ ($a\ne0$) stays invariant under any spin rotation aligning $b$ along $z$. For every $N\ge4$, the open-chain Grabowski-Mathieu charge $Q_N^{(4)}(a,a,a)$ commutes with both the exchange and the uniform field along $z$, and its $X_0Z_1Z_2X_3$ coefficient $4a^3\ne0$ shows its range exceeds the interaction range $2$.'
+summary_zh = '各向同性满秩交换 $J=aI$（$a\ne0$）在将 $b$ 转至 $z$ 轴的任意自旋旋转下保持不变。对任意 $N\ge4$，开链 Grabowski-Mathieu 荷 $Q_N^{(4)}(a,a,a)$ 与交换项及沿 $z$ 轴的均匀场均对易，且 $X_0Z_1Z_2X_3$ 系数 $4a^3\ne0$ 表明作用程超过相互作用程 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "chiralFullRankAxial"
+boundary = "openFree"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Rotating the skew axis of normal nonsymmetric $J$ to $z$ puts the exchange in transverse complex-scalar form with axial field $b_z Z$ and $r=\sqrt{x^2+d^2}>0$. On an open chain, the site-dependent single-site unitary $\bigotimes_{j=0}^{N-1}\mathrm{diag}(1,z^j)$ ($|z|=1$) removes the phase without a boundary seam, reducing to $J=\mathrm{diag}(r,r,K)$ where $Q_N^{(4)}$ commutes with $H_N$ and has range exceeding $2$.'
+summary_zh = '将正规非对称 $J$ 的反对称轴转至 $z$ 轴后，横向交换呈复标量形式并带轴向场 $b_z Z$，且 $r=\sqrt{x^2+d^2}>0$。在开链上，逐格点单点幺正 $\bigotimes_{j=0}^{N-1}\mathrm{diag}(1,z^j)$（$|z|=1$）无边界缝隙地消去相位，化归到 $J=\mathrm{diag}(r,r,K)$，其 $Q_N^{(4)}$ 与 $H_N$ 对易且作用程超过 $2$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
 criterion = "LocalConservedQuantityHierarchy"
 condition = "isingTransverse"
 boundary = "periodic"
@@ -635,6 +675,16 @@ scientific_status = "explicit_witness"
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ReshetikhinCondition"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'Factor $J=cuu^{\mathsf T}$ ($c\ne0$) and split $b=au+v$ with $a\ne0$, $v\ne0$, $u\cdot v=0$; let $S=u\cdot\sigma$, $V=v\cdot\sigma$, and $D=S\otimes V-V\otimes S$. Every generating bond density $h$ fixes the exchange and total one-site field. Pairing $[h_{12}+h_{23},[h_{12},h_{23}]]$ with $D_{12}+D_{23}$ kills every $K_{23}-K_{12}$ and equals $32ca\|u\|^4\|v\|^2\ne0$.'
+summary_zh = '写 $J=cuu^{\mathsf T}$（$c\ne0$）并分解 $b=au+v$（$a\ne0$，$v\ne0$，$u\cdot v=0$），记 $S=u\cdot\sigma$、$V=v\cdot\sigma$、$D=S\otimes V-V\otimes S$。任意生成键密度 $h$ 确定交换项与总单点场；以 $D_{12}+D_{23}$ 与 $[h_{12}+h_{23},[h_{12},h_{23}]]$ 求迹，消去任意 $K_{23}-K_{12}$ 且得 $32ca\|u\|^4\|v\|^2\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
 condition = "xyzZeroField"
 boundary = "periodic"
 expectation = "holds"
@@ -651,6 +701,196 @@ expectation = "holds"
 scientific_status = "explicit_witness"
 summary = 'Splitting the normal field symmetrically across each bond gives the Hermitian generating density $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ for every $N\ge2$. Since $J$ is symmetric and $J\mathbf b=0$, $h$ satisfies $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ with a coordinate-free polynomial two-site witness $K$.'
 summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N\ge2$ 均生成周期哈密顿量的自伴键密度 $h=u+\tfrac12(\mathbf b\cdot\boldsymbol\sigma\otimes I+I\otimes\mathbf b\cdot\boldsymbol\sigma)$ 。由于 $J$ 对称且 $J\mathbf b=0$ ， $h$ 在无坐标多项式两格点见证 $K$ 下满足 $[h_{12}+h_{23},[h_{12},h_{23}]]=K_{23}-K_{12}$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xxzOffAxisField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyzNonzeroField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "rankTwoDifferentKernels"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralFullRankNonaxial"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "isingTransverse"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Factor the symmetric rank-one exchange as $J = c u u^{\mathsf T}$ with $u \cdot b = 0$, and split the transverse field symmetrically across each bond as $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$, where $S = u \cdot \sigma$ and $F = b \cdot \sigma$. Since $SF = -FS$, the ordered double commutator telescopes with witness $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$.'
+summary_zh = '将对称秩一交换分解为 $J = c u u^{\mathsf T}$（满足 $u \cdot b = 0$），并将均匀横场对称分摊到键两端取 $h = c(S \otimes S) + \frac{1}{2}(F \otimes I + I \otimes F)$，其中 $S = u \cdot \sigma$、$F = b \cdot \sigma$。由 $SF = -FS$，双重对易子满足伸缩恒等式，见证为 $K = c(SF \otimes SF + 2\|b\|^2 S \otimes S)$。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'In an oriented frame with $J=\mathrm{diag}(c,0,0)$ and $b=(a,0,d)$ ($cad\ne0$), any generating density $h(0)$ fixes the exchange and total field up to gauge $M$. For explicit difference-annihilating test operators $T_f$ and $S_f$, smooth $\Phi_{T_f}(t)\equiv0$ and $\Phi_{S_f}(0)=0$ satisfy $\mathrm{tr}(T_f L(E))=0$ and $\mathrm{tr}(T_f D(E))=\mathrm{tr}(S_f L(E))$, forcing $0=\Phi^{\prime}_{T_f}(0)-\Phi_{S_f}(0)=-192c^2ad^3\ne0$.'
+summary_zh = '在使 $J=\mathrm{diag}(c,0,0)$、$b=(a,0,d)$（$cad\ne0$）的定向标架中，任意生成键密度 $h(0)$ 仅差规范 $M$ 即唯一确定。构造消去差分项的测试算符 $T_f$ 与 $S_f$，光滑函数 $\Phi_{T_f}(t)\equiv0$ 与 $\Phi_{S_f}(0)=0$ 满足 $\mathrm{tr}(T_f L(E))=0$ 与 $\mathrm{tr}(T_f D(E))=\mathrm{tr}(S_f L(E))$，推出 $0=\Phi^{\prime}_{T_f}(0)-\Phi_{S_f}(0)=-192c^2ad^3\ne0$。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'For $J = aI$, the bond density $u$ solves the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and both $u$ and $K_0$ commute with $F\otimes I + I\otimes F$ ($F = b\cdot\sigma$). With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ satisfy the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '对 $J = aI$，键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，且对任意 $F = b\cdot\sigma$，$u$ 与 $K_0$ 均与 $F\otimes I + I\otimes F$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxzAxialField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Uniaxial symmetric $J$ gives bond density $u$ solving the static Reshetikhin identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^2)J - J^3)$, and a simple-axis field $F = b\cdot\sigma$ makes $F\otimes I + I\otimes F$ commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ solve the parametrized identity on $t\in(-1,1)$.'
+summary_zh = '单轴对称 $J$ 的键密度 $u$ 以矩阵 $4(\mathrm{tr}(J^2)J - J^3)$ 对应的交换项 $K_0$ 满足静态恒等式，沿单重轴的 $F = b\cdot\sigma$ 使 $F\otimes I + I\otimes F$ 与 $u$、$K_0$ 对易。取 $W(t)=\exp(itF)$，$h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ 与 $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 满足参数化恒等式。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralFullRankAxial"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Normal nonsymmetric $J$ gives bond density $u$ solving the static identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$, and $(J-J^{\mathsf T})b=0$ makes $F\otimes I+I\otimes F$ ($F=b\cdot\sigma$) commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ hold on $t\in(-1,1)$.'
+summary_zh = '正规非对称 $J$ 的 $u$ 以矩阵 $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$ 交换项 $K_0$ 满足静态恒等式，$(J-J^{\mathsf T})b=0$ 使 $F\otimes I+I\otimes F$（$F=b\cdot\sigma$）与 $u$、$K_0$ 对易；$W(t)=\exp(itF)$ 时 $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$、$K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxzOffAxisField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xyzNonzeroField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "rankTwoDifferentKernels"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralFullRankNonaxial"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
@@ -900,3 +1140,53 @@ expectation = "fails"
 scientific_status = "explicit_witness"
 summary = 'An invertible normal chiral exchange in an axial field satisfies endpoint injectivity and strict two-local uniqueness on periodic rings, placing every parameter choice in the scope of the Hokkyo criterion. Because the chain already admits a range-three local conserved quantity beyond its interaction range, the periodic implication from the Hokkyo criterion to the absence of higher local charges rules out the criterion throughout this subdomain.'
 summary_zh = '轴向场下的可逆正规手性交换在周期环上满足端点单射性与严格两格点唯一性，因此每组参数都位于 Hokkyo 判据的适用范围内。由于该链已存在超出相互作用范围的三格点局域守恒量，由 Hokkyo 判据推出无高阶局域守恒量的周期蕴含关系即可在整个子域上否定该判据。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'Every rank-one exchange matrix factors as $J = c \mathbf{u}\mathbf{v}^{\mathsf{T}}$ with $c\ne0$ and $\mathbf{u},\mathbf{v}\ne0$, giving unique strict two-site part $u = c (\mathbf{u}\cdot\boldsymbol{\sigma})\otimes(\mathbf{v}\cdot\boldsymbol{\sigma})$ for every generating bond density $h$. The nonzero traceless operator $\mathbf{u}\cdot\boldsymbol{\sigma}$ commutes with $u$ on the first bond site, so endpoint injectivity fails at every parameter choice.'
+summary_zh = '每个秩一交换矩阵都可分解为 $J = c \mathbf{u}\mathbf{v}^{\mathsf{T}}$ （ $c\ne0$ 且 $\mathbf{u},\mathbf{v}\ne0$ ），使任意生成键密度 $h$ 的唯一严格两格点投影均为 $u = c (\mathbf{u}\cdot\boldsymbol{\sigma})\otimes(\mathbf{v}\cdot\boldsymbol{\sigma})$ 。非零无迹算符 $\mathbf{u}\cdot\boldsymbol{\sigma}$ 在首格点与 $u$ 对易，故端点单射性在每组参数下均不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xyNormalField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'A symmetric rank-two exchange matrix $J$ has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Let $V=[\mathbf{n}]_\times$ and $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$. Either $V$ or $W$ is linearly independent of $J$ and satisfies the adjacent-bond cancellation, so its periodic sum $X$ is an independent strict two-local solution with $[H_N,X]\in\mathcal{L}_{N,2}$ for all $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '对称秩二交换矩阵 $J$ 具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。令 $V=[\mathbf{n}]_\times$ 且 $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$ ，则 $V$ 或 $W$ 与 $J$ 线性无关并满足相邻键对消，其周期和 $X$ 对所有 $N\ge6$ 给出独立的严格两局域解且满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，从而否定两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'For symmetric rank-two $J$, any uniform field maps two-site bond sums into $\mathcal{L}_{N,2}$, while the nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$) yields a matrix $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ independent of $J$ with cancelling adjacent bonds. Thus $[H_N,X]\in\mathcal{L}_{N,2}$ has an extra strict two-local solution for $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '对对称秩二 $J$ ，任意均匀场都将两格点键和映入 $\mathcal{L}_{N,2}$ ，而非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）给出与 $J$ 线性无关且相邻键对消的矩阵 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ 。故对 $N\ge6$ 存在额外的严格两局域解满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralPlanarNormalField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'The common null vector $\mathbf{n}\ne0$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$) yields $V=[\mathbf{n}]_\times$ and $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$; whichever is linearly independent of $J$ generates a strict two-local periodic sum $X$ whose adjacent-bond commutators with $J$ cancel, so $[H_N,X]\in\mathcal{L}_{N,2}$ for all $N\ge6$. This refutes two-local uniqueness for every parameter choice in the subdomain.'
+summary_zh = '公共零向量 $\mathbf{n}\ne0$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）给出 $V=[\mathbf{n}]_\times$ 与 $W=\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}$ ；其中与 $J$ 线性无关者生成严格两局域周期和 $X$ ，其与 $J$ 的相邻键对易子对消，故对所有 $N\ge6$ 都有 $[H_N,X]\in\mathcal{L}_{N,2}$ 。这在子域每组参数下都否定了两局域唯一性。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'A rank-two exchange matrix with equal left and right kernels has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Taking $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ linearly independent of $J$ gives a second strict two-local periodic sum $X$ with $[H_N,X]\in\mathcal{L}_{N,2}$ for every uniform field and all $N\ge6$, refuting two-local uniqueness.'
+summary_zh = '左右零空间相同的秩二交换矩阵具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。取其中与 $J$ 线性无关的 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ ，对任意均匀场及所有 $N\ge6$ 都得到另一严格两局域周期和 $X$ 满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
+scientific_status = "explicit_witness"

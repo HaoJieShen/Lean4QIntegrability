@@ -86,6 +86,7 @@ $$
 | `xxzOffAxisField` | $S,\ r=3,\ d=2,\ \mathbf b\notin L$ | 磁场具有垂直于 XXZ 对称轴的非零分量 |
 | `xyzZeroField` | $S,\ r=3,\ d=3,\ \mathbf b=0$ | 零场下三个交换本征值互异的 XYZ 链 |
 | `xyzNonzeroField` | $S,\ r=3,\ d=3,\ \mathbf b\ne0$ | 非零磁场下三个交换本征值互异的 XYZ 链 |
+| `all` | 无条件：全部 $(J,\mathbf b)\in\mathbb R^{3\times3}\times\mathbb R^3$ | 完整参数空间，用于陈述对模型的每条链都成立的结论 |
 
 ## 测试用例
 
@@ -104,10 +105,11 @@ $$
 
 本节只帮助阅读。它在 Lean 中没有对应物，两种复核都不读它。子域由「参数与子域」中的精确条件定义。
 
-所有格点共同旋转自旋坐标轴是 $H_N$ 的一个幺正变换。它把 $J$ 换成 $RJR^{\mathsf T}$，把 $\mathbf b$ 换成 $R\mathbf b$，其中 $R$ 是旋转矩阵，各子域的条件在这个变换下不变。在下表给出标准形的每一行，一组参数属于该行的子域，当且仅当存在一个旋转把它化为所列的标准形，且取值在最后一列允许的范围内。最后一列没有限制的系数任取实数。$J$ 对称时，旋转把交换矩阵化为对角形。在 `nonsymmetricExchange` 一行，旋转把 $J$ 的对称部分化为对角形，$\boldsymbol\sigma_j=(X_j,Y_j,Z_j)$，向量 $\mathbf D\in\mathbb R^3$ 记录旋转后矩阵的反对称部分，$D_z=(J_{xy}-J_{yx})/2$，其余分量由下标轮换得到。在 `chiralFullRankAxial`、`chiralPlanarNormalField` 和 `chiralRankTwoInPlaneField` 三行，$\mathbf D$ 是 $J$ 的对称部分的特征向量，所以旋转还可以把它转到 $z$ 轴上，得到 $\mathbf D=(0,0,D)$。在 `chiralRankOneInPlaneField` 一行，旋转把 $J$ 的像转到 $x$ 轴上，把 $J^{\mathsf T}$ 的像转进 $xz$ 平面，于是除 $J_{xx}$ 和 $J_{xz}$ 外的矩阵元都为零。`chiralFullRankNonaxial` 和 `rankTwoDifferentKernels` 两个子域没有单一的常用形式，它们的行只给出名称。
+所有格点共同旋转自旋坐标轴是 $H_N$ 的一个幺正变换。它把 $J$ 换成 $RJR^{\mathsf T}$，把 $\mathbf b$ 换成 $R\mathbf b$，其中 $R$ 是旋转矩阵，各子域的条件在这个变换下不变。在下表给出标准形的每一行，一组参数属于该行的子域，当且仅当存在一个旋转把它化为所列的标准形，且取值在最后一列允许的范围内。最后一列没有限制的系数任取实数。$J$ 对称时，旋转把交换矩阵化为对角形。在 `all` 和 `nonsymmetricExchange` 两行，旋转把 $J$ 的对称部分化为对角形，$\boldsymbol\sigma_j=(X_j,Y_j,Z_j)$，向量 $\mathbf D\in\mathbb R^3$ 记录旋转后矩阵的反对称部分，$D_z=(J_{xy}-J_{yx})/2$，其余分量由下标轮换得到。在 `chiralFullRankAxial`、`chiralPlanarNormalField` 和 `chiralRankTwoInPlaneField` 三行，$\mathbf D$ 是 $J$ 的对称部分的特征向量，所以旋转还可以把它转到 $z$ 轴上，得到 $\mathbf D=(0,0,D)$。在 `chiralRankOneInPlaneField` 一行，旋转把 $J$ 的像转到 $x$ 轴上，把 $J^{\mathsf T}$ 的像转进 $xz$ 平面，于是除 $J_{xx}$ 和 $J_{xz}$ 外的矩阵元都为零。`chiralFullRankNonaxial` 和 `rankTwoDifferentKernels` 两个子域没有单一的常用形式，它们的行只给出名称。
 
 | 子域 ID | 名称 | 标准形 | 参数取值 |
 | --- | --- | --- | --- |
+| `all` | 任意交换，任意磁场 | $H_N=\sum_j\bigl(J_xX_jX_{j+1}+J_yY_jY_{j+1}+J_zZ_jZ_{j+1}+\mathbf D\cdot(\boldsymbol\sigma_j\times\boldsymbol\sigma_{j+1})+h_xX_j+h_yY_j+h_zZ_j\bigr)$ | 九个系数任取实数 |
 | `symmetricExchange` | 对称交换，任意磁场 | $H_N=\sum_j\bigl(J_xX_jX_{j+1}+J_yY_jY_{j+1}+J_zZ_jZ_{j+1}+h_xX_j+h_yY_j+h_zZ_j\bigr)$ | 六个系数任取实数 |
 | ↳ `freeSpins` | 自由自旋 | $H_N=\sum_jh\,Z_j$ | $h$ 任取实数 |
 | ↳ `isingLongitudinal` | 纵场 Ising 链 | $H_N=\sum_j\bigl(J\,Z_jZ_{j+1}+h\,Z_j\bigr)$ | $J\ne0$，$h$ 任取实数 |
@@ -181,3 +183,4 @@ Mizuki Sanatani（预印本署名 Mizuki Yamaguchi）、Yuuya Chiba 和 Naoto Sh
 | `xxzOffAxisField` | `SpinHalfNearestNeighbor.xxzOffAxisField` | `symmetricExchange p ∧ p.J.rank = 3 ∧ distinctEigenvalues p = 2 ∧ ¬ fieldOnSimpleAxis p` 这里计数的是特征多项式的不同实根。 轴取重数为一的实根对应的特征子空间，其中包含零向量。 |
 | `xyzZeroField` | `SpinHalfNearestNeighbor.xyzZeroField` | `symmetricExchange p ∧ p.J.rank = 3 ∧ distinctEigenvalues p = 3 ∧ p.b = 0` 这里计数的是特征多项式的不同实根。 |
 | `xyzNonzeroField` | `SpinHalfNearestNeighbor.xyzNonzeroField` | `symmetricExchange p ∧ p.J.rank = 3 ∧ distinctEigenvalues p = 3 ∧ p.b ≠ 0` 这里计数的是特征多项式的不同实根。 |
+| `all` | `SpinHalfNearestNeighbor.all` | `True` 谓词不读取 `p`。 |

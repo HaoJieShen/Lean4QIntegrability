@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ReshetikhinCondition_periodic_xyInPlaneComponent",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "4d132d9a36d72e0bee727bac4cf8f0e3bcd7d25f93b99f1e60a1034055f3325f",
+  "proof_sha256": "c0bf8ba5f48e049e0795707721021122c3e8a7d49efe9d8f4babb6e627ea6e23",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 401.57,
+  "boundary": "periodic",
+  "condition": "xyInPlaneComponent",
+  "criterion": "ReshetikhinCondition",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ReshetikhinCondition.periodic.xyInPlaneComponent",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.Nonintegrable",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicXYInPlaneComponentReshetikhin",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

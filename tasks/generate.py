@@ -10,7 +10,8 @@ has a Lean predicate. The boundary is part of the name of the proposition.
 A registered relation states a proposition of its own under the same rule: a
 `[[specialization]]` of the registry becomes `Model.Specializes`, and a
 `[relation]` table of catalog/knowledge/ becomes `Criterion.Implies` or
-`Criterion.Excludes` on each boundary. An expected result that a relation
+`Criterion.Excludes` on each boundary, or `Criterion.Covers` on each boundary
+that its domain lists. An expected result that a relation
 carries to another subdomain or criterion without any further obligation is a
 corollary: it is stated like a registered one, and once both of its premises
 have proofs its own proof is written here.
@@ -330,9 +331,10 @@ def relations(root=None):
             return
         for part in proposition.split():
             # A hypothesis-free relation carries the constant predicate verbatim. A
-            # subdomain with a size set carries its model in parentheses.
+            # subdomain with a size set carries its model in parentheses. A cover
+            # lists its criteria in brackets and carries its domain in parentheses.
             if part not in ("(fun", "_", "=>", "True)"):
-                identifier(part.strip("()"), True)
+                identifier(part.strip("()[],"), True)
         file = grouped[module]
         file["imports"] += [identifier(mod, True) for mod in imports]
         if name in file["groups"][group]:
@@ -378,14 +380,23 @@ def relations(root=None):
         )
     for relation in criterion_relations(root / "catalog" / "knowledge"):
         for boundary, proposition, imports, missing in relation_propositions(
-            relation, criteria
+            relation, criteria, models
         ):
             row = {
                 "kind": relation["kind"],
                 "target": boundary and relation_target(relation["id"], boundary),
                 "relation": relation["id"],
-                "from": relation["from"],
-                "to": relation["to"],
+                "criteria": relation["criteria"],
+                # A directed relation names its two criteria; a cover names the
+                # subdomain that the criteria cover.
+                **(
+                    {
+                        "model": relation["domain"]["model"],
+                        "condition": relation["domain"]["condition"],
+                    }
+                    if relation["kind"] == "covers"
+                    else {"from": relation["from"], "to": relation["to"]}
+                ),
                 "boundary": boundary,
                 "extra_hypotheses": relation["extra_hypotheses"],
                 # The Lean predicate of the extra hypotheses on this boundary, once written.

@@ -34,6 +34,7 @@
 | --- | --- | --- |
 | 模型之间的特化 | `Model.Specializes`，三项义务是特例子域非空、参数映射把特例子域送进一般子域、两端的链族在特例子域上相等 | `Lean4QIntegrability/Results/<Model>/Specializations.lean`，模型取特例一端 |
 | 判据之间的蕴含或互斥 | `Criterion.Implies` 或 `Criterion.Excludes`，每种边界一条 | `Lean4QIntegrability/Results/Relations/<id>/` |
+| 一组判据对模型子域的覆盖 | `Criterion.Covers`，所列的每种边界一条，两项义务是子域非空、子域取到的每个链族都在至少一条判据的适用范围内并满足它 | `Lean4QIntegrability/Results/Relations/<id>/` |
 
 两端是同一模型的特化用 `Model.Specializes.of_subset` 从子域非空和子域包含证明。
 

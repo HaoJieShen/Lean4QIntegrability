@@ -12,10 +12,10 @@
 | 判据的 Lean 表述 | Lean 源码和判据文档旁的 TOML 映射 | [提交判据的 Lean 表述](Lean4QIntegrability/Criteria/README.zh.md) |
 | 预期结果 | 任务注册表中的一条 `[[task]]` | [提交预期结果](tasks/registry/README.zh.md) |
 | 模型之间的精确特化 | 任务注册表中的一条 `[[specialization]]` | [提交模型之间的特化](tasks/registry/specializations.zh.md) |
-| 判据之间的关系（`implies`、`excludes`） | 知识库中的一份文档，和文档旁 TOML 中的 `[relation]` 表 | [判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系) |
+| 判据之间的关系（`implies`、`excludes`、`covers`） | 知识库中的一份文档，和文档旁 TOML 中的 `[relation]` 表 | [判据之间的关系](catalog/knowledge/README.zh.md#判据之间的关系) |
 | 证明 | 可编译的 Lean 源码和验收目标中的入口 | [提交证明](Lean4QIntegrability/Results/README.zh.md) |
 
-预期结果背后的见证或论证写在该条目的 `summary` 里。[知识库](catalog/knowledge/README.zh.md)收录独立成立的定理：引理、可复用的见证和不属于以上三种关系的定理。它只在维护者决定收录时增加条目，想提议收录时在 Issue 或 PR 中说明。
+预期结果背后的见证或论证写在该条目的 `summary` 里。[知识库](catalog/knowledge/README.zh.md)收录独立成立的定理：引理、可复用的见证和不属于以上四种关系的定理。它只在维护者决定收录时增加条目，想提议收录时在 Issue 或 PR 中说明。
 
 这些贡献前后相接，每一步都可以由不同的人完成。
 
@@ -57,7 +57,7 @@ python3 tasks/status.py --json
 | 贡献 | 等待签名的检查 | 谁签名 |
 | --- | --- | --- |
 | 预期结果，模型或判据表述的草稿，证明 | 无 | 无 |
-| 特化，不带额外前提的判据关系 | 通常没有。关系的定义 `Model.Specializes`、`Criterion.Implies` 或 `Criterion.Excludes` 第一次被命题用到时，`relations` 等待 | 维护者签批该定义 |
+| 特化，不带额外前提的判据关系 | 通常没有。关系的定义 `Model.Specializes`、`Criterion.Implies`、`Criterion.Excludes` 或 `Criterion.Covers`（连同 `Model.range`）第一次被命题用到时，`relations` 等待 | 维护者签批该定义 |
 | 带额外前提的判据关系 | `relations` | 维护者签批前提谓词 |
 | 完整的模型表述 | `model-review` | 复核运行者签发回执。复核要求人工裁决时，另加领域审核者的签批 |
 | 完整的判据表述 | `criterion-review` | 同上 |
@@ -72,9 +72,56 @@ python3 tasks/status.py --json
 
 ## PR 与合并
 
-- 分支按改动命名，例如 `register-xxz-zerofield-reshetikhin`。PR 的标题和描述用中文或英文均可，按 [PR 模板](.github/pull_request_template.md)的三个标题填写：贡献内容、请审核者核对、验证依据（实际运行的命令及结果）。模板目前只有中文。
-- 每个 PR 都运行 CI。其余检查全部通过后，`merge-gate` 检查通过。改动没有触及的检查会被跳过，`merge-gate` 把它算作通过。
-- `merge-gate` 通过后由维护者合并，使用合并提交（merge commit）。合并后 GitHub 删除该分支，CI 重新生成状态页。
+- 一个 PR 只走一条通道，标题以该通道的动词开头，并用登记名写出改动的对象。两条规则见下面两小节，由 CI 的 `pr-format` 检查。
+- 描述用中文或英文均可，保留 [PR 模板](.github/pull_request_template.md)的三个标题并在每个标题下填写：贡献内容、请审核者核对、验证依据（实际运行的命令及结果）。
+- 分支按改动命名，用小写英文和连字符，例如 `register-xxz-zerofield-reshetikhin`。分支名只是约定，CI 不检查。
+- 每个 PR 都运行 CI。`pr-format` 在每次提交、修改标题或描述、增减标签后运行。其余检查全部通过后，`merge-gate` 检查通过。改动没有触及的检查会被跳过，`merge-gate` 把它算作通过。
+- `pr-format` 和 `merge-gate` 都通过后由维护者合并，使用合并提交（merge commit）。合并后 GitHub 删除该分支，CI 重新生成状态页。
+
+### 一个 PR 只走一条通道
+
+通道按「谁来把关」划分。几条通道混在一个 PR 里时，整个 PR 都要等最慢的那一条，所以一个 PR 只改一条通道的文件。`pr-format` 从改动的路径读出通道。
+
+| 通道 | 改动的文件 | 谁把关 |
+| --- | --- | --- |
+| 陈述 | `catalog/models/` 和 `catalog/criteria/` 中的表述及其 Lean 映射，单点、边界和术语目录，`Lean4QIntegrability/Models/`、`Lean4QIntegrability/Criteria/`，以及 `tasks/lean_review/targets/` 中自己的对象目录 | 签名复核 |
+| 结果 | `tasks/registry/` 中的登记，`catalog/knowledge/` 中的关系，`Lean4QIntegrability/Results/`，`verifier/targets/`，`catalog/results/` 中新增的验收记录 | Lean 内核和验证器，不需要签名 |
+| 基建 | 其余的文件：`tasks/` 和 `verifier/` 中的程序，`.github/`，各指南和模板，同族复核对象共用的文件 | 维护者审代码 |
+| 共用的 Lean 库 | `Lean4QIntegrability/Core/` 和 `Lean4QIntegrability/Knowledge/` | 维护者，单独一个 PR |
+
+- **跟随改动的文件不算通道。** 它们是 `Lean4QIntegrability/Tasks/` 下生成的命题、根模块 `Lean4QIntegrability.lean`、签名回执和签批、文献库的条目、[知识库](catalog/knowledge/README.zh.md)首页的定理列表，以及重新签发的已有验收记录。
+- **一个目标跨两条通道时，拆成先后两个 PR。** 例如先在模型文档和 `Conditions.lean` 中加一个子域（陈述），合并后再登记预期结果并提交证明（结果）。带额外前提的判据关系同样如此：前提谓词放在判据的目录下，属于陈述。
+- **确实拆不开时由维护者放行。** 例如新增一种关系，它的定义、工具和指南互相依赖。维护者给 PR 加上 `lane-exception` 标签，`pr-format` 把通道一项改为提示。
+- **通道之内的规模。** 结果通道的一个 PR 针对一个模型上的一条判据，子域数量不限。陈述通道的一个 PR 针对一个模型或一条判据。PR 中手写证明的目标属于多条判据，或改动超过 30 个文件时，`pr-format` 给出提示，不拦截。
+
+### 标题
+
+```text
+<Verb> <object> [<verdict>] on <Model> (<boundary>[, <subdomains>])
+```
+
+各部分依次是动词、对象、结论、模型、边界和子域。中文标题用同样的成分，语序按中文的习惯。
+
+| 通道 | 动词 | 用于 |
+| --- | --- | --- |
+| 陈述 | `Specify` / `表述` | 新增自然语言表述 |
+| 陈述 | `Formalize` / `形式化` | 新增 Lean 表述 |
+| 陈述 | `Revise` / `修订` | 修改已有的表述，包括新增边界或子域 |
+| 结果 | `Register` / `登记` | 登记预期结果、特化或关系，不含证明 |
+| 结果 | `Prove` / `证明` | 提交证明，可以同时含登记 |
+| 结果 | `Correct` / `更正` | 修正与文献或证明不符的登记 |
+
+- **动词后面有一个空格**，中文标题也一样。基建和共用 Lean 库的标题不限动词，但不以这六个动词加空格开头。
+- **对象用登记名**，写法与登记一致：模型和判据的 ID（如 `XXZ`、`NoHigherLocalCharges`）、边界 ID（如 `periodic`、`openFree`）、子域 ID（如 `zeroField`）。子域不超过两个时写出名字，更多时写个数。关系的两端都写登记名，中间用 `implies`、`excludes`、`covers` 或 `specializes`。`pr-format` 要求标题中至少出现一个改动涉及的登记名。
+- **证明写明登记的结论**：`holds` / `成立`、`fails` / `不成立`、`not applicable` / `不适用`。无论结论是哪一种，动词都是 `Prove`。`pr-format` 把标题与所证目标的登记对照。
+- **写法。** 不超过 110 个字符，句末不加句号，不写 Issue 或 PR 的编号。未完成的工作开成草稿 PR，标题不加 WIP。
+
+```text
+Prove NoHigherLocalCharges fails on SpinHalfNearestNeighbor (openFree, 4 subdomains)
+Register ReshetikhinCondition on XXZ (periodic, xx)
+Revise SpinHalfNearestNeighbor: add subdomain xxzAxialField
+证明 NoHigherLocalCharges 在 XXZ 上不成立（periodic，zeroField）
+```
 
 ## Lean 代码检查
 

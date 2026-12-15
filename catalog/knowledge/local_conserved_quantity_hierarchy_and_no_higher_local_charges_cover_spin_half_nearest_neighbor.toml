@@ -1,0 +1,11 @@
+id = "LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor"
+description = "On the periodic boundary, every uniform nearest-neighbor spin-1/2 chain either admits a hierarchy of commuting local conserved quantities or lacks local conserved quantities beyond its interaction range."
+
+[relation]
+kind = "covers"
+criteria = ["LocalConservedQuantityHierarchy", "NoHigherLocalCharges"]
+
+[relation.domain]
+model = "SpinHalfNearestNeighbor"
+condition = "all"
+boundaries = ["periodic"]
