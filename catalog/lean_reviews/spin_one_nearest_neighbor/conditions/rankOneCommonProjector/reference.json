@@ -1,0 +1,14 @@
+{
+  "payload": {
+    "stage": "reference",
+    "prompt_sha256": "3b493716f39f32153a85bd2d4ce56a7fa91fd689f5110b3835a205e4751f3a59",
+    "model": "gpt-6.2-astra",
+    "session": "01a27a0a-7e93-7ee3-afc2-1c981eb8b712",
+    "answer": {
+      "reference": "fun (p : Parameters) => let X := Spin.sx 2; let Y := Spin.sy 2; let Z := Spin.sz 2; let T : Fin 8 → Spin.Mat 2 := ![X, Y, Z, X^2 - Y^2, (3 : ℂ) • (Z^2) - (2 : ℂ) • (1 : Spin.Mat 2), X*Y + Y*X, Y*Z + Z*Y, Z*X + X*Z]; let V : Spin.Mat 2 := ∑ a : Fin 8, (p.v a : ℂ) • T a; (∀ i j : Fin 8, p.K i j = p.K j i) ∧ (∀ i j : Fin 8, (3 ≤ i.val ∨ 3 ≤ j.val) → p.K i j = 0) ∧ ∃ (n : Fin 3 → ℝ) (c : ℝ), (∑ i : Fin 3, (n i)^2) = 1 ∧ c ≠ 0 ∧ (∀ i j : Fin 3, p.K (i.castLE (by decide : 3 ≤ 8)) (j.castLE (by decide : 3 ≤ 8)) = c * n i * n j) ∧ ∃ P : Spin.Mat 2, P.IsHermitian ∧ P * P = P ∧ P ≠ 0 ∧ P ≠ 1 ∧ Commute P ((n 0 : ℂ) • X + (n 1 : ℂ) • Y + (n 2 : ℂ) • Z) ∧ Commute P V",
+      "sizes": null,
+      "rationale": "Symmetry and vanishing outside the dipole block give B. A real symmetric J has rank one exactly when J = c n nᵀ for a nonzero c and a unit vector n spanning its image. A Hermitian idempotent distinct from zero and the identity is an orthogonal projector of rank one or two on ℂ³. Its commutation with Sⁿ and V gives C. The null sizes field renders “All rows apply to every allowed size of both boundaries.”"
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECkvOuktnFbLiY30JYLp+ThzfjdXlQ7I4b7rF\nFUoMCUGFmIchYhTq6TeMlp0Hc9h6ccKCC5WpOLVK81k8TACRMO\n-----END SSH SIGNATURE-----\n"
+}

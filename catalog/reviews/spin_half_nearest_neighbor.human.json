@@ -1,8 +1,8 @@
 {
   "payload": {
-    "subject_sha256": "526a35f010c034b1945e9169a0b4ce6bb3d0f862b64ca1963729afc4eabcc7da",
-    "reviewer": "Yupeng Wang (rainshed)",
-    "reason": "我确认这六个参数域的划分和自由端约定是本项目采用的，授权签署 #89 这份模型报告。"
+    "subject_sha256": "c44e1ad3f4b38f8562da19d037c90fe808043180371cfb5d50a9236e8c213e92",
+    "reviewer": "Yupeng Wang（维护者授权，Claude 复核并代签）",
+    "reason": "本次报告转人工的唯一项目是「文献：original」，即六个交换矩阵非对称的子域是本项目自己的划分。这一项与上一份获批报告（subject_sha256 526a35f0…）中的相同，维护者当时已确认这六个参数域的划分和自由端约定是本项目采用的。此后复核章节的改动只有 PR #225 在「Parameters and subdomains」新增的子域 all：它不加任何条件，就是完整参数空间 R^{3×3}×R^3，不改变 Hamiltonian、其余子域和测试用例。本次重新做了两次盲重建和揭题后审核：两份重建在六个公开用例和两种边界各一个隐藏用例上一致，歧义清单为空，内部一致性四项均为 match，四篇文献按登记版本核对为 match。维护者在本次会话中授权代签。"
   },
-  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgcVuieI7rzOUuNWGBbIrK8eOgoL\nDb0LJ5n8ytveD/NwAAAAALbW9kZWwtaHVtYW4AAAAAAAAABnNoYTUxMgAAAFMAAAALc3No\nLWVkMjU1MTkAAABAncuzLo1KPQbJxlJiUIVBmkBQZFoK/PVcsvKjo+/lcy2LeGlQ676a0J\na0T+phf480v8I/ujsk1EMH5PLYmydjCQ==\n-----END SSH SIGNATURE-----\n"
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgcVuieI7rzOUuNWGBbIrK8eOgoL\nDb0LJ5n8ytveD/NwAAAAALbW9kZWwtaHVtYW4AAAAAAAAABnNoYTUxMgAAAFMAAAALc3No\nLWVkMjU1MTkAAABAzgryHOptYMutejklL5X63NHMHgSqp4l6go4+sZX5LnYX6clZ5Bds2P\noCqnJwRSTg20V7MdlFxXg7VMBky8LUBw==\n-----END SSH SIGNATURE-----\n"
 }

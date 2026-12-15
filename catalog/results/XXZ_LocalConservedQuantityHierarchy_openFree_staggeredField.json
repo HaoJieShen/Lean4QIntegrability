@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_LocalConservedQuantityHierarchy_openFree_staggeredField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "2ca10ef6113d94d58a3347d9701c4a7210956e0e682e1dec92627b2131fc3e9e",
+  "proof_sha256": "51718fc9ec00a68b62b579a93a52632a36874e14d188fc8e4f1c3b53eb2a7d1e",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 202.96,
+  "boundary": "openFree",
+  "condition": "staggeredField",
+  "criterion": "LocalConservedQuantityHierarchy",
+  "expectation": "fails",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.LocalConservedQuantityHierarchy",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.LocalConservedQuantityHierarchy.openFree.staggeredField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.OpenStaggeredField",
+  "proof": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.openFreeStaggeredField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

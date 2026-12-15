@@ -80,6 +80,17 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "zeroField"
+boundary = "openFree"
+expectation = "fails"
+reference = "Grabowski1996"
+scientific_status = "explicit_witness"
+summary = 'On the open chain of length $N\ge4$, with $b_j=X_jX_{j+1}+Y_jY_{j+1}+\Delta Z_jZ_{j+1}$, a Grabowski--Mathieu-type charge $Q_N=\sum_{j=0}^{N-4}[b_j,[b_{j+1},b_{j+2}]]-4\Delta\sum_{j=0}^{N-3}(X_jX_{j+2}+Y_jY_{j+2}+Z_jZ_{j+2})+4\Delta(1-\Delta^2)\sum_{j=0}^{N-2}Z_jZ_{j+1}-K_0-K_{N-2}$ with $K_j=4(1+\Delta^2)(X_jX_{j+1}+Y_jY_{j+1})+8\Delta Z_jZ_{j+1}$ commutes with $H_N$ for every real $\Delta$. Its $X_0Z_1Z_2X_3$ coefficient is $4$, so its range exceeds $r=2$.'
+summary_zh = '在 $N\ge4$ 的开放链上，记 $b_j=X_jX_{j+1}+Y_jY_{j+1}+\Delta Z_jZ_{j+1}$，Grabowski--Mathieu 型守恒量 $Q_N=\sum_{j=0}^{N-4}[b_j,[b_{j+1},b_{j+2}]]-4\Delta\sum_{j=0}^{N-3}(X_jX_{j+2}+Y_jY_{j+2}+Z_jZ_{j+2})+4\Delta(1-\Delta^2)\sum_{j=0}^{N-2}Z_jZ_{j+1}-K_0-K_{N-2}$（$K_j=4(1+\Delta^2)(X_jX_{j+1}+Y_jY_{j+1})+8\Delta Z_jZ_{j+1}$）对任意实数 $\Delta$ 与 $H_N$ 对易；其 $X_0Z_1Z_2X_3$ 系数为 $4$，范围大于 $r=2$。'
+
+[[task]]
+model = "XXZ"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "zeroField"
 boundary = "periodic"
@@ -107,6 +118,16 @@ expectation = "holds"
 summary = 'For every real $\Delta$, use the spin-half hierarchy at $J=\operatorname{diag}(1,1,\Delta)$ and zero field. The Hamiltonians agree for $N\ge2$. The conserved charge of exact range three rules out the no-higher-charges branch of the classification. No hierarchy index is active at $N=1$.'
 summary_zh = '对任意实数 $\Delta$，取 $J=\operatorname{diag}(1,1,\Delta)$、零场的自旋 1/2 链的守恒量层级。两模型的哈密顿量在 $N\ge2$ 时相等。确切范围为三的守恒量排除了分类中无高阶守恒量的分支。$N=1$ 时没有达到阈值的层级指标。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xx"
+boundary = "openFree"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'At $\Delta=0$ and zero field, $H_N=\sum_{j=0}^{N-2}(X_jX_{j+1}+Y_jY_{j+1})$ is quadratic in open-chain Majorana operators, $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$. Its odd powers $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ ($k\ge1$) are Hermitian, conserved, and pairwise commuting, with exact range $2k+2>r=2$ for every $N\ge2(2k+2)$.'
+summary_zh = '在 $\Delta=0$ 且零场处，$H_N=\sum_{j=0}^{N-2}(X_jX_{j+1}+Y_jY_{j+1})$ 在开放链 Majorana 算符下呈二次型 $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$。其奇次幂 $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$（$k\ge1$）自伴、守恒且两两对易，对所有 $N\ge2(2k+2)$ 确切范围为 $2k+2>r=2$。'
 
 [[task]]
 model = "XXZ"
@@ -161,3 +182,41 @@ model = "XXZ"
 condition = "xxx"
 boundary = "periodic"
 general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xxx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "zeroFieldEasyPlane"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[task]]
+model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "staggeredField"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On even open chains $N\ge2k+2$ with $h_s\Delta\ne0$, the one-local staggered field leaves the order-$(k+1)$ open-chain equations of the invertible XXZ exchange intact, forcing the top range-$k$ open density into $c h^{(k)}$. At order $k$, first differences cancel the translation-invariant internal commutator and adjacent sums cancel the staggered term, projecting $2ch_s$ times the staggered class into the signed extension quotient, where a three-site witness forces $c=0$ for every $k\ge3$.'
+summary_zh = '在偶数长开放链 $N\ge2k+2$ 且 $h_s\Delta\ne0$ 时，单格点交错场保持可逆 XXZ 交换的 $(k+1)$ 阶开放链方程不变，迫使最高范围 $k$ 开放密度为 $c h^{(k)}$ 。在 $k$ 阶取一阶差分消去平移不变内部对易子，再取相邻和消去交错项，将 $2ch_s$ 倍交错类投射到带符号扩张商中，由三格点见证算符对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "staggeredField"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
+summary_zh = '由自由端点开放链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"

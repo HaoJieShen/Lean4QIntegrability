@@ -7,6 +7,7 @@ periodic = "SpinHalfNearestNeighbor.periodic"
 openFree = "SpinHalfNearestNeighbor.openFree"
 
 [conditions]
+all = "SpinHalfNearestNeighbor.all"
 symmetricExchange = "SpinHalfNearestNeighbor.symmetricExchange"
 nonsymmetricExchange = "SpinHalfNearestNeighbor.nonsymmetricExchange"
 freeSpins = "SpinHalfNearestNeighbor.freeSpins"

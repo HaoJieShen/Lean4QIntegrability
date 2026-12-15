@@ -13,14 +13,32 @@ namespace periodic
 nonrec abbrev chiralFullRankAxial : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankAxial
 
+nonrec abbrev chiralFullRankNonaxial : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
+
+nonrec abbrev chiralPlanarNormalField : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralPlanarNormalField
+
+nonrec abbrev chiralRankOneInPlaneField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
+
+nonrec abbrev chiralRankTwoInPlaneField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.chiralRankTwoInPlaneField
+
 nonrec abbrev freeSpins : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.freeSpins
 
 nonrec abbrev isingLongitudinal : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.isingLongitudinal
 
+nonrec abbrev isingMixed : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.isingMixed
+
 nonrec abbrev isingTransverse : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.isingTransverse
+
+nonrec abbrev rankTwoDifferentKernels : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels
 
 nonrec abbrev xxx : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxx
@@ -28,8 +46,17 @@ nonrec abbrev xxx : Prop :=
 nonrec abbrev xxzAxialField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzAxialField
 
+nonrec abbrev xxzOffAxisField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xxzOffAxisField
+
+nonrec abbrev xyInPlaneComponent : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyInPlaneComponent
+
 nonrec abbrev xyNormalField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyNormalField
+
+nonrec abbrev xyzNonzeroField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyzNonzeroField
 
 nonrec abbrev xyzZeroField : Prop :=
   Claim SpinHalfNearestNeighbor.periodic ParametrizedReshetikhinCondition.criterion SpinHalfNearestNeighbor.xyzZeroField

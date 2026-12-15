@@ -1,0 +1,34 @@
+{
+  "target": "LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor_periodic",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "31627de3e763f0571434f9c1735a1a76af43d4c446136bd289741f2bbf4c1969",
+  "proof_sha256": "0f6154557aa597fbb910a1fa186302a47357f3122641b2ffadfd65f4107657b1",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 180.45,
+  "boundary": "periodic",
+  "condition": "all",
+  "criteria": [
+    "LocalConservedQuantityHierarchy",
+    "NoHigherLocalCharges"
+  ],
+  "extra_hypotheses": false,
+  "hypothesis": null,
+  "kind": "covers",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.Relations.LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor",
+  "relation": "LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor",
+  "statement": "Tasks.Relations.LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor.periodic",
+  "proof_module": "Lean4QIntegrability.Results.Relations.LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor.Basic",
+  "proof": "Lean4QIntegrability.Results.Relations.LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor.periodic",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

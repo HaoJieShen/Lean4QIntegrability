@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.XXZ.Specializations.OpenFree"
+proof = "Lean4QIntegrability.Results.XXZ.Specializations.openFreeXXToZeroField"

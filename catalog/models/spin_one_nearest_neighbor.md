@@ -126,3 +126,9 @@ The free-end extension uses the same local tensors, cuts the closing bond and re
 ### Boundary `periodic`
 
 `SpinOneNearestNeighbor.periodic` admits exactly $N\ge2$ and has local dimension three. The cyclic translation sum includes both orientations at length two and the closing bond at every allowed length.
+
+### Parameter subdomains
+
+`freeSpins` requires $K=0$. Under $B$ only the dipole block can be nonzero, and rank zero makes that block vanish. The potential is unrestricted.
+
+`rankOneCommonProjector` writes $K=c n n^{\mathsf T}$ with real $c\ne0$ and a real unit vector $n$ extended by five zeros. This is the spectral form of a symmetric rank-one dipole block, with either sign of the eigenvalue. The operator `axis` is $S^n$. A Hermitian idempotent distinct from zero and the identity is precisely a nontrivial orthogonal projector. It must commute with both `axis` and `potential`.

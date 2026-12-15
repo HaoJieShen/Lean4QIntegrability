@@ -1,0 +1,14 @@
+{
+  "payload": {
+    "stage": "reference",
+    "prompt_sha256": "0da63e1c424a70088614c6e8a49870cdb7345f244aa85104bc9abfc3a1839901",
+    "model": "gpt-6.2-astra",
+    "session": "01a2791f-32a8-72a3-a7d7-c8351fc49859",
+    "answer": {
+      "reference": "fun (p : Parameters) => True",
+      "sizes": null,
+      "rationale": "“No condition” admits every J and b. The subdomains “apply at every allowed size of either boundary,” so sizes is null."
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEB4i2hjKJ+y9bq5GoBVs7AUNfauVs3bKh4RH2\nf7h9aRpKi7GEctgtljGbCg7dZKk13qk0uigV/cUOahEzUGzGUB\n-----END SSH SIGNATURE-----\n"
+}

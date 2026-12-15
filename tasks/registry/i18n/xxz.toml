@@ -30,6 +30,10 @@ zh = "d88c6bfec9c8002143d7d647d0c44053732829592ef6448745a30572743ef49c"
 en = "769900c25ba78d9ace3ee2b7b45b3c6ef381f81ef7988561c14dfe4d9430c5a1"
 zh = "3ef7037506ce02bcd6a82fb5813eff771909efb90e78de8866cfb183d7449bee"
 
+["XXZ/openFree/zeroField/NoHigherLocalCharges/summary"]
+en = "b6465d4e36281eefee4eccabce06241decb9debe3ff8e9da1843dc81be15884f"
+zh = "737fe36f6813fdd10533c594e4562ea41f010e85756256f611842b3cbd6b8ea7"
+
 ["XXZ/periodic/zeroField/GeneralizedReshetikhinCondition/summary"]
 en = "47a920c2f1c5fd172e033a9ebc7dabf3c7f5a8dd935e27fd3d03a866473cc451"
 zh = "87ebad315f849e9f96f83c7f676ac9f88a72032c5ac198ea0280d331aca8aaad"
@@ -42,6 +46,10 @@ zh = "4b57c5cdfc740a931d140c782a59c6ee6e06d20fd0480a385590d664ec8473a0"
 en = "776b603fd871de77058467ec3d85b44f5684b7e393bc8d6df6f1bd0d5f83bb9c"
 zh = "a4dd5e9e71e538e6337b072bd014a01a723f81c03b7a3b19b1d5cf2dabb54670"
 
+["XXZ/openFree/xx/LocalConservedQuantityHierarchy/summary"]
+en = "eae9d5107450b01505b68b38d2d53284531f52016ce6b604b50eeddf3217b2c4"
+zh = "31fefd469c29675a21c0cf905758fd293f7a9d1775d8b71b326e0051867ba2e4"
+
 ["XXZ/periodic/xxx/HokkyoNonintegrability/summary"]
 en = "6a28cba008b03a1474942047c77a05a3bda81ba8917cfc1be977bba324ee3c67"
 zh = "f6c9e2b7876f9a3a7b73c1ce0c9c1f7a6d45a956614e9edc7d01185238f6639a"
@@ -49,3 +57,11 @@ zh = "f6c9e2b7876f9a3a7b73c1ce0c9c1f7a6d45a956614e9edc7d01185238f6639a"
 ["XXZ/periodic/xx/HokkyoNonintegrability/summary"]
 en = "8affb7cfadda8cbc3ab7300055615ba5407df8af7742101f66893c127e8b208d"
 zh = "2ad5523b2add21de2a6842186247c7527b2fb13046624d4069f3ab15ec284893"
+
+["XXZ/openFree/staggeredField/NoHigherLocalCharges/summary"]
+en = "1602a7059f989f2aa5ecfc0f026b0b654946cc3f3ca2deb9a3a3583d3f43b44e"
+zh = "0154629c067377cda2041fee5de0d59cbacf319ddc814111290731ac321572fc"
+
+["XXZ/openFree/staggeredField/LocalConservedQuantityHierarchy/summary"]
+en = "fe40cf7169463edf3008610a989ff3780d85ba645818bb486f4cfb6e0fbe20f8"
+zh = "56bb84975fb23ba21e88d3978ab9392165fac8d2ab56bb6efab746d4621e0e9b"

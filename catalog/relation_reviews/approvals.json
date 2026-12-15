@@ -28,5 +28,16 @@
       "reason": "已核对 Criterion.Implies：对同一链族 H，在额外前提成立、源判据适用且成立时，要求目标判据同时适用且成立。量词、蕴含方向及适用范围均与知识库约定一致。"
     },
     "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgcVuieI7rzOUuNWGBbIrK8eOgoL\nDb0LJ5n8ytveD/NwAAAAAOcmVsYXRpb24taHVtYW4AAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA4u6KB4Z5JWu9f8PwKj8xu/JJZYqmZ2xmreMjyNGYczgW/Vv9bs\nc+s4JYC4jrJekPDV+0EznwNbpywB19gtrKDQ==\n-----END SSH SIGNATURE-----\n"
+  },
+  {
+    "payload": {
+      "approved": {
+        "Lean4QIntegrability.Criterion.Covers": "structure b70c790e6c180acb",
+        "Lean4QIntegrability.Model.range": "def 199c06771929c422"
+      },
+      "reviewer": "Yupeng Wang（维护者授权，Claude 复核并代签）",
+      "reason": "核对了 Core/Catalog/Relation.lean 的 Criterion.Covers、Model.range 与 catalog/knowledge/README.md「Covers」一节的「Meaning」。Model.range M P 是 fun H => ∃ θ, P θ ∧ M.family θ = H，即模型在子域 P 的各组参数下给出的链族，没有多出或缺少条件。Criterion.Covers 有两项：nonempty 是 ∃ H, domain H，取 domain 为 Model.range M P 时等价于子域非空，与「子域非空」「空子域上的覆盖不成立」一致；covered 是对 domain 中的每个 H，存在列表中的某条判据 C，使 C.applicable H 且 C.property H，与「至少一条判据适用并满足其判别条件」逐项一致，适用范围写在存在量词之内，所以不适用的判据不算在内，判据都不适用时覆盖不成立。判据以列表给出，成员关系不依赖顺序和重复，与文档中覆盖不分先后一致。第一条覆盖命题 LocalConservedQuantityHierarchyAndNoHigherLocalChargesCoverSpinHalfNearestNeighbor_periodic 首次使用这两个定义，按规定签批。"
+    },
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgcVuieI7rzOUuNWGBbIrK8eOgoL\nDb0LJ5n8ytveD/NwAAAAAOcmVsYXRpb24taHVtYW4AAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAHZbMc5bBAM9ehh0Gu+SS4UMr/g0+j/S8Qm14UR3PIRBDWRZvn/\ny/tqjjRU9yyawHNMKJA0k7HcU57IFS7bAQCQ==\n-----END SSH SIGNATURE-----\n"
   }
 ]

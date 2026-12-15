@@ -21,7 +21,7 @@ $$
 | --- | --- | --- | --- | --- |
 | `spinHalf` | `periodic`, `openFree` | 无 | 2 个连续格点 | `periodic` $N\ge2$，`openFree` $N\ge1$ |
 
-子域：`symmetricExchange`、`nonsymmetricExchange`、`chiralFullRankAxial`、`chiralFullRankNonaxial`、`chiralPlanarNormalField`、`rankTwoDifferentKernels`、`chiralRankOneInPlaneField`、`chiralRankTwoInPlaneField`、`freeSpins`、`isingLongitudinal`、`isingTransverse`、`isingMixed`、`xyNormalField`、`xyInPlaneComponent`、`xxx`、`xxzAxialField`、`xxzOffAxisField`、`xyzZeroField`、`xyzNonzeroField`
+子域：`symmetricExchange`、`nonsymmetricExchange`、`chiralFullRankAxial`、`chiralFullRankNonaxial`、`chiralPlanarNormalField`、`rankTwoDifferentKernels`、`chiralRankOneInPlaneField`、`chiralRankTwoInPlaneField`、`freeSpins`、`isingLongitudinal`、`isingTransverse`、`isingMixed`、`xyNormalField`、`xyInPlaneComponent`、`xxx`、`xxzAxialField`、`xxzOffAxisField`、`xyzZeroField`、`xyzNonzeroField`、`all`
 
 ## [均匀最近邻自旋 1 链](spin_one_nearest_neighbor.zh.md)
 
