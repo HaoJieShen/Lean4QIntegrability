@@ -55,6 +55,9 @@ Formulas and theorems are numbered as in: arXiv v2.
 
 Cited by: [Hierarchy of commuting local conserved quantities](../criteria/local_conserved_quantity_hierarchy.md)
 
+Expected results:
+- [`XXZ` × `zeroField` × `NoHigherLocalCharges` (`openFree`)](https://doi.org/10.1088/0305-4470/29/23/024)
+
 ## Hokkyo 2025
 
 `Hokkyo2025` · Akihiro Hokkyo. *Rigorous Test for Quantum Integrability and Nonintegrability*. arXiv:2501.18400 (2025). · [arXiv:2501.18400](https://arxiv.org/abs/2501.18400)

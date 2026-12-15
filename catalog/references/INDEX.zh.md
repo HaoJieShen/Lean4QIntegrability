@@ -55,6 +55,9 @@
 
 引用它的表述：[对易局域守恒量层级](../criteria/local_conserved_quantity_hierarchy.zh.md)
 
+引用它的预期结果：
+- [`XXZ` × `zeroField` × `NoHigherLocalCharges`（`openFree`）](https://doi.org/10.1088/0305-4470/29/23/024)
+
 ## Hokkyo 2025
 
 `Hokkyo2025` · Akihiro Hokkyo. *Rigorous Test for Quantum Integrability and Nonintegrability*. arXiv:2501.18400 (2025). · [arXiv:2501.18400](https://arxiv.org/abs/2501.18400)
