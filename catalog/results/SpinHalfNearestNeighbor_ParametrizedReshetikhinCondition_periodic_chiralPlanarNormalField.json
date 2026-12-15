@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ParametrizedReshetikhinCondition_periodic_chiralPlanarNormalField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "12f5500450b528cea24c966c8f93be6d98909d0aec51c4aa3477d2c41dfc2f9c",
+  "proof_sha256": "87631c665324b52c2238fd47da2451ce56eb2e2958b75c769644481d7aed2f3e",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 505.9,
+  "boundary": "periodic",
+  "condition": "chiralPlanarNormalField",
+  "criterion": "ParametrizedReshetikhinCondition",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition.periodic.chiralPlanarNormalField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition.ChiralPlanarNormalField",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition.periodicChiralPlanarNormalField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -1250,3 +1250,13 @@ expectation = "not_applicable"
 summary = 'A rank-two exchange matrix with equal left and right kernels has a nonzero common null vector $\mathbf{n}$ ($J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$). Taking $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ linearly independent of $J$ gives a second strict two-local periodic sum $X$ with $[H_N,X]\in\mathcal{L}_{N,2}$ for every uniform field and all $N\ge6$, refuting two-local uniqueness.'
 summary_zh = '左右零空间相同的秩二交换矩阵具有非零公共零向量 $\mathbf{n}$ （ $J\mathbf{n}=J^{\mathsf{T}}\mathbf{n}=0$ ）。取其中与 $J$ 线性无关的 $B\in\{[\mathbf{n}]_\times,\|\mathbf{n}\|^2 I-\mathbf{n}\mathbf{n}^{\mathsf{T}}\}$ ，对任意均匀场及所有 $N\ge6$ 都得到另一严格两局域周期和 $X$ 满足 $[H_N,X]\in\mathcal{L}_{N,2}$ ，否定两局域唯一性。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralPlanarNormalField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'Rotate the common null vector to the $X$ axis so the exchange acts in the $(Y,Z)$ plane with parameters $(J_+,\gamma_1,\gamma_2,D)$ and normal field $gX$. The global smooth Hermitian curve $J_+(t)=J_+\cosh(4Dt)+\frac{g}{2}\sinh(4Dt)$, $g(t)=g\cosh(4Dt)+2J_+\sinh(4Dt)$ with constant $(\gamma_1,\gamma_2,D)$ satisfies $J_+^{\prime}=2Dg$ and $g^{\prime}=8DJ_+$, solving the parametrized Reshetikhin identity for all $t\in(-1,1)$ with an explicit two-site witness $K(t)$.'
+summary_zh = '将公共零向量旋至 $X$ 轴，使交换作用在 $(Y,Z)$ 平面（参数 $(J_+,\gamma_1,\gamma_2,D)$ ）且磁场为 $gX$ 。取全局光滑自伴曲线 $J_+(t)=J_+\cosh(4Dt)+\frac{g}{2}\sinh(4Dt)$ 、 $g(t)=g\cosh(4Dt)+2J_+\sinh(4Dt)$ 且 $(\gamma_1,\gamma_2,D)$ 常值，满足 $J_+^{\prime}=2Dg$ 与 $g^{\prime}=8DJ_+$ ，对所有 $t\in(-1,1)$ 配合显式两格见证 $K(t)$ 满足参数化 Reshetikhin 恒等式。'
+scientific_status = "explicit_witness"
