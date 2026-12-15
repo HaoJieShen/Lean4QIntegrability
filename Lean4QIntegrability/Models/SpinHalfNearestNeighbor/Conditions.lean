@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Roots
 
 namespace Lean4QIntegrability.SpinHalfNearestNeighbor
 
+/-- The full parameter space. -/
+def all (_ : Parameters) : Prop := True
+
 def symmetricExchange (p : Parameters) : Prop := p.J.IsSymm
 def nonsymmetricExchange (p : Parameters) : Prop := ¬ symmetricExchange p
 
