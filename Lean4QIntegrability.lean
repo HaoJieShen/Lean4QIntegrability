@@ -10,6 +10,7 @@ public import Lean4QIntegrability.Criteria.HokkyoNonintegrability.Examples
 public import Lean4QIntegrability.Criteria.LocalConservedQuantityHierarchy.Basic
 public import Lean4QIntegrability.Criteria.NoHigherLocalCharges.Examples
 public import Lean4QIntegrability.Criteria.ParametrizedReshetikhinCondition.Examples
+public import Lean4QIntegrability.Criteria.RegularTwoParameterRMatrix.Basic
 public import Lean4QIntegrability.Criteria.ReshetikhinCondition.Examples
 public import Lean4QIntegrability.Criteria.ThreeLocalConservedQuantity.Examples
 public import Lean4QIntegrability.Knowledge.Pauli.ContractWord
