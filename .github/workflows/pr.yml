@@ -1,0 +1,37 @@
+name: pr
+# Whether a pull request keeps to one lane and whether its title and its description
+# follow CONTRIBUTING.md. The workflow `status` checks what the pull request changes,
+# once for each commit. This one also runs when the title, the description or a label
+# changes, which is why it is a workflow of its own: a new title would otherwise build
+# the Lean library again.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+# The job reads the repository and the pull request and writes nothing, so a pull
+# request from a fork runs it like any other.
+permissions:
+  contents: read
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pr-format:
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub's test merge and its first parent, HEAD^1: the commit of the target
+      # branch that the merge was built on, from which the change is measured.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tasks -p test_check_pr.py
+      # The title and the description are written by the author of the pull request.
+      # They reach the script through the environment and are never part of a command.
+      - name: Check the lane, the title and the description
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: python3 tasks/check_pr.py --base HEAD^1
