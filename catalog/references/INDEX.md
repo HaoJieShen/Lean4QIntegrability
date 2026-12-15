@@ -21,6 +21,14 @@ Formulas and theorems are numbered as in: arXiv v3.
 
 Cited by: [Uniform nearest-neighbor spin-1/2 chain](../models/spin_half_nearest_neighbor.md) · [Absence of local conserved quantities beyond the interaction range](../criteria/no_higher_local_charges.md)
 
+## de Leeuw et al. 2020
+
+`deLeeuw2020` · Marius de Leeuw, Chiara Paletta, Anton Pribytok, Ana L. Retore and Paul Ryan. *Classifying nearest-neighbour interactions and deformations of AdS*. Physical Review Letters 125, 031604 (2020). · [doi:10.1103/PhysRevLett.125.031604](https://doi.org/10.1103/PhysRevLett.125.031604) · [arXiv:2003.04332](https://arxiv.org/abs/2003.04332)
+
+Formulas and theorems are numbered as in: arXiv v2.
+
+Cited by: [Regular two-parameter R-matrix](../criteria/regular_two_parameter_r_matrix.md)
+
 ## Fagotti 2017
 
 `Fagotti2017` · Maurizio Fagotti. *Charges and currents in quantum spin chains: late-time dynamics and spontaneous currents*. Journal of Physics A: Mathematical and Theoretical 50, 034005 (2017). · [doi:10.1088/1751-8121/50/3/034005](https://doi.org/10.1088/1751-8121/50/3/034005) · [arXiv:1608.02869](https://arxiv.org/abs/1608.02869)
@@ -105,7 +113,7 @@ Cited by: [Reshetikhin condition](../criteria/reshetikhin_condition.md)
 
 Formulas and theorems are numbered as in: arXiv v2.
 
-Cited by: [Parametrized Reshetikhin condition](../criteria/parametrized_reshetikhin_condition.md)
+Cited by: [Parametrized Reshetikhin condition](../criteria/parametrized_reshetikhin_condition.md) · [Regular two-parameter R-matrix](../criteria/regular_two_parameter_r_matrix.md)
 
 ## Nozawa & Fukai 2020
 

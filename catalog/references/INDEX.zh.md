@@ -21,6 +21,14 @@
 
 引用它的表述：[均匀最近邻自旋 1/2 链](../models/spin_half_nearest_neighbor.zh.md) · [无超出相互作用范围的局域守恒量](../criteria/no_higher_local_charges.zh.md)
 
+## de Leeuw 等 2020
+
+`deLeeuw2020` · Marius de Leeuw、Chiara Paletta、Anton Pribytok、Ana L. Retore、Paul Ryan. *Classifying nearest-neighbour interactions and deformations of AdS*. Physical Review Letters 125, 031604 (2020). · [doi:10.1103/PhysRevLett.125.031604](https://doi.org/10.1103/PhysRevLett.125.031604) · [arXiv:2003.04332](https://arxiv.org/abs/2003.04332)
+
+公式和定理的编号依据：arXiv v2。
+
+引用它的表述：[双参数正则 R 矩阵](../criteria/regular_two_parameter_r_matrix.zh.md)
+
 ## Fagotti 2017
 
 `Fagotti2017` · Maurizio Fagotti. *Charges and currents in quantum spin chains: late-time dynamics and spontaneous currents*. Journal of Physics A: Mathematical and Theoretical 50, 034005 (2017). · [doi:10.1088/1751-8121/50/3/034005](https://doi.org/10.1088/1751-8121/50/3/034005) · [arXiv:1608.02869](https://arxiv.org/abs/1608.02869)
@@ -105,7 +113,7 @@
 
 公式和定理的编号依据：arXiv v2。
 
-引用它的表述：[参数化 Reshetikhin 条件](../criteria/parametrized_reshetikhin_condition.zh.md)
+引用它的表述：[参数化 Reshetikhin 条件](../criteria/parametrized_reshetikhin_condition.zh.md) · [双参数正则 R 矩阵](../criteria/regular_two_parameter_r_matrix.zh.md)
 
 ## Nozawa & Fukai 2020
 

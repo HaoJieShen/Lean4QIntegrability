@@ -55,6 +55,22 @@ $$
 | --- | --- | --- | --- | --- |
 | `chainFamily` | Any | `periodic` | None | At most 2 consecutive sites |
 
+### [Regular two-parameter R-matrix](regular_two_parameter_r_matrix.md)
+
+`RegularTwoParameterRMatrix` · Lean declaration: `periodic` [`RegularTwoParameterRMatrix.criterion`](../../Lean4QIntegrability/Criteria/RegularTwoParameterRMatrix/Basic.lean)
+
+One regular Yang–Baxter solution generates a common bond density for a periodic chain family.
+
+$$
+\mathcal D(H)=\left\{a\in E:a^\dagger=a,\quad
+\forall N\in S,\ N\ge2\Rightarrow
+\sum_{j=0}^{N-1}a_{j,(j+1)\bmod N}=H_N\right\}.
+$$
+
+| Input | On-site degrees of freedom | Boundary | Physical constraint | Interaction range |
+| --- | --- | --- | --- | --- |
+| `chainFamily` | Any | `periodic` | None | At most 2 consecutive sites |
+
 ### [Reshetikhin condition](reshetikhin_condition.md)
 
 `ReshetikhinCondition` · Lean declaration: `periodic` [`ReshetikhinCondition.criterion`](../../Lean4QIntegrability/Criteria/ReshetikhinCondition/Basic.lean)

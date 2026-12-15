@@ -55,6 +55,22 @@ $$
 | --- | --- | --- | --- | --- |
 | `chainFamily` | 任意 | `periodic` | 无 | 至多 2 个连续格点 |
 
+### [双参数正则 R 矩阵](regular_two_parameter_r_matrix.zh.md)
+
+`RegularTwoParameterRMatrix` · Lean 声明：`periodic` [`RegularTwoParameterRMatrix.criterion`](../../Lean4QIntegrability/Criteria/RegularTwoParameterRMatrix/Basic.lean)
+
+一个正则 Yang–Baxter 解为周期链族生成共同的键密度。
+
+$$
+\mathcal D(H)=\left\{a\in E:a^\dagger=a,\quad
+\forall N\in S,\ N\ge2\Rightarrow
+\sum_{j=0}^{N-1}a_{j,(j+1)\bmod N}=H_N\right\}.
+$$
+
+| 输入 | 单点自由度 | 边界 | 物理约束 | 相互作用范围 |
+| --- | --- | --- | --- | --- |
+| `chainFamily` | 任意 | `periodic` | 无 | 至多 2 个连续格点 |
+
 ### [Reshetikhin 条件](reshetikhin_condition.zh.md)
 
 `ReshetikhinCondition` · Lean 声明：`periodic` [`ReshetikhinCondition.criterion`](../../Lean4QIntegrability/Criteria/ReshetikhinCondition/Basic.lean)
