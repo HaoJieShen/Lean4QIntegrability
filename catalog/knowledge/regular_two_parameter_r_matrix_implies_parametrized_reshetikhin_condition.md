@@ -26,13 +26,13 @@ $$
 C_{23}(u,v)L(u)Q(v)=L(v)Q(u)C_{12}(u,v)
 $$
 
-in $u$ at $u=v$. Since $C(v,v)=1$, we obtain the Sutherland identity for every $v\in D_\rho$,
+with respect to $u$ at $u=v$. Since $C(v,v)=1$, we obtain the Sutherland identity for every $v\in D_\rho$,
 
 $$
 Y LQ + L'Q = LQ' + LQ X.
 $$
 
-In what follows evaluate at $v=t$. Denote $D=A'$, $E=A''$, $B=F''$, $T=F'''$. In particular $F=1$ and $F'=A$. Differentiating once gives
+For the remaining derivatives, hold $t$ fixed, differentiate with respect to $v$ and evaluate at $v=t$. Write $D=A'$, $E=A''$, $B=F''$, $T=F'''$. In particular $F=1$ and $F'=A$. Differentiating once gives
 
 $$
 D_{23}+Y(X+Y)+B_{12}+XY=XY+B_{23}+(X+Y)X+D_{12}.
@@ -63,4 +63,4 @@ $$
 
 ## Sources and rationale
 
-This is a proof in this repository. Compare Jon Links, Huan-Qiang Zhou, Ross H. McKenzie and Mark D. Gould, `Links2001`, [Eqs. (10)–(12)](https://arxiv.org/pdf/cond-mat/0011368v2#page=3). Here the calculation keeps the scalar term and uses the self-adjoint normalization. [Lean proof](../../Lean4QIntegrability/Results/Relations/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition/Periodic.lean) · [Verification](../results/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic.json)
+The proof above is specific to this repository. Compare Jon Links, Huan-Qiang Zhou, Ross H. McKenzie and Mark D. Gould, `Links2001`, [Eqs. (10)–(12)](https://arxiv.org/pdf/cond-mat/0011368v2#page=3). Here the calculation keeps the scalar term and uses the self-adjoint normalization. [Lean proof](../../Lean4QIntegrability/Results/Relations/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition/Periodic.lean) · [Verification](../results/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic.json)

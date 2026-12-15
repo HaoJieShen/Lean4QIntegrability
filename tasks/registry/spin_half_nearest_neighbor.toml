@@ -997,8 +997,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "xxx"
 boundary = "periodic"
 expectation = "holds"
-summary = 'For $J=aI$, $F=b\cdot\sigma$, $D(t)=e^{itF}$ and $s=u-v$, take $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$. Simultaneous rotations commute with the swap. At zero the density is $a(2P-I)+F_1$ with nonzero exchange.'
-summary_zh = '令 $J=aI$，$F=b\cdot\sigma$，$D(t)=e^{itF}$，$s=u-v$，取 $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$。同步旋转与置换对易。零点密度为 $a(2P-I)+F_1$，交换项非零。'
+summary = 'Suppose $J=aI$ with $a\ne0$. For any uniform field $b$, set $F=b\cdot\sigma$, $D(t)=e^{itF}$ and $s=u-v$. Take $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$. Simultaneous rotations commute with the swap. At zero the density is $a(2P-I)+F_1$ with nonzero exchange.'
+summary_zh = '设 $J=aI$ 且 $a\ne0$。对任意均匀场 $b$，令 $F=b\cdot\sigma$，$D(t)=e^{itF}$，$s=u-v$。取 $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$。同步旋转与置换对易。零点密度为 $a(2P-I)+F_1$，交换项非零。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1007,6 +1007,6 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "freeSpins"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The field on the first site represents the family. Projecting any representing density onto the strict two-site part recovers the exchange, zero here. This contradicts condition 4 for every candidate.'
-summary_zh = '把磁场项放在第一格点即得代表链族的密度。任一代表密度的严格两格点投影均为交换项，在此恒为零。所有候选解都违反判别条件第 4 项。'
+summary = 'Placing the field term on the first site of each bond gives a common density for the family. The strict two-site part of every such density equals the exchange term, which vanishes for free spins. Hence no witness satisfies clause (4).'
+summary_zh = '把磁场项放在每个键的第一个格点上即得链族的共同密度。任一代表密度的严格两格点投影均等于交换项，对自由自旋该项为零。因此没有见证能满足第 (4) 项。'
 scientific_status = "explicit_witness"

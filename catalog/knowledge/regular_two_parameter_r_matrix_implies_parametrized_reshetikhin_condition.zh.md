@@ -32,7 +32,7 @@ $$
 Y LQ + L'Q = LQ' + LQ X.
 $$
 
-以下均在 $v=t$ 处取值。记 $D=A'$，$E=A''$，$B=F''$，$T=F'''$。此时 $F=1$，$F'=A$。求一次导数得
+以下均固定 $t$，对 $v$ 求导后在 $v=t$ 处取值。记 $D=A'$，$E=A''$，$B=F''$，$T=F'''$。此时 $F=1$，$F'=A$。求一次导数得
 
 $$
 D_{23}+Y(X+Y)+B_{12}+XY=XY+B_{23}+(X+Y)X+D_{12}.
@@ -63,4 +63,4 @@ $$
 
 ## 来源与依据
 
-依据为本库的证明。可对照 Jon Links、Huan-Qiang Zhou、Ross H. McKenzie 和 Mark D. Gould 的 `Links2001`，[式 (10)–(12)](https://arxiv.org/pdf/cond-mat/0011368v2#page=3)。此处保留标量项并采用自伴归一化。[Lean 证明](../../Lean4QIntegrability/Results/Relations/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition/Periodic.lean) · [验收记录](../results/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic.json)
+以上推导为本库给出的证明。可对照 Jon Links、Huan-Qiang Zhou、Ross H. McKenzie 和 Mark D. Gould 的 `Links2001`，[式 (10)–(12)](https://arxiv.org/pdf/cond-mat/0011368v2#page=3)。此处保留标量项并采用自伴归一化。[Lean 证明](../../Lean4QIntegrability/Results/Relations/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition/Periodic.lean) · [验收记录](../results/RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic.json)
