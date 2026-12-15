@@ -35,7 +35,7 @@ $$
 3. $\forall t\in(-\rho,\rho)\subset\mathbb R,\ h(t)^\dagger=h(t)$.
 4. $h(0)\in\mathcal D(H)\ \land\ h(0)^{(2)}\ne0$.
 
-One solution works throughout the bidisc, including coincident spectral parameters. Its density is self-adjoint along the entire real diagonal and must represent the family with nonzero strict two-site part only at zero.
+One solution works throughout the bidisc, including coincident spectral parameters. The density must be self-adjoint along the entire real diagonal. Clause (4) tests family matching and nondegeneracy at zero and places no further restrictions at other parameters.
 
 ## Scope
 
@@ -57,7 +57,7 @@ One solution works throughout the bidisc, including coincident spectral paramete
 | Case | Expected result |
 | --- | --- |
 | $S=\{2,3,\ldots\}$, $P\in\mathcal D(H)$, $R=P+i(u-v)I^{\otimes2}$ | Valid. The rational solution gives $h(t)=P$ by partial differentiation and $P^{(2)}=P-I^{\otimes2}/d\ne0$. |
-| Same family, $R=P+(i(u-v)+u^2-v^2)I^{\otimes2}$ | This witness fails (3). Reparametrization preserves (2), but $h(t)=(1-2it)P$ fails self-adjointness for every nonzero real $t$. |
+| Same family, $R=P+(i(u-v)+u^2-v^2)I^{\otimes2}$ | This witness fails (3). Reparametrization preserves (2), but $h(t)=(1-2it)P$ fails self-adjointness for every nonzero real $t$. The first witness still works. |
 | Add length one to the first family. | Any self-adjoint $H_1$ preserves the result. Taking $H_1=iI$ puts the family outside the scope. |
 | $H_N=0$ at every positive length, $R=P$ | In scope. This witness fails only (4) since $h(0)=0$. |
 
