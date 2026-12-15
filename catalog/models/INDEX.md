@@ -21,7 +21,7 @@ $$
 | --- | --- | --- | --- | --- |
 | `spinHalf` | `periodic`, `openFree` | None | 2 consecutive sites | `periodic` $N\ge2$, `openFree` $N\ge1$ |
 
-Subdomains: `symmetricExchange`, `nonsymmetricExchange`, `chiralFullRankAxial`, `chiralFullRankNonaxial`, `chiralPlanarNormalField`, `rankTwoDifferentKernels`, `chiralRankOneInPlaneField`, `chiralRankTwoInPlaneField`, `freeSpins`, `isingLongitudinal`, `isingTransverse`, `isingMixed`, `xyNormalField`, `xyInPlaneComponent`, `xxx`, `xxzAxialField`, `xxzOffAxisField`, `xyzZeroField`, `xyzNonzeroField`
+Subdomains: `symmetricExchange`, `nonsymmetricExchange`, `chiralFullRankAxial`, `chiralFullRankNonaxial`, `chiralPlanarNormalField`, `rankTwoDifferentKernels`, `chiralRankOneInPlaneField`, `chiralRankTwoInPlaneField`, `freeSpins`, `isingLongitudinal`, `isingTransverse`, `isingMixed`, `xyNormalField`, `xyInPlaneComponent`, `xxx`, `xxzAxialField`, `xxzOffAxisField`, `xyzZeroField`, `xyzNonzeroField`, `all`
 
 ## [Uniform nearest-neighbor spin-1 chain](spin_one_nearest_neighbor.md)
 
