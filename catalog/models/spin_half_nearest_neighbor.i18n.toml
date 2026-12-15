@@ -15,16 +15,16 @@ en = "94dc7c0ceabfcd5f25e9ba0e4211ea63e670f89fe5ea54e1ce6f0edc2e6cc052"
 zh = "006aa394c590356c064f855c466e6ca892b75d7471ebfde1ed987c2d981b0b52"
 
 ["/uniform-nearest-neighbor-spin-12-chain/parameters-and-subdomains"]
-en = "ed4aa268feb7e2abe3c2aa478c6174142d3342b1dc8ba6ea8723fad8b6c4f99b"
-zh = "01c71faf2e8c06ddb66ad25b4ebcbe74c4641d841d76de4e3fbe5ce2f6c876b2"
+en = "2354636928c2ed13747157e289f4412e5cf02ea3bd5db04f048b66647c92ae80"
+zh = "519108cf1a298812898e871a02cb0a83818c8e7106c74bc226de4636d24e3744"
 
 ["/uniform-nearest-neighbor-spin-12-chain/test-cases"]
 en = "68f45118b4d523467da09c6a4af42db1081052e1f63941277a7818785f7eb5be"
 zh = "5236fec60ae75bf5afab783761b00187eca9933d3e86a07d4a51777cecf1d914"
 
 ["/uniform-nearest-neighbor-spin-12-chain/standard-forms"]
-en = "fa62e82cf6d09a43032cdf93c5eace37be7274e61b1ed2f10ecb4399cad6c714"
-zh = "6b77d8f392ecbc7f965fe448e75ecc4ee593b0f92dabd1e684bf690e61e58b66"
+en = "20602347bbbd4d97cc0745ae5050644df560d55df392e2c80e4c80c5bdaaaa17"
+zh = "2bacd21c657b85df279a70e49e63141473c894c611aae3c27876990b274d3d46"
 
 ["/uniform-nearest-neighbor-spin-12-chain/sources-and-rationale"]
 en = "ba8fe1e35ec32ea92a6e1be22839e7c2378c61cde439f5dc5f8ea999149e154f"
@@ -51,5 +51,5 @@ en = "f2c537b3ecd8bda91aa022d5e26cebf5e6bead30a3ba81561c95001fc9aee6ec"
 zh = "5757cbfeca70c0cb4bb2b2b3af73e8154a459fa8efac49e5931279c1c9369ded"
 
 ["/uniform-nearest-neighbor-spin-12-chain/lean-correspondence/parameter-subdomains"]
-en = "d51aa51a0e9423faaa4032564ad27c3aa64f5415a4a6d62b79a67d250d23fc7e"
-zh = "f5fd3d665972f1aa4c8646c568c4c923bfa5d56396454ba2e4b80ab2d5b61831"
+en = "e54c04080134fd2d95e3f371bd7b5d7a31785584b66aa602285c788ecc58c5cd"
+zh = "c0ae9482bd044509b72000ce693924d5227a2897ef56909d45788d4b57707ed1"
