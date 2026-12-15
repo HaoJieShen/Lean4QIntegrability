@@ -1,0 +1,18 @@
+namespace ReviewChecks
+
+/-- The constant checked matrix is the unchecked swap. -/
+theorem zeroWithoutStrict : criterion.property zeroFamily := by
+  let C : Checked zeroFamily.dim := fun _ => 1
+  have dz (t : ℝ) : density C t = 0 := by
+    unfold density
+    rw [show deriv (fun u : ℂ => C (u, t)) (t : ℂ) = 0 from (hasDerivAt_const _ _).deriv, smul_zero]
+  refine ⟨1, one_pos, C, fun _ _ => analyticAt_const, fun _ _ => rfl, ?_, ?_, ?_⟩
+  · intro u _ v _ w _
+    simp [Braid, C, ReshetikhinCondition.leftBond, ReshetikhinCondition.rightBond, Op.embed_one]
+  · intro t _
+    rw [dz]
+    exact Matrix.isHermitian_zero
+  · rw [dz]
+    exact zeroGen
+
+end ReviewChecks

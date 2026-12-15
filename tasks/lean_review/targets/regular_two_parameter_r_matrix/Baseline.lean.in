@@ -1,0 +1,23 @@
+namespace ReviewChecks
+
+theorem zeroInScope : criterion.applicable zeroFamily :=
+  ⟨⟨by decide, fun m => ⟨m+1, Nat.zero_lt_succ _, Nat.le_succ _⟩, 0, zeroGen⟩,
+    fun _ => Matrix.isHermitian_zero⟩
+
+/-- Restrict to lengths ≥ 2. Every common density then represents the zero-exchange,
+zero-field spin family. This rules out every witness, including gauges of the zero density. -/
+theorem zeroFails : ¬ criterion.property zeroFamily := by
+  rintro ⟨_, _, C, _, _, _, _, hd, hn⟩
+  let p : SpinHalfNearestNeighbor.Parameters := ⟨0, 0⟩
+  have gen : IsBondDensity (SpinHalfNearestNeighbor.periodic.family p) (density C 0) := by
+    refine ⟨hd.1, ?_⟩
+    intro N _ hN
+    erw [hd.2 N (show N ∈ zeroFamily.sizes from by change 0 < N; omega) hN]
+    change (0 : Op (Fin 2) (Fin N)) = SpinHalfNearestNeighbor.hamiltonian .periodic p N
+    simp [SpinHalfNearestNeighbor.hamiltonian, SpinHalfNearestNeighbor.bondDensity,
+      Chain.translationSum, p]
+  apply hn
+  exact (Results.SpinHalfNearestNeighbor.NotApplicable.strictPart_eq_bondDensity p gen).trans
+    (Results.SpinHalfNearestNeighbor.NotApplicable.bondDensity_eq_zero_of_freeSpins rfl)
+
+end ReviewChecks

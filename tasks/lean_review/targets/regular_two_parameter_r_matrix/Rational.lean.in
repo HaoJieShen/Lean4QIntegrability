@@ -1,0 +1,191 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FinCases
+import Lean4QIntegrability.Criteria.RegularTwoParameterRMatrix.Basic
+import Lean4QIntegrability.Criteria.ReshetikhinCondition.Examples
+import Lean4QIntegrability.Results.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy.XXX.Rational
+open Lean4QIntegrability
+open ReshetikhinCondition (leftBond rightBond leftBond_apply rightBond_apply)
+open Results.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy.XXX
+noncomputable section
+namespace ReviewChecks
+variable {d : ℕ}
+
+private abbrev Two (d : ℕ) := Op (Fin d) (Fin 2)
+private abbrev flipTwo (d : ℕ) : Two d := swap 0 1
+
+end ReviewChecks
+
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open scoped Matrix.Norms.Operator
+variable {d : ℕ}
+
+private theorem permLeft :
+    leftBond (flipTwo d) = swap (B := Fin d) (0 : Fin 3) 1 := by
+  ext s t
+  rw [leftBond_apply, flipTwo, swap_apply, swap_apply]
+  have e : s ∘ Equiv.swap 0 1 = t ↔ s 2 = t 2 ∧
+      (![s 0,s 1] : Fin 2 → Fin d) ∘ Equiv.swap 0 1 = ![t 0,t 1] := by
+    constructor
+    · rintro rfl
+      refine ⟨rfl, ?_⟩
+      funext i
+      fin_cases i <;> rfl
+    · rintro ⟨h,f⟩
+      funext i
+      fin_cases i
+      · exact congrFun f 0
+      · exact congrFun f 1
+      · exact h
+  simp only [e, ite_and]
+
+private theorem permRight :
+    rightBond (flipTwo d) = swap (B := Fin d) (1 : Fin 3) 2 := by
+  ext s t
+  rw [rightBond_apply, flipTwo, swap_apply, swap_apply]
+  have e : s ∘ Equiv.swap 1 2 = t ↔ s 0 = t 0 ∧
+      (![s 1,s 2] : Fin 2 → Fin d) ∘ Equiv.swap 0 1 = ![t 1,t 2] := by
+    constructor
+    · rintro rfl
+      refine ⟨rfl, ?_⟩
+      funext i
+      fin_cases i <;> rfl
+    · rintro ⟨h,f⟩
+      funext i
+      fin_cases i
+      · exact h
+      · exact congrFun f 0
+      · exact congrFun f 1
+  simp only [e, ite_and]
+
+private theorem rationalLaw {M : Type} [Ring M] [Algebra ℂ M] (X Y : M)
+    (xx : X * X = 1) (yy : Y * Y = 1) (braid : Y * X * Y = X * Y * X)
+    (a b : ℂ) :
+    (1 + a • Y) * (1 + (a + b) • X) * (1 + b • Y) =
+      (1 + b • X) * (1 + (a + b) • Y) * (1 + a • X) := by
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, xx, yy, braid]
+  module
+
+private def rational (d : ℕ) (f : ℂ → ℂ) : Checked d :=
+  fun p => 1 + (f p.1 - f p.2) • flipTwo d
+
+theorem rationalBraid (f : ℂ → ℂ) (u v w : ℂ) : Braid (rational d f) u v w := by
+  have p : swap (B := Fin d) (1 : Fin 3) 2 * swap 0 1 * swap 1 2 =
+      swap 0 1 * swap 1 2 * swap 0 1 := by
+    simp only [swap, ← sitePermutation_mul]
+    congr 1
+    decide
+  have r := rationalLaw _ _ (swap_mul_self _ _) (swap_mul_self _ _) p
+    (f u - f v) (f v - f w)
+  rw [sub_add_sub_cancel] at r
+  simp only [Braid, rational, ReshetikhinCondition.leftBond, ReshetikhinCondition.rightBond,
+    Op.embed_smul, Op.embed_add, Op.embed_one]
+  rw [← permLeft, ← permRight] at r
+  exact r
+
+theorem rationalDensity (f : ℂ → ℂ) (t : ℝ) (s : ℂ) (hf : HasDerivAt f s (t : ℂ)) :
+    density (rational d f) t = (-Complex.I * s) • flipTwo d := by
+  have h := HasDerivAt.const_add (1 : Two d) ((hf.sub_const (f t)).smul_const (flipTwo d))
+  unfold density rational
+  erw [h.deriv, smul_smul]
+
+private theorem flipHermitian : (flipTwo d).IsHermitian := by
+  ext s t
+  have e : t ∘ Equiv.swap 0 1 = s ↔ s ∘ Equiv.swap 0 1 = t := by
+    constructor <;> intro h <;> subst_vars <;> simp [Function.comp_def]
+  simp [Matrix.conjTranspose_apply, flipTwo, swap_apply, e]
+
+private theorem flipStrict (hd : 2 ≤ d) :
+    GeneralizedReshetikhinCondition.strictPart (flipTwo d) ≠ 0 := by
+  let a : Fin d := ⟨0, by omega⟩
+  let b : Fin d := ⟨1, hd⟩
+  have ab : a ≠ b := by simp [a,b]
+  have e : (![a,b] : Fin 2 → Fin d) ∘ Equiv.swap 0 1 = ![b,a] := by
+    funext j
+    fin_cases j <;> rfl
+  have ne : (![a,b] : Fin 2 → Fin d) ≠ ![b,a] := fun h => ab (congrFun h 0)
+  intro h
+  have cell := congrFun₂ h ![a,b] ![b,a]
+  simp [GeneralizedReshetikhinCondition.strictPart, Op.site, Op.tensor_apply,
+    Fin.prod_univ_two, ab, Ne.symm ab, ne, flipTwo, swap_apply, e] at cell
+
+theorem swapCase {H : ChainFamily .periodic} (hd : 2 ≤ H.dim)
+    (gen : ReshetikhinCondition.IsBondDensity H (flipTwo H.dim)) : Satisfies H := by
+  let f := fun u : ℂ => Complex.I * u
+  have value (t : ℝ) : density (rational H.dim f) t = flipTwo H.dim := by
+    rw [rationalDensity f t _ ((hasDerivAt_id' (t : ℂ)).const_mul Complex.I)]
+    simp
+  refine ⟨1, one_pos, rational H.dim f, ?_, ?_, fun u _ v _ w _ => rationalBraid f u v w,
+    fun t _ => by rw [value]; exact flipHermitian, by rw [value]; exact gen, ?_⟩
+  · intro p _
+    exact analyticAt_const.add (((analyticAt_const.mul analyticAt_fst).sub
+      (analyticAt_const.mul analyticAt_snd)).smul analyticAt_const)
+  · intro z _
+    simp [rational]
+  · rw [value]
+    exact flipStrict hd
+
+end ReviewChecks
+
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open scoped Matrix.Norms.Operator
+
+/-- The extra square in the second test keeps the braid equation. Hermiticity
+already fails on the diagonal entry indexed by the constant basis vector. -/
+theorem squareFails {d : ℕ} (a : Fin d) (t : ℝ) (ht : t ≠ 0) :
+    ¬ (density (rational d (fun u => Complex.I * u + u * u)) t).IsHermitian := by
+  have du := hasDerivAt_id' (t : ℂ)
+  rw [rationalDensity _ t _ ((du.const_mul Complex.I).fun_add (du.fun_mul du))]
+  intro h
+  have e := congrFun₂ h.eq (fun _ => a) (fun _ => a)
+  simp [Matrix.conjTranspose_apply, Matrix.smul_apply, flipTwo, swap_apply, Function.comp_def] at e
+  have v := congrArg Complex.im e
+  simp [Complex.mul_im] at v
+  exact ht (by linarith)
+
+end ReviewChecks
+
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+open ReshetikhinCondition (IsBondDensity)
+open scoped Matrix.Norms.Operator
+
+private abbrev spin := Fin 2
+private abbrev spinSum {N : ℕ} (hn : 2 ≤ N) (A : Two 2) := Chain.translationSum .periodic hn A
+
+private abbrev threshold : ChainFamily .periodic where
+  dim := 2
+  sizes := {N | 2 ≤ N}
+  positive _ h := Nat.lt_of_lt_of_le (by decide : 0 < 2) h
+  hamiltonian N h := if N = 2 then 0 else spinSum h (flipTwo 2)
+
+private abbrev parity : ChainFamily .periodic where
+  dim := 2
+  sizes := {N | 2 ≤ N}
+  positive _ h := Nat.lt_of_lt_of_le (by decide : 0 < 2) h
+  hamiltonian N _ := if Even N then 0 else (N : ℂ) • 1
+
+private abbrev oneSite (a : ℂ) : ChainFamily .periodic where
+  dim := 2
+  sizes := {N | 0 < N}
+  positive _ h := h
+  hamiltonian N _ := if h : 2 ≤ N then spinSum h (flipTwo 2) else a • 1
+
+private theorem badOne :
+    ¬ ((oneSite Complex.I).hamiltonian 1 (by exact Nat.zero_lt_one)).IsHermitian := by
+  intro h
+  have e := congrFun₂ h.eq (fun _ => (0 : spin)) (fun _ => (0 : spin))
+  let v : Fin 1 → spin := fun _ => 0
+  change Matrix.conjTranspose (Complex.I • (1 : Op spin (Fin 1))) v v =
+    (Complex.I • (1 : Op spin (Fin 1))) v v at e
+  have hi := congrArg Complex.im e
+  norm_num [Matrix.conjTranspose_apply] at hi
+
+private theorem above (m : ℕ) : ∃ N : ℕ, 2 ≤ N ∧ m ≤ N := ⟨m+2,by omega,by omega⟩
+end ReviewChecks

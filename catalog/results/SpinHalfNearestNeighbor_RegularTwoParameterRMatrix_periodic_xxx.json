@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_RegularTwoParameterRMatrix_periodic_xxx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "3f1dedf006e22911c019026cc3b01a2cf7029c0a8dab235cc4b209dd1d5129d8",
+  "proof_sha256": "b2213944e6d3201b6a44530d98a702292e45c6863224a62bf75a67828a49a7bd",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 218.65,
+  "boundary": "periodic",
+  "condition": "xxx",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodic.xxx",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.Periodic",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicXXX",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -1,0 +1,6 @@
+id = "RegularTwoParameterRMatrix"
+module = "Lean4QIntegrability.Criteria.RegularTwoParameterRMatrix.Basic"
+description = "A regular holomorphic two-parameter Yang–Baxter solution yields a Hermitian density along the real diagonal and a representing density with nonzero strict two-site part at zero."
+
+[boundaries]
+periodic = "RegularTwoParameterRMatrix.criterion"

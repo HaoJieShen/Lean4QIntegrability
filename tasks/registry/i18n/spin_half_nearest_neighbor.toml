@@ -567,3 +567,11 @@ zh = "3aa7ebf5c58fd8baafd5a98dde3855dcd425a0433897ab29d083cd757def612d"
 ["SpinHalfNearestNeighbor/openFree/chiralRankTwoInPlaneField/LocalConservedQuantityHierarchy/summary"]
 en = "544cdb097aa8098b8135a35177622dd34ec9482bc52b8a549f617e1b68ff14b6"
 zh = "38632af5280326f3b0dc21b323ede468f6d4e1a3ca3e70fb7f2f7ee5f8ad5b74"
+
+["SpinHalfNearestNeighbor/periodic/xxx/RegularTwoParameterRMatrix/summary"]
+en = "b52a01ed2ebf2af4ce725b52dec8443731986834c4a60b2326d9ebca3389539a"
+zh = "0fd29fa0a899b421775a8d0f7b021d9a2ce09e1be53f8a4414562f55efd5c8e5"
+
+["SpinHalfNearestNeighbor/periodic/freeSpins/RegularTwoParameterRMatrix/summary"]
+en = "e79d53e2b5eaf0da9a2fe5d0aba13d6ff1c0bb335f4500f50b8065261bc641b1"
+zh = "c8f7ff7ac264c962062192216f05c2e97f568e4ba0e8d1717335743d0270b602"

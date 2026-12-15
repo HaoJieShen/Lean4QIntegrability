@@ -1,0 +1,23 @@
+["/regular-two-parameter-r-matrix"]
+en = "6dab8c339a69923db059ac05d2e345703fd80c60c2a83801d88ea3f278d1b840"
+zh = "a4a3712c9027f56de145e17a5b74735c523dc95a5271e8590e5d180a8102dcad"
+
+["/regular-two-parameter-r-matrix/criterion-condition"]
+en = "c706b3dff2080aab9c5199186b9c0e9ae4bb23018c853d9b3163eba7950fe66e"
+zh = "29251eaf18a82022dedfcf5d686e8628984bcf8af79e71e1ec6c9a90f27a0c32"
+
+["/regular-two-parameter-r-matrix/scope"]
+en = "a38eb10c519ad19707b5e945dba7708c9404bdf6c56ae48dd73e646a21f34972"
+zh = "b093823ca743544db1b8bb761f11bcb7682f4e03be58ee4318f13aaef70de828"
+
+["/regular-two-parameter-r-matrix/test-cases"]
+en = "18d45b44bb6b5c21fc8439446cd3730db387e5fff0f912c872a9d7e7b8d6e329"
+zh = "94ad9334daa112122de975f7b9bca77453c89eded658e527b9b4246373289f9b"
+
+["/regular-two-parameter-r-matrix/sources-and-rationale"]
+en = "80886c0543b66abae1c3509aa6d56f658275d38c2f74ddc2fd7ba2fb816acd64"
+zh = "a5bd0545a1a7f5b83e66c0ef605bebbcc637af42b89c95e6759c2aaef815f3c9"
+
+["/regular-two-parameter-r-matrix/lean-correspondence"]
+en = "a1d2fc41a750869dd0f69292991945b1af88102d1e8af68f0493e5e7b9eaabe4"
+zh = "53ea56f043b586043225f0e5541f443a60f03396c80feec4f86f5c608de86436"

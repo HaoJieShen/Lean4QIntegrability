@@ -1,0 +1,38 @@
+{
+  "payload": {
+    "stage": "criterion-probes",
+    "parent": "1a03ea729fa0e12aa835e0e0883d973001bc71b1da36828b06b325511895bfcb",
+    "prompt_sha256": "7c1a9f10c4ae8f523e5f9a9bf165f561fa9e50bfd12d7e3eff29ed951d8a444f",
+    "model": "gpt-6.2-astra",
+    "session": "01a27b8a-116f-7c42-bbc3-dc522db6239c",
+    "answer": {
+      "case-53": {
+        "situation": "The admitted lengths are all N ≥ 2, the swap P is a density for H, and the proposed R is P+i(u−v)I.",
+        "answer": "Applicable. The family satisfies the property, although the proposed R fails.",
+        "reason": "The proposed R has diagonal value P and gives density I at zero. A valid witness is R̃(u,v)=I+i(u−v)P on any positive-radius bidisc. Its diagonal value is I and its derived density is P throughout the real interval. The adjacent swaps square to I and obey the braid relation, so additivity of i(u−v) gives the required product identity. D3(P)=P−I/dim(H) is nonzero for dim(H)≥2."
+      },
+      "case-54": {
+        "situation": "The family is unchanged, and the proposed R is P+[i(u−v)+u²−v²]I.",
+        "answer": "Applicable. The family still satisfies the property, although this proposal also fails.",
+        "reason": "The proposed diagonal value is P. Its derived density at real t is (1−2it)I, which fails Hermiticity at every nonzero t. Even multiplying the proposal by P to normalize its diagonal gives (1−2it)P as the derived density. The same family still admits the witness I+i(u−v)P from case-53."
+      },
+      "case-55": {
+        "situation": "Length one is added to the family in case-53, with H₁ unspecified.",
+        "answer": "The property holds. Applicability holds exactly when H₁ is Hermitian.",
+        "reason": "The periodic translation-sum requirement starts at length two, so the existing witness still works for every required length. Admitting length one activates the separate applicability condition on H₁."
+      },
+      "case-56": {
+        "situation": "H_N is zero at every positive length, and the proposed R is the constant swap P.",
+        "answer": "Applicable for local dimension at least two. The property fails.",
+        "reason": "The zero density represents the family and H₁ is Hermitian. The proposed R has zero derivative. To exclude every other witness, let h be its density at zero. At length three the periodic sum of the three translates of h must vanish. Take the normalized partial trace over site three and apply D3 on the remaining pair. The two translates touching site three reduce to one-site terms, which D3 removes, leaving D3(h)=0. This contradicts the required nonvanishing."
+      },
+      "contrast": {
+        "situation": "Case-54 changes a proposed witness, case-55 changes the admitted lengths, and case-56 changes the family.",
+        "answer": "Cases 53 and 54 have the same valid witness. Case-55 adds a Hermiticity test for applicability. Case-56 has an obstruction for every witness.",
+        "reason": "The property quantifies existentially over R and requires one derived density to reproduce H at every admitted length of at least two. Failure of a particular formula settles only that candidate. The length-three argument in case-56 rules out all candidates.",
+        "alternative": "If the question were whether each displayed R itself is a witness, the displayed formulas in cases 53, 54, and 56 would all fail the diagonal identity. For case-54, the quadratic term also causes a Hermiticity failure arbitrarily close to zero."
+      }
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECPnU3MfbqPF+NAqky8ew9SIikoai/yLt2yIo\ntZ6C5IhLMg19bUDIGvewkUQlTWrpqYSmCCqvCfnrrN3U+M0UkG\n-----END SSH SIGNATURE-----\n"
+}

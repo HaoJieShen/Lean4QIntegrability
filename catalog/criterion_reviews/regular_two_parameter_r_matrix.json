@@ -1,0 +1,862 @@
+{
+  "payload": {
+    "stage": "review",
+    "binding": {
+      "policy": "criterion-review-v7",
+      "sections": {
+        "Title and summary": "748417cf1744401628ad2f0afb2e3b6b01d1e1bdcf4c0dbe6f213ccc1ea8a273",
+        "Criterion condition": "281c0cd5ff15f047ac7c0ce7f59dd385b3504a0de76404444248e86cb3230a28",
+        "Scope": "8527887d21853a0edf52c74480ba813ba79ac7df2e1785b49b38d986041bc845",
+        "Test cases": "f836df220f4eeb6106bc8774b0069733f3cd8e51e072334a898102b1320e595b",
+        "Sources and rationale": "5b0a7048b6e17488e6907011f320d614170a735693978dd1701a84b198571e51"
+      },
+      "catalogs": {
+        "catalog/sites.md": {
+          "General conventions": "84f301ab4e20074aeef3892c743fedcd3ed9fedd0d58b42b91676f472341ef93"
+        },
+        "catalog/boundaries.md": {
+          "General conventions": "454fb6640d35744f7b2a5673ea650e415c40a5b2c1b439c43ce5385c58286e0f",
+          "periodic": "e432af0173b38df0d878f76f1f8b0aa14455ad18f44d4f81e2fe37541e0076bc"
+        },
+        "catalog/terms.md": {
+          "General conventions": "4bcd3cffcf0023b5f0bed8989cb3b5503b8b8dfdb9f231cc0a97fa15c3bf7246",
+          "chainFamily": "7dffef8ea07bcc108870ec56b7a7ba5dce70b841c1281c9fdb8aedd55b993a80",
+          "localSpace": "fb7abe121fa93d5d55f7452acdd02c377c5ba722006a9f2524f0e253641758f0",
+          "densitySum": "81925e882d283f725c725000673ececa50a5fa423eebb3bd93816f45a1ffce54"
+        }
+      },
+      "references": {
+        "Links2001": {
+          "doi": "10.1103/PhysRevLett.86.5096",
+          "eprint": "cond-mat/0011368",
+          "numbering": "arXiv v2"
+        },
+        "deLeeuw2020": {
+          "doi": "10.1103/PhysRevLett.125.031604",
+          "eprint": "2003.04332",
+          "numbering": "arXiv v2"
+        }
+      },
+      "prompts": {
+        "blind.md": "7ac6e3563c192236833abb3c46b72ddd3b604afb37bd988959db963da5e492a0",
+        "audit.md": "587b131eb9a1bfb8295adf0eac364ec664895fec5877d324d696efc56c01066e"
+      }
+    },
+    "freezes": [
+      {
+        "payload": {
+          "stage": "blind",
+          "packet_id": "a83866a9bfa00be64fefbe4d1f821336607d20c90fa732dbaa443b4f56d1cfff",
+          "session": "01a27b7f-201d-73d1-a1c5-160e180943cf",
+          "model": "gpt-6.2-astra",
+          "answer": {
+            "packet_id": "a83866a9bfa00be64fefbe4d1f821336607d20c90fa732dbaa443b4f56d1cfff",
+            "applicable": {
+              "op": "given",
+              "name": "H",
+              "domain": "chainFamily",
+              "depends": [],
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "atom",
+                    "text": "@H 的边界为 periodic，模型参数在整个链族中取固定值。"
+                  },
+                  {
+                    "op": "atom",
+                    "text": "@H 无物理约束，也不选取对称性扇区；每个格点使用同一个符合目录一般张量积约定的在位空间，允许任一此类在位类型。"
+                  },
+                  {
+                    "op": "forall",
+                    "name": "N",
+                    "domain": "S(@H)",
+                    "depends": [
+                      "H"
+                    ],
+                    "body": {
+                      "op": "atom",
+                      "text": "@H[@N] ∈ localSpace(@N,2)，即属于全链恒等与支撑于至多两个连续格点的算符的复线性张成空间，连续区间可周期绕回。"
+                    }
+                  },
+                  {
+                    "op": "exists",
+                    "name": "d",
+                    "domain": "Nat",
+                    "depends": [
+                      "H"
+                    ],
+                    "body": {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "atom",
+                          "text": "@d = dim V(@H) ≥ 2，V(@H) = ℂ^(@d) 在所有允许长度上固定。"
+                        },
+                        {
+                          "op": "forall",
+                          "name": "N",
+                          "domain": "S(@H)",
+                          "depends": [
+                            "H"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "𝓗_@N = V(@H)^{⊗@N}，@H[@N] ∈ End(𝓗_@N)。"
+                          }
+                        },
+                        {
+                          "op": "atom",
+                          "text": "S(@H) 是正整数的无界子集，因而非空。"
+                        },
+                        {
+                          "op": "exists",
+                          "name": "a",
+                          "domain": "End(V(@H)^{⊗2})",
+                          "depends": [
+                            "H",
+                            "d"
+                          ],
+                          "body": {
+                            "op": "and",
+                            "args": [
+                              {
+                                "op": "atom",
+                                "text": "@a† = @a；允许 @a 含常数项及单格点项。"
+                              },
+                              {
+                                "op": "forall",
+                                "name": "N",
+                                "domain": "S(@H)",
+                                "depends": [
+                                  "H"
+                                ],
+                                "body": {
+                                  "op": "implies",
+                                  "args": [
+                                    {
+                                      "op": "atom",
+                                      "text": "@N ≥ 2"
+                                    },
+                                    {
+                                      "op": "atom",
+                                      "text": "densitySum_@N(@a) = Σ_{j=0}^{@N−1} (@a)_{j,(j+1) mod @N} = @H[@N]，等式在 End(V(@H)^{⊗@N}) 上成立。嵌入按所列因子顺序，在其余因子上作用为恒等；@N=2 时两个有向项均计入。"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "op": "implies",
+                          "args": [
+                            {
+                              "op": "atom",
+                              "text": "1 ∈ S(@H)"
+                            },
+                            {
+                              "op": "atom",
+                              "text": "@H[1]† = @H[1] 于 End(V(@H))。"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "property": {
+              "op": "given",
+              "name": "H",
+              "domain": "chainFamily",
+              "depends": [],
+              "body": {
+                "op": "exists",
+                "name": "rho",
+                "domain": "{r ∈ Real : r > 0}",
+                "depends": [
+                  "H"
+                ],
+                "body": {
+                  "op": "exists",
+                  "name": "R",
+                  "domain": "𝒪(D(@rho) × D(@rho), End(V(@H)^{⊗2}))",
+                  "depends": [
+                    "H",
+                    "rho"
+                  ],
+                  "body": {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "forall",
+                        "name": "z",
+                        "domain": "D(@rho) = {s ∈ Complex : |s| < @rho}",
+                        "depends": [
+                          "rho"
+                        ],
+                        "body": {
+                          "op": "atom",
+                          "text": "@R(@z,@z) = P 于 End(V(@H)^{⊗2})，P(x⊗y)=y⊗x；𝒪 要求每个矩阵元在整个开双圆盘上联合全纯。"
+                        }
+                      },
+                      {
+                        "op": "forall",
+                        "name": "u",
+                        "domain": "D(@rho)",
+                        "depends": [
+                          "rho"
+                        ],
+                        "body": {
+                          "op": "forall",
+                          "name": "v",
+                          "domain": "D(@rho)",
+                          "depends": [
+                            "rho"
+                          ],
+                          "body": {
+                            "op": "forall",
+                            "name": "w",
+                            "domain": "D(@rho)",
+                            "depends": [
+                              "rho"
+                            ],
+                            "body": {
+                              "op": "atom",
+                              "text": "@R₁₂(@u,@v) @R₁₃(@u,@w) @R₂₃(@v,@w) = @R₂₃(@v,@w) @R₁₃(@u,@w) @R₁₂(@u,@v) 于 End(V(@H)^{⊗3})，下标指定有序因子，包括参数重合的情形。"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "op": "forall",
+                        "name": "t",
+                        "domain": "{s ∈ Real : −@rho < s < @rho}",
+                        "depends": [
+                          "rho"
+                        ],
+                        "body": {
+                          "op": "atom",
+                          "text": "h_@R(@t)† = h_@R(@t) 于 End(V(@H)^{⊗2})，其中 h_@R(s) = −iP (d/du)@R(u,s)|_{u=s}，求导时第二个参数固定。"
+                        }
+                      },
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "atom",
+                            "text": "h_@R(0)† = h_@R(0) 于 End(V(@H)^{⊗2})。"
+                          },
+                          {
+                            "op": "forall",
+                            "name": "N",
+                            "domain": "S(@H)",
+                            "depends": [
+                              "H"
+                            ],
+                            "body": {
+                              "op": "implies",
+                              "args": [
+                                {
+                                  "op": "atom",
+                                  "text": "@N ≥ 2"
+                                },
+                                {
+                                  "op": "atom",
+                                  "text": "Σ_{j=0}^{@N−1} (h_@R(0))_{j,(j+1) mod @N} = @H[@N] 于 End(V(@H)^{⊗@N})。"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "op": "atom",
+                            "text": "令 b=h_@R(0)，d=dim V(@H)，I 为 V(@H) 上的恒等，则 b − (Tr₂ b/d)⊗I − I⊗(Tr₁ b/d) + (Tr b/d²)I⊗I ≠ 0 于 End(V(@H)^{⊗2})。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "negation": "设 H 满足 applicable。否定 property 等价于证明：对每个实数 ρ>0 及每个在 Dρ×Dρ 上逐矩阵元联合全纯的 E 值 R，至少有下列一项成立：某个复参数 z∈Dρ 有 R(z,z)≠P；某个 (u,v,w)∈Dρ³ 在 V^{⊗3} 上违反第 (2) 式；某个实数 |t|<ρ 有 h(t)†≠h(t)；某个允许的 N≥2 有 Q_N[h(0)]≠H_N；或 h(0)^{(2)}=0。h(0) 不自伴已由 t=0 的情形覆盖。反例参数或长度可随候选见证而变。一个充分证据是证明非空的 𝒟(H) 中每个密度的严格二体投影都为零，此时任何候选都无法满足第 (4) 项。单个 R 失败只排除该见证；适用前提失败则属于范围之外。",
+            "probes": {
+              "case-59": {
+                "situation": "S={2,3,…}，P∈𝒟(H)，给定 R(u,v)=P+i(u−v)I⊗I。",
+                "answer": "在范围内，property 成立。可取 ρ=1 和给定的 R。",
+                "reason": "交换算符是共同的自伴密度，N=2 时 H₂=2P。R 是整多项式且 R(z,z)=P。对 R=P+gI⊗I，用交换因子的置换乘法展开第 (2) 式，左右差为 (g(u,v)+g(v,w)−g(u,w))(P₁₂P₁₃−P₁₃P₁₂)；这里 g(u,v)=i(u−v) 满足加法恒等式。固定第二参数求导给出 h(t)=P。由 Tr₁P=Tr₂P=I、Tr P=d，严格投影为 P−(I⊗I)/d，在 d≥2 时非零。"
+              },
+              "case-60": {
+                "situation": "H 与 case-59 相同，候选改成 R=P+[i(u−v)+u²−v²]I⊗I。",
+                "answer": "此候选在任何正半径上都失败；链族仍在范围内且 property 成立。",
+                "reason": "标量系数为 f(u)−f(v)，f(s)=is+s²，故仍联合全纯，满足对角正则性及 case-59 中的加法恒等式。h(t)=(1−2it)P，故 h(0)=P 完全满足第 (4) 项，但任取 ρ>0，在实点 t=ρ/2 便有 h(t)†≠h(t)。case-59 的 R 仍是这个 H 的有效见证。"
+              },
+              "case-61": {
+                "situation": "将 case-59 的允许长度扩为 {1,2,…}，保留所有 N≥2 的算符，新增 H₁∈End(V) 的值未给出。",
+                "answer": "适用性信息不足。若 H₁ 自伴，则适用且 property 成立；若 H₁ 不自伴，则超出范围。",
+                "reason": "新增长度只触发 H₁†=H₁ 的适用前提。比如 H₁=0 时可沿用 case-59 的见证；H₁=iI 时前提失败。两个情形中 property 的公式本身均不读取 H₁，长度一也没有作用在两个不同格点上的 densitySum。"
+              },
+              "case-62": {
+                "situation": "所有正长度均允许且 H_N=0，给定常值 R=P。",
+                "answer": "在范围内，property 为假；所有匹配密度都无法通过严格二体投影测试。",
+                "reason": "共同密度 a=0 及 H₁=0 保证适用。常值候选满足前三项且 h(0)=0。为排除其他见证，取任意 a∈𝒟(H) 并用 N=3。对 Q₃[a]=0 在格点 2 作归一化偏迹，再对保留的格点 0、1 作严格二体投影。有向边 (0,1) 贡献 a^{(2)}；边 (1,2)、(2,0) 偏迹后各至多支撑在一个保留格点上，投影均为零。因此 a^{(2)}=0。"
+              },
+              "contrast": {
+                "situation": "取 case-62 的零链族及同一个常值全纯 R=P，任取 ρ>0。",
+                "answer": "原命题为假，删去非退化条件的相近命题为真。",
+                "reason": "h(t)=0 在整条实对角线上自伴，零密度匹配每个允许的 N≥2，故该见证满足弱命题。原命题还要求严格投影非零，而长度三的偏迹计算对每个匹配密度都给出零。",
+                "alternative": "保留统一的 ρ、R 和第 (1) 至 (3) 项，将第 (4) 项缩减为 h(0)∈𝒟(H)。"
+              }
+            },
+            "ambiguities": [
+              {
+                "location": "case-61 的 “Add length one” 未指定 H₁。",
+                "reading_a": "本次采用一般扩张的读法：新增 H₁ 是待指定的 End(V) 元素，须分别检查自伴与非自伴两种取值。",
+                "reading_b": "若题意预设新增长度后仍是范围内的例子，则隐含 H₁ 已选为自伴算符。",
+                "impact": "第一种读法只能条件判定适用性；第二种可直接判为适用且 property 成立。两种读法均无长度一的密度匹配要求。"
+              }
+            ]
+          }
+        },
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAga8Q9k9uoHTeN6P+GoFSrA/zcMp\n6KH5R60Zc17LfwwxQAAAAQY3JpdGVyaW9uLXJldmlldwAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEDf5AjBLBD8/G6GePOyop+ck3Z+eYo3Nz1DOBGD0MypzxC/A6\nACjpVfz33HWwLNX4qYRIbpzZA5bYT7tU3CW70L\n-----END SSH SIGNATURE-----\n"
+      },
+      {
+        "payload": {
+          "stage": "blind",
+          "packet_id": "a83866a9bfa00be64fefbe4d1f821336607d20c90fa732dbaa443b4f56d1cfff",
+          "session": "01a27b80-2b54-7ce2-b1fd-fc8adaf67b58",
+          "model": "gpt-6.2-astra",
+          "answer": {
+            "packet_id": "a83866a9bfa00be64fefbe4d1f821336607d20c90fa732dbaa443b4f56d1cfff",
+            "applicable": {
+              "op": "given",
+              "name": "H",
+              "domain": "chainFamily",
+              "depends": [],
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "atom",
+                    "text": "@H 的边界为 periodic，模型参数在整个族中固定。"
+                  },
+                  {
+                    "op": "atom",
+                    "text": "@H 无物理约束。"
+                  },
+                  {
+                    "op": "forall",
+                    "name": "N",
+                    "domain": "S(@H)",
+                    "depends": [
+                      "H"
+                    ],
+                    "body": {
+                      "op": "atom",
+                      "text": "@H[@N] ∈ L_{@N,2}（localSpace），即属于恒等与支撑在至多两个周期连续站点上的算符的复线性张成空间。"
+                    }
+                  },
+                  {
+                    "op": "exists",
+                    "name": "d",
+                    "domain": "Nat",
+                    "depends": [
+                      "H"
+                    ],
+                    "body": {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "atom",
+                          "text": "@d ≥ 2，@H 的各站点共有同一有序空间 V = ℂ^@d，任一符合目录通则的在位自由度均可。"
+                        },
+                        {
+                          "op": "forall",
+                          "name": "N",
+                          "domain": "S(@H)",
+                          "depends": [
+                            "H"
+                          ],
+                          "body": {
+                            "op": "atom",
+                            "text": "@H 在 @N 的物理空间为完整的 (ℂ^@d)^{⊗@N}，@H[@N] 为其上的线性算符。"
+                          }
+                        },
+                        {
+                          "op": "atom",
+                          "text": "S(@H) ⊆ {1,2,…}。"
+                        },
+                        {
+                          "op": "forall",
+                          "name": "B",
+                          "domain": "Nat",
+                          "depends": [],
+                          "body": {
+                            "op": "exists",
+                            "name": "N",
+                            "domain": "S(@H)",
+                            "depends": [
+                              "H",
+                              "B"
+                            ],
+                            "body": {
+                              "op": "atom",
+                              "text": "@N > @B。"
+                            }
+                          }
+                        },
+                        {
+                          "op": "exists",
+                          "name": "a",
+                          "domain": "End((ℂ^@d)^{⊗2})",
+                          "depends": [
+                            "H",
+                            "d"
+                          ],
+                          "body": {
+                            "op": "and",
+                            "args": [
+                              {
+                                "op": "atom",
+                                "text": "@a† = @a；允许常数和单站点成分。"
+                              },
+                              {
+                                "op": "forall",
+                                "name": "N",
+                                "domain": "S(@H)",
+                                "depends": [
+                                  "H"
+                                ],
+                                "body": {
+                                  "op": "implies",
+                                  "args": [
+                                    {
+                                      "op": "atom",
+                                      "text": "@N ≥ 2。"
+                                    },
+                                    {
+                                      "op": "atom",
+                                      "text": "Σ_{j=0}^{@N−1} (@a)_{j,(j+1) mod @N} = @H[@N]，在完整链空间上按所列因子顺序放置，其余因子取恒等。@N = 2 时左端为 @a + P @a P，其中 P 交换两因子。"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "op": "implies",
+                          "args": [
+                            {
+                              "op": "atom",
+                              "text": "1 ∈ S(@H)。"
+                            },
+                            {
+                              "op": "atom",
+                              "text": "@H[1]† = @H[1] 在 ℂ^@d 上成立。"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "property": {
+              "op": "given",
+              "name": "H",
+              "domain": "chainFamily",
+              "depends": [],
+              "body": {
+                "op": "exists",
+                "name": "rho",
+                "domain": "Real",
+                "depends": [
+                  "H"
+                ],
+                "body": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "atom",
+                      "text": "@rho > 0。"
+                    },
+                    {
+                      "op": "exists",
+                      "name": "R",
+                      "domain": "O(D(@rho) × D(@rho), End(V(@H)^{⊗2}))",
+                      "depends": [
+                        "H",
+                        "rho"
+                      ],
+                      "body": {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "forall",
+                            "name": "z",
+                            "domain": "D(@rho) = {ζ ∈ Complex : |ζ| < @rho}",
+                            "depends": [
+                              "rho"
+                            ],
+                            "body": {
+                              "op": "atom",
+                              "text": "@R(@z,@z) = P，其中 V(@H) = ℂ^{d(@H)}，P(x⊗y)=y⊗x 在 V(@H)^{⊗2} 上作用。O 表示每个矩阵元在整个双圆盘上联合全纯。"
+                            }
+                          },
+                          {
+                            "op": "forall",
+                            "name": "u",
+                            "domain": "D(@rho)",
+                            "depends": [
+                              "rho"
+                            ],
+                            "body": {
+                              "op": "forall",
+                              "name": "v",
+                              "domain": "D(@rho)",
+                              "depends": [
+                                "rho"
+                              ],
+                              "body": {
+                                "op": "forall",
+                                "name": "w",
+                                "domain": "D(@rho)",
+                                "depends": [
+                                  "rho"
+                                ],
+                                "body": {
+                                  "op": "atom",
+                                  "text": "(@R)_{12}(@u,@v) (@R)_{13}(@u,@w) (@R)_{23}(@v,@w) = (@R)_{23}(@v,@w) (@R)_{13}(@u,@w) (@R)_{12}(@u,@v) 在 V(@H)^{⊗3} 上成立，包括参数重合处；下标依次指定两个有序因子。"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "op": "forall",
+                            "name": "t",
+                            "domain": "{x ∈ Real : −@rho < x < @rho}",
+                            "depends": [
+                              "rho"
+                            ],
+                            "body": {
+                              "op": "atom",
+                              "text": "h_@R(@t)† = h_@R(@t) 在 V(@H)^{⊗2} 上成立，其中 h_@R(s) := −iP (∂/∂u)@R(u,s)|_{u=s}，求导时固定第二自变量。"
+                            }
+                          },
+                          {
+                            "op": "and",
+                            "args": [
+                              {
+                                "op": "and",
+                                "args": [
+                                  {
+                                    "op": "atom",
+                                    "text": "h_@R(0)† = h_@R(0) 在 V(@H)^{⊗2} 上成立。"
+                                  },
+                                  {
+                                    "op": "forall",
+                                    "name": "N",
+                                    "domain": "S(@H)",
+                                    "depends": [
+                                      "H"
+                                    ],
+                                    "body": {
+                                      "op": "implies",
+                                      "args": [
+                                        {
+                                          "op": "atom",
+                                          "text": "@N ≥ 2。"
+                                        },
+                                        {
+                                          "op": "atom",
+                                          "text": "Σ_{j=0}^{@N−1} (h_@R(0))_{j,(j+1) mod @N} = @H[@N] 在 V(@H)^{⊗@N} 上成立（densitySum）。"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "atom",
+                                "text": "令 a = h_@R(0)，d = d(@H)，I = Id_{V(@H)}。a^(2) = a − (Tr₂ a/d)⊗I − I⊗(Tr₁ a/d) + (Tr a/d²) I⊗I ≠ 0 于 End(V(@H)^{⊗2})。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "negation": "在 applicable(H) 成立时，对每个实数 ρ>0 和每个在 Dρ×Dρ 上逐矩阵元联合全纯的 R:Dρ×Dρ→End(V^{⊗2})，须证明至少一项失败：某个复数 z∈Dρ 有 R(z,z)≠P；某个 (u,v,w)∈Dρ³ 使三因子等式失败；某个实数 |t|<ρ 使 h(t) 非自伴；h(0) 非自伴或存在允许的 N≥2 使其周期密度和不等于 H_N；或 h(0)^(2)=0。失败项及反例点可随 (ρ,R) 改变。一个足够的全称障碍是证明每个 a∈𝒟(H) 都有 a^(2)=0，因为任何通过零点匹配的见证都必须从这个非空集合取密度。单个候选失败不足以否定存在性。",
+            "probes": {
+              "case-59": {
+                "situation": "S={2,3,…}，P 是共同自伴密度，取 R(u,v)=P+i(u−v)I⊗I。",
+                "answer": "适用且 property 成立。可取 ρ=1；h(t)=P 对整个实对角线成立，包括零点。",
+                "reason": "共同密度给出周期范围至多二的全链族，长度集无界。R 是整函数且 R(z,z)=P。对 R=P+g(u,v)I⊗I，展开三因子等式，用交换置换的乘法关系，左减右为 [g(u,v)+g(v,w)−g(u,w)](P₁₂P₁₃−P₁₃P₁₂)，这里系数恒零。固定第二参数求导得 iI⊗I。Tr₁P=Tr₂P=I，Tr P=d，故 P^(2)=P−I⊗I/d；它把 |01⟩ 映为 |10⟩−|01⟩/d，对最小的 d=2 也非零。N=2 的匹配是 H₂=2P。"
+              },
+              "case-60": {
+                "situation": "同一族，改用 g(u,v)=i(u−v)+u²−v² 构造 R=P+gI⊗I。",
+                "answer": "该候选对任意 ρ>0 都失败，但族仍适用且 property 成立，共同见证可沿用 case-59 的 R。",
+                "reason": "g(u,v)=f(u)−f(v)，f(u)=iu+u²，故三因子等式中的系数恒零，正则性、全纯性和零点两项也成立。偏导给出 h(t)=(1−2it)P。每个正半径都包含实点 t=ρ/2，此处 h(t)†=(1+iρ)P≠(1−iρ)P。"
+              },
+              "case-61": {
+                "situation": "在 case-59 的族中加入 N=1，材料未指定 H₁∈End(V) 的值。",
+                "answer": "适用性信息不足。若 H₁ 自伴，则适用且原见证通过。若 H₁ 非自伴，则超出范围。",
+                "reason": "例如 H₁=0 和 H₁=iI 分别给出这两个分支。长度一没有两个可供有序放置的不同站点；𝒟(H) 只检查 N≥2，故两个分支的 property 公式本身均保留原见证。第二分支不能作为适用范围内的反例。"
+              },
+              "case-62": {
+                "situation": "S 为全体正整数，所有 H_N=0，取 R=P。",
+                "answer": "适用，但 property 为假。常值候选的 h(t)=0，而且换用任何候选都无法满足第 (4) 项。",
+                "reason": "a=0 见证 𝒟(H) 非空，H₁ 自伴。对任意 a∈𝒟(H)，取 N=3 得 a₀₁+a₁₂+a₂₀=0。对站点 2 作归一化偏迹并在站点 0、1 上施行严格二站点投影。第一项留下 a^(2)，后两项在偏迹后各至多作用于一个站点，投影均为零。因此 a^(2)=0。此结论覆盖所有可能的 h(0)，无需假定零族的共同密度唯一。"
+              },
+              "contrast": {
+                "situation": "在 case-60 中固定给出的多项式候选，取 ρ=1，分别检查 t=0 和 t=1/2。",
+                "answer": "该候选通过只查零点的命题，却未通过原命题对见证的要求。",
+                "reason": "h(0)=P 自伴并匹配全族且严格二站点分量非零，而 h(1/2)=(1−i)P 非自伴。缩小半径仍可取 t=ρ/2。这个推导区分同一候选的合格条件；就该族的存在性结论而言，两个命题都有 case-59 的见证。",
+                "alternative": "保留相同的 ∃ρ>0、∃R 以及第 (1)、(2)、(4) 项，把第 (3) 项弱化为仅要求 h(0)†=h(0)。"
+              }
+            },
+            "ambiguities": []
+          }
+        },
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAga8Q9k9uoHTeN6P+GoFSrA/zcMp\n6KH5R60Zc17LfwwxQAAAAQY3JpdGVyaW9uLXJldmlldwAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEBSyCfd/VmRy2iOm9PX5UC2bk+Mbgzk8ckmEdTx+OF7Mysg3L\nWjV0LZnhTZi/43g0pzXyFzfoELUPds4m6dTv0F\n-----END SSH SIGNATURE-----\n"
+      }
+    ],
+    "impact": {
+      "previous": null,
+      "changed_sections": [
+        "Criterion condition",
+        "Scope"
+      ],
+      "registrations": {
+        "tasks/registry/spin_half_nearest_neighbor.toml/SpinHalfNearestNeighbor/freeSpins/periodic": {
+          "before": null,
+          "after": {
+            "model": "SpinHalfNearestNeighbor",
+            "criterion": "RegularTwoParameterRMatrix",
+            "condition": "freeSpins",
+            "boundary": "periodic",
+            "expectation": "fails",
+            "summary": "Placing the field term on the first site of each bond gives a common density for the family. The strict two-site part of every such density equals the exchange term, which vanishes for free spins. Hence no witness satisfies clause (4).",
+            "summary_zh": "把磁场项放在每个键的第一个格点上即得链族的共同密度。任一代表密度的严格两格点投影均等于交换项，对自由自旋该项为零。因此没有见证能满足第 (4) 项。",
+            "scientific_status": "explicit_witness"
+          }
+        },
+        "tasks/registry/spin_half_nearest_neighbor.toml/SpinHalfNearestNeighbor/xxx/periodic": {
+          "before": null,
+          "after": {
+            "model": "SpinHalfNearestNeighbor",
+            "criterion": "RegularTwoParameterRMatrix",
+            "condition": "xxx",
+            "boundary": "periodic",
+            "expectation": "holds",
+            "summary": "Suppose $J=aI$ with $a\\ne0$. For any uniform field $b$, set $F=b\\cdot\\sigma$, $D(t)=e^{itF}$ and $s=u-v$. Take $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$. Simultaneous rotations commute with the swap. At zero the density is $a(2P-I)+F_1$ with nonzero exchange.",
+            "summary_zh": "设 $J=aI$ 且 $a\\ne0$。对任意均匀场 $b$，令 $F=b\\cdot\\sigma$，$D(t)=e^{itF}$，$s=u-v$。取 $PR=D_1(u)(1-ias)(I+2iasP)D_1(-v)$。同步旋转与置换对易。零点密度为 $a(2P-I)+F_1$，交换项非零。",
+            "scientific_status": "explicit_witness"
+          }
+        }
+      },
+      "model_definitions": {
+        "SpinHalfNearestNeighbor": {
+          "Hamiltonian": "\n$$\nH_N=\\sum_j\\left(\n  \\sum_{\\alpha,\\beta\\in\\{x,y,z\\}} J_{\\alpha\\beta}\\,\\sigma_j^\\alpha\\sigma_{j+1}^\\beta\n  +\\sum_{\\alpha\\in\\{x,y,z\\}} b_\\alpha\\,\\sigma_j^\\alpha\n\\right).\n$$\n\n| Setting | Value |\n| --- | --- |\n| On-site degrees of freedom | `spinHalf` |\n| Boundary | `periodic`, `openFree` |\n| Physical constraint | None |\n| Interaction range | 2 consecutive sites |\n| Allowed sizes | `periodic` $N\\ge2$, `openFree` $N\\ge1$ |\n\nThe physical space is $\\mathcal H_N=(\\mathbb C^2)^{\\otimes N}$. The operators $(\\sigma^x,\\sigma^y,\\sigma^z)=(X,Y,Z)$ are the Pauli matrices of `spinHalf` in the [on-site catalog](../sites.md). On a bond directed from $j$ to $k$, the row of $J$ selects the operator at $j$ and the column selects the operator at $k$. Write\n\n$$\nB_{j,k}(J)=\\sum_{\\alpha,\\beta}J_{\\alpha\\beta}\\,\\sigma_j^\\alpha\\sigma_k^\\beta,\n\\qquad F_j(\\mathbf b)=\\sum_\\alpha b_\\alpha\\,\\sigma_j^\\alpha.\n$$\n\nThe formula fixes the additive scalar at zero. Each bond joins distinct sites at every allowed size, so its two Pauli factors commute and real coefficients give a self-adjoint $H_N$.\n\n### Boundary `periodic`\n\nUnder `periodic` in the [boundary catalog](../boundaries.md), the closing bond points from $N-1$ to $0$. The sum is\n\n$$\nH_N=\\sum_{j=0}^{N-1}B_{j,(j+1)\\bmod N}(J)+\\sum_{j=0}^{N-1}F_j(\\mathbf b).\n$$\n\nAt $N=2$ the two directed bonds together give $B_{0,1}(J+J^{\\mathsf T})$, so the antisymmetric part cancels. The minimum size is two because at $N=1$ the product rule would place both factors on one site and could give $XY=iZ$ for a real coupling.\n\n### Boundary `openFree`\n\nUnder `openFree` in the [boundary catalog](../boundaries.md), the bonds point from left to right. Each end site carries the full on-site field. The sum is\n\n$$\nH_N=\\sum_{j=0}^{N-2}B_{j,j+1}(J)+\\sum_{j=0}^{N-1}F_j(\\mathbf b).\n$$\n\nAt $N=2$ the exchange term is $B_{0,1}(J)$ once. At $N=1$ the bond sum is empty and $H_1=F_0(\\mathbf b)$.\n",
+          "Parameters and subdomains": "\nThe full parameter space is $\\theta=(J,\\mathbf b)\\in\\mathbb R^{3\\times3}\\times\\mathbb R^3$. All twelve real coefficients are independent.\n\n| Parameter | Physical meaning | Domain | Dependence on site or size |\n| --- | --- | --- | --- |\n| $J$ | Oriented exchange matrix, in axis order $x,y,z$ | $\\mathbb R^{3\\times3}$ | One matrix for all bonds and sizes |\n| $\\mathbf b$ | Magnetic field in the same axes | $\\mathbb R^3$ | One vector for all sites and sizes |\n\nFor a reconstruction, the JSON object `parameters` has exactly two keys, `J` and `b`. Supply `J` as three rows of three real JSON numbers each. Both row and column indices follow the axis order $x,y,z$. Supply `b` as three real JSON numbers in an array in the same axis order. These array dimensions count spin axes at every chain length, including $N=3$. Each input supplies all twelve coefficients explicitly, including zeros.\n\nWrite $S$ for $J=J^{\\mathsf T}$ and $r=\\operatorname{rank}J$. For symmetric $J$, let $d$ count its distinct eigenvalues, with their signs. At rank one, $L=\\operatorname{im}J$ is the exchange axis. When $r=3$ and $d=2$, $L$ denotes the one-dimensional eigenspace of the simple eigenvalue. Orthogonality uses the Euclidean inner product. These definitions are invariant under a common rotation of the spin axes.\n\nAll subdomains are conditions on the input parameters and apply at every allowed size of either boundary. The first two rows split the full parameter space. The eleven rows beginning with `freeSpins` partition `symmetricExchange` and correspond one for one to Table 1 of `Sanatani2026a`.\n\n| Subdomain ID | Exact condition | Motivation |\n| --- | --- | --- |\n| `symmetricExchange` | $S$ | Exchange invariant under bond reversal |\n| `nonsymmetricExchange` | $J\\ne J^{\\mathsf T}$ | Exchange with a nonzero antisymmetric part |\n| ↳ `chiralFullRankAxial` | $J\\ne J^{\\mathsf T},\\quad\\det J\\ne0,\\quad JJ^{\\mathsf T}=J^{\\mathsf T}J,\\quad(J-J^{\\mathsf T})\\mathbf b=0$ | The six ↳ entries are children of `nonsymmetricExchange`. This full-rank row and the next partition its full-rank branch. Here the exchange is normal and the field lies along the antisymmetric axis, including zero field. |\n| ↳ `chiralFullRankNonaxial` | $J\\ne J^{\\mathsf T},\\quad\\det J\\ne0,\\quad(JJ^{\\mathsf T}\\ne J^{\\mathsf T}J\\ \\lor\\ (J-J^{\\mathsf T})\\mathbf b\\ne0)$ | Full-rank exchange that is nonnormal or has a field component perpendicular to the antisymmetric axis |\n| ↳ `chiralPlanarNormalField` | $J\\ne J^{\\mathsf T},\\quad\\exists n\\in\\mathbb R^3\\setminus\\{0\\},\\quad Jn=J^{\\mathsf T}n=0,\\quad\\mathbf b\\in\\mathbb R n$ | Exchange confined to a plane with a field normal to it, including zero field |\n| ↳ `rankTwoDifferentKernels` | $\\operatorname{rank}J=2,\\quad\\ker J\\ne\\ker J^{\\mathsf T},\\quad\\mathbf b\\in\\mathbb R^3$ | Different right and left null lines, in any field. |\n| ↳ `chiralRankOneInPlaneField` | $J\\ne J^{\\mathsf T},\\quad\\operatorname{rank}J=1,\\quad(J\\mathbf b\\ne0\\ \\lor\\ J^{\\mathsf T}\\mathbf b\\ne0)$ | The field has nonzero projection onto the plane spanned by the two exchange directions. |\n| ↳ `chiralRankTwoInPlaneField` | $J\\ne J^{\\mathsf T},\\quad\\operatorname{rank}J=2,\\quad\\ker J=\\ker J^{\\mathsf T},\\quad J\\mathbf b\\ne0$ | The field has a nonzero component perpendicular to the common null line. |\n| `freeSpins` | $J=0$ | Independent spins in any field |\n| `isingLongitudinal` | $S,\\ r=1,\\ \\mathbf b\\in L$ | Ising exchange with longitudinal field, including zero field |\n| `isingTransverse` | $S,\\ r=1,\\ \\mathbf b\\in L^\\perp,\\ \\mathbf b\\ne0$ | Transverse-field Ising chain |\n| `isingMixed` | $S,\\ r=1,\\ \\mathbf b\\notin L\\cup L^\\perp$ | Mixed-field Ising chain |\n| `xyNormalField` | $S,\\ r=2,\\ J\\mathbf b=0$ | XY chain with field normal to the exchange plane, including zero field |\n| `xyInPlaneComponent` | $S,\\ r=2,\\ J\\mathbf b\\ne0$ | Field has a nonzero component in the exchange plane |\n| `xxx` | $S,\\ r=3,\\ d=1$ | Isotropic XXX chain in any field |\n| `xxzAxialField` | $S,\\ r=3,\\ d=2,\\ \\mathbf b\\in L$ | XXZ chain with axial field, including zero field |\n| `xxzOffAxisField` | $S,\\ r=3,\\ d=2,\\ \\mathbf b\\notin L$ | Field has a nonzero component perpendicular to the XXZ axis |\n| `xyzZeroField` | $S,\\ r=3,\\ d=3,\\ \\mathbf b=0$ | Fully anisotropic XYZ chain at zero field |\n| `xyzNonzeroField` | $S,\\ r=3,\\ d=3,\\ \\mathbf b\\ne0$ | Fully anisotropic XYZ chain in a nonzero field |\n| `all` | No condition: every $(J,\\mathbf b)\\in\\mathbb R^{3\\times3}\\times\\mathbb R^3$ | The full parameter space, for statements about every chain of the model |\n"
+        }
+      },
+      "clauses": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "audit": {
+      "review_id": "fc3bc926ed86ff625cc834376beb08f5da49da6cab0c89df906365810a6cb9ae",
+      "session": "01a27b82-c966-78a0-b287-590d477bf245",
+      "model": "gpt-6.2-astra",
+      "checks": {
+        "applicable": {
+          "status": "match",
+          "location": "两份 applicable；Scope 设置表及前提 1–4；目录 chainFamily、localSpace、densitySum、periodic。",
+          "evidence": "两份均固定模型参数及周期边界，对每个允许长度使用相同在位空间的完整张量积，要求 H_N 属于至多两个周期连续站点的局域空间。共同自伴密度 a 在选择 N 之前确定。N=2 的和为 a+PaP；N=1 单独检查自伴性。无界正长度集的两种表达等价。"
+        },
+        "property": {
+          "status": "match",
+          "location": "两份 property；Criterion condition 的存在量词、h(t) 定义及 (1)–(4)。",
+          "evidence": "同一正半径和逐元联合全纯的 R 满足复对角正则性、按 12、13、23 排列及逆序排列的同一个三参数等式、实对角自伴性。两份都先固定第二参数求第一偏导，再左乘 −iP。零点密度须自伴、在每个允许 N≥2 精确生成 H_N，且其严格二体投影非零。两份没有要求 R 只依赖参数差，也没有要求非零实参数处匹配给定链族。"
+        },
+        "negation": {
+          "status": "match",
+          "location": "两份 negation；正文 (1)–(4)。",
+          "evidence": "在范围内，对每个 ρ>0 和每个候选 R，须有一个失败项：某个复 z 不正则、某个复三元组违反等式、某个实 t 的密度非自伴、某个允许 N≥2 的和不等于 H_N，或零点严格投影为零。第二份另列的零点非自伴已包含在 t=0 中。反例可随候选改变。证明所有匹配密度的严格投影为零是充分证据；排除单个候选不足以否定存在性。"
+        },
+        "scope": {
+          "status": "match",
+          "location": "Scope 表和前提 1–4；sites 通则；boundaries 的 periodic；terms 的三个相关条目。",
+          "evidence": "两份均覆盖 chainFamily、Any 目录在位类型、periodic、无物理约束、范围至多两个连续站点。前提 1 固定 d≥2 及完整空间，前提 2 要求 S 为无界正整数集，前提 3 允许常数和单站点项但要求一个自伴代表同时匹配全族，前提 4 只对允许的长度一要求 H₁ 自伴。周期绕回保留因子顺序和重数。长度一的任意算符已在 L_{1,2} 中，范围行没有额外限制它。"
+        },
+        "symbols": {
+          "status": "match",
+          "location": "Criterion condition 的定义段；sites 的 Sites and basis、Multi-site operators；terms 的 chainFamily、localSpace、densitySum；periodic 的 Sum。",
+          "evidence": "H、H_N、S、N 来自链族及其允许长度；d、V、完整链空间及站点顺序来自 sites 和前提 1。正文定义 E=End(V⊗V)、普通交换 P、有序嵌入 A_jk、在位恒等 I、部分迹 Tr_j、全迹 Tr 及严格投影 a^(2)。Q_N[a] 是从 j=0 到 N−1 的周期 densitySum，𝒟(H) 收集其共同自伴代表；L_{N,2} 来自 localSpace。ρ 是正实数，Dρ 是复开圆盘，O 与 𝒪 都被明确定义为逐矩阵元联合全纯。z,u,v,w 是复参数，t 是实对角参数；∂₁ 固定第二自变量，i 是虚数单位，† 是伴随，h_R 由 R 确定。右侧的 B 是展开无界性引入的自然数上界候选。"
+        },
+        "uniformity": {
+          "status": "match",
+          "location": "前提 1–3；存在量词至 (4)；chainFamily 的 sufficiently long 定义。",
+          "evidence": "固定 H 后 d 由在位空间决定，适用性见证 a 可依赖 H、d，不能依赖 N。性质按 H、ρ、R 的顺序取见证；同一个 R 对所有 z、相互独立的 u,v,w（可重合）、所有实 |t|<ρ 和所有允许 N≥2 使用。h_R(0) 本身就是匹配代表，无须与先前任取的 a 相同。正文没有可调的充分长阈值；S 无界使每一阈值以上都有允许长度，且匹配从允许的 N≥2 全部开始。ρ>0 也保证检验含非零实点。"
+        },
+        "label": {
+          "status": "match",
+          "location": "Title and summary；Links2001 v2 第 2 页式 (3)–(8) 及式 (8) 后。",
+          "evidence": "固定第二参数为零，周期转移矩阵对不同第一参数对易。正则性使对角值为可逆平移，其对数导数给周期局域密度和；乘固定标量仍与同族转移矩阵对易。(4) 将该和识别为输入 H_N。项目据此赋 integrable 标签；严格投影测试是项目对见证的筛选，判据失败不推出模型不可积。"
+        },
+        "structure:applicable.body.args[3].body": {
+          "status": "match",
+          "location": "两份 applicable 在 ∃d 下的完整合取；Scope 前提 1–4。",
+          "evidence": "共同外层固定 H；两侧 d 均为在位维数。逐 N 的完整空间、正长度、无界性、单一自伴密度、逐 N≥2 的有序和、条件式长度一自伴逐项对应。右侧额外的全称 B 和存在 N 只展开了左侧的无界原子。",
+          "left_to_right": "沿用 d，令 ℂ^d=V(H)。每个允许 N 的算符和空间原样保留。由 S 是无界正整数集，对任意自然数 B 可在 S 取 N>B，此 N 可依赖 H、B。取左侧同一 a，保留其自伴性、常数和单站点成分许可及所有长度等式；在 N=2 第二项恰为 PaP。长度一蕴含式不变。",
+          "right_to_left": "保留 d、每个 N 的完整空间以及同一个 a。由 S⊆正整数及每个 B 都有 N∈S 超过 B，推出 S 无界且非空，消去辅助量词。把 End((ℂ^d)⊗2) 写成同一空间 End(V(H)⊗2)，有序和给左侧 densitySum，N=1 仍只传递自伴性。"
+        },
+        "structure:property.body.domain": {
+          "status": "match",
+          "location": "左侧 ∃ρ∈{r∈Real:r>0}；右侧 ∃ρ∈Real 的首个合取 ρ>0。",
+          "evidence": "裸域不同，但在该绑定点的作用域中，可能成功的半径完全相同，且均可随 H 选择。",
+          "left_to_right": "取同一个正实见证作为实数见证，其域成员资格证明右侧首个合取。",
+          "right_to_left": "从右侧合取取出 ρ>0，与实数域成员资格合并，原值即是左侧受限域见证。"
+        },
+        "structure:property.body.body": {
+          "status": "match",
+          "location": "两份 property 的 ∃ρ 下完整子树；正文 (1)–(4) 和严格投影式。",
+          "evidence": "在已对应的正半径下，R 的域、值域及对 H、ρ 的依赖一致。z 和 u,v,w 的复域、t 的实域均只由半径给定，N 遍历 H 的 S。两边的三因子乘积、偏导方向与 −iP 的顺序、伴随、周期和及投影各项符号与除数均相同。",
+          "left_to_right": "由左域补上 ρ>0，原样取 R。对每个 z 传递 R(z,z)=P，对每个 u,v,w 传递同序 YBE，对每个实 t 传递 h†=h。令 b=h_R(0)，将 b 自伴与所有允许 N≥2 的 Q_N[b]=H_N 合为 𝒟 成员条件，再与 b^(2)≠0 合取。",
+          "right_to_left": "用首项限制 ρ 到左域，保留同一联合全纯 R。依次保留逐 z、逐 u,v,w、逐实 t 的等式。拆开末项的嵌套合取，得到 b 自伴、∀N∈S (N≥2⇒Q_N[b]=H_N)、b^(2)≠0 三项。失败的参数、长度或投影在两边均可原样使用。"
+        },
+        "probe:1:contrast": {
+          "status": "match",
+          "location": "第一份 probes.contrast；case-62；(4)。",
+          "evidence": "零族取 R=P 后 h 恒零，删去严格投影非零条件的版本成立。原版本为假：对任一匹配密度 a，将 Q₃[a]=0 在站点 2 作归一化偏迹并取剩余两站点的严格投影，得到 a^(2)=0。第一份确实区分了两个链族命题。"
+        },
+        "probe:1:case-59": {
+          "status": "match",
+          "location": "公开行 59；第一份 probes.case-59。",
+          "evidence": "将 R=P+gI 代入，YBE 左减右为 (g₁₂+g₂₃−g₁₃)[P₁₂,P₁₃]，取 g=i(u−v) 系数为零。对角取 P，偏导为 iI，故 h=P。两偏迹均为 I、全迹为 d，故 P^(2)=P−I⊗I/d 非零。P 已匹配全族，长度二给 2P。第一份给出的 ρ=1 有效。"
+        },
+        "probe:1:case-60": {
+          "status": "match",
+          "location": "公开行 60；第一份 probes.case-60。",
+          "evidence": "g=f(u)−f(v)，f(s)=is+s²，故仍正则、整且满足加法恒等式。h(t)=(1−2it)P 在零点为 P，而在任意正半径的 t=ρ/2 非自伴。第一份正确判定此候选仅败于 (3)，同族仍有行 59 的见证。"
+        },
+        "probe:1:case-61": {
+          "status": "match",
+          "location": "公开行 61 两栏；第一份 probes.case-61；前提 4。",
+          "evidence": "加入长度一不改变任何 Q_N 匹配式。任意自伴 H₁ 保留适用性和行 59 见证；H₁=iI 有伴随 −iI，超出范围。第一份将未赋值的 H₁ 作条件判定，与预期的两个分支一致。"
+        },
+        "probe:1:case-62": {
+          "status": "match",
+          "location": "公开行 62；第一份 probes.case-62。",
+          "evidence": "a=0 保证适用，常值 P 满足置换等式且 h=0。仅 (4) 的非零测试失败。第一份另证存在性也失败：长度三偏迹保留边 01 的 a，另两边各至多留下一个站点算符，严格投影后只剩 a^(2)=0。"
+        },
+        "ambiguity:1:1": {
+          "status": "match",
+          "location": "第一份 ambiguities[0]；公开行 61 的 Expected result；Scope 前提 4；第二份 probes.case-61。",
+          "evidence": "单读情形栏未指定 H₁，若预设扩张仍在范围内，只能得到自伴分支。完整预期明确取 H₁=iI 作为范围外分支，排除了把该预设用作整行解释。两位均实际采用一般扩张并分别判定，两位也均未对长度一施加密度和。正文足以消解，无须修正前提。"
+        },
+        "probe:2:contrast": {
+          "status": "match",
+          "location": "第二份 probes.contrast；行 60；(3)、(4)。",
+          "evidence": "固定多项式候选和 ρ=1，h(0)=P 通过只查零点的版本；h(1/2)=(1−i)P 使该候选在原版本失败。缩小半径仍有 t=ρ/2。两种存在性命题对此链族都为真，因为行 59 的另一个候选均通过。第二份正确区分了见证判断与链族判断。"
+        },
+        "probe:2:case-59": {
+          "status": "match",
+          "location": "公开行 59；第二份 probes.case-59。",
+          "evidence": "i(u−v)+i(v−w)=i(u−w) 消去置换展开的交换子项，R(z,z)=P。第一偏导为 iI⊗I，故 h=P；严格投影作用于 |01⟩ 得 |10⟩−|01⟩/d。第二份的全长匹配及 N=2 的 2P 均由 P∈𝒟(H) 得到。"
+        },
+        "probe:2:case-60": {
+          "status": "match",
+          "location": "公开行 60；第二份 probes.case-60。",
+          "evidence": "谱参数作 f(s)=is+s² 替换保持差的可加性与对角正则。按第一参数求导得 h(t)=(1−2it)P。零点满足 (4)，在实点 ρ/2 的伴随为 (1+iρ)P。第二份对所有正半径排除此见证，并正确沿用行 59 判定链族。"
+        },
+        "probe:2:case-61": {
+          "status": "match",
+          "location": "公开行 61；第二份 probes.case-61。",
+          "evidence": "周期两站点嵌入要求不同站点，故 𝒟 不读取 H₁。第二份分别以 0 和 iI 检验新增的自伴性前提，对任意自伴扩张保留原见证，对非自伴扩张判范围外。"
+        },
+        "probe:2:case-62": {
+          "status": "match",
+          "location": "公开行 62；第二份 probes.case-62。",
+          "evidence": "H₁=0 且共同密度可取零。R=P 的偏导为零，前三项通过，(4) 失败。第二份把任意匹配代表代入 a₀₁+a₁₂+a₂₀=0，取 Tr₂/d 后再施严格投影，确实只剩 a^(2)。由此排除所有候选，无须密度唯一。"
+        },
+        "task:tasks/registry/spin_half_nearest_neighbor.toml/SpinHalfNearestNeighbor/freeSpins/periodic": {
+          "status": "match",
+          "location": "新增 freeSpins/periodic 登记；模型 Hamiltonian、Parameters and subdomains；(4)。",
+          "evidence": "SpinHalfNearestNeighbor 取 J=0、任意实均匀场，周期 S={2,3,…}。F=b·σ，q=F⊗I 的每个有向键贡献其首站点场，故共同匹配且自伴。对任意其他匹配代表 a 有 Q₃[a−q]=0；归一化迹去第三站点再作严格投影，得 a^(2)=q^(2)=0。因此 fails 是范围内对 (4) 全部见证的排除，含零场。"
+        },
+        "task:tasks/registry/spin_half_nearest_neighbor.toml/SpinHalfNearestNeighbor/xxx/periodic": {
+          "status": "match",
+          "location": "新增 xxx/periodic 登记的 PR 公式；模型周期哈密顿量；(1)–(4)。",
+          "evidence": "实对称、满秩且只有一个相异特征值等价于 J=aI₃、a 为非零实数。令 C(s)=(1−ias)(I+2iasP)，则 PC(s) 是行 59 型有理解乘标量，因而 C 满足编织形式的 YBE。可直接验证登记的单侧旋转：给有序谱参数列 x 配置 G(x)=⊗ₖ D(−Σ_{j≤k}x_j)。在相邻位置输入 (u,v)、输出 (v,u) 时，以 G(输出) C_i(u−v) G(输入)⁻¹ 变换；消去两站点共同的旋转（它与 C 对易），所得正是 D_i(u) C_i(u−v) D_i(−v)。三次相邻交换的两条路径起终相同，中间 G 抵消，故 (2) 成立。公式整且 PR(t,t)=I，给 (1)。求导得 h(t)=F₁+D₁(t)a(2P−I)D₁(−t)，实 t 上自伴，给 (3)。零点 2P−I=Σασᵅ⊗σᵅ，严格投影留下非零交换项。周期求和给全部 N≥2 的指定交换及磁场，长度二两条键均计入，故 (4) 成立。"
+        }
+      },
+      "change": {
+        "status": "match",
+        "location": "new_entry=true；impact.previous=null；两个 registrations.before 均为 null。",
+        "evidence": "本次新增整个适用域和存在性命题，并新增两条配对登记。材料没有可作等价或强弱比较的旧命题。"
+      },
+      "sources": {
+        "source-1.1": {
+          "status": "match",
+          "reference": "deLeeuw2020",
+          "entry": "Marius de Leeuw, Chiara Paletta, Anton Pribytok, Ana L. Retore, Paul Ryan. Classifying nearest-neighbour interactions and deformations of AdS. Physical Review Letters 125, 031604 (2020). DOI 10.1103/PhysRevLett.125.031604. arXiv:2003.04332v2.",
+          "locator": "v2 第 1 页 METHOD / Conserved charges，式 (1)–(3) 及 (2) 后的正则性定义；第 2 页式 (4)–(5)。[指定版本原文](https://arxiv.org/pdf/2003.04332v2)",
+          "evidence": "式 (1) 给三因子 YBE；式 (2) 是辅助空间取迹的转移矩阵，正则性 R(u,u)=P 位于其后正文；式 (3) 给齐次链哈密顿量及局域密度。段落引用的区间准确，正则性本身没有单独的公式编号。",
+          "mapping": {
+            "quantifiers": "原文允许一般 R(u,v)，不假定差形式，随后取各物理参数 θ_i=θ；项目要求单个 R 在共同双圆盘逐点满足等式，并沿整个实对角自伴。",
+            "boundaries": "辅助迹闭合有序乘积，对应周期链及相邻键和。",
+            "sizes": "L 为站点数。无界允许集、全部允许 N≥2 对同一输入族的匹配及 N=1 特例由项目指定。论文的八顶点分类不构成任意 d 的分类结论。",
+            "normalization": "式 (3) 的局域密度为 P∂₁R(θ,θ)，全链量来自转移矩阵的对数导数。项目额外乘 −i。",
+            "label": "式 (4)–(5) 将高阶对数导数与对易荷联系；项目以此类构造支持 integrable 标签，严格投影由项目另设。"
+          }
+        },
+        "source-1.2": {
+          "status": "match",
+          "reference": "Links2001",
+          "entry": "Jon Links, Huan-Qiang Zhou, Ross H. McKenzie, Mark D. Gould. Ladder operator for the one-dimensional Hubbard model. Physical Review Letters 86, 5096–5099 (2001). DOI 10.1103/PhysRevLett.86.5096. arXiv:cond-mat/0011368v2.",
+          "locator": "v2 第 2 页，式 (3)–(7) 及式 (8) 后的守恒律说明。[指定版本原文](https://arxiv.org/pdf/cond-mat/0011368v2)",
+          "evidence": "式 (3) 是 YBE，对其后定义的转移矩阵，式 (4) 明示固定 v 时的对易性。正则性给平移 T；式 (5)–(6) 给哈密顿量及周期键和，式 (7) 是局域 R 的展开。式 (8) 后由式 (4) 推得各荷彼此对易并与 H 对易。",
+          "mapping": {
+            "quantifiers": "固定共同第二参数 v，对所有第一参数 u,w 有 [t(u,v),t(w,v)]=0。项目匹配输入链时取 v=0。",
+            "boundaries": "原文明定周期边界。原文兼容普通迹和超迹；项目选普通迹、普通张量积及无分级交换。",
+            "sizes": "原文取 L 个站点并对 j=1,…,L 求和。项目对无界 S 中每个 N≥2 使用该构造，允许的长度一另行检查。",
+            "normalization": "式 (5) 为 −T⁻¹∂₁t，式 (6) 后密度为 −P∂₁R；项目 h 等于此密度乘 i，不改变对易关系。",
+            "label": "式 (4) 是所引区间中支持标签的直接依据，式 (8) 后说明对易守恒量的含义。文中 Hubbard 模型是应用，项目引用的是其前的一般构造。"
+          }
+        },
+        "source-2.1": {
+          "status": "match",
+          "reference": null,
+          "citation": "项目 Criterion condition、Scope、sites 通则及 periodic、densitySum；de Leeuw 等 v2 第 1 页式 (3)。[指定版本原文](https://arxiv.org/pdf/2003.04332v2)",
+          "locator": "Sources and rationale 第二段；正文 h(t)、𝒟(H)、a^(2) 的定义及 (1)–(4)；de Leeuw 等 v2 式 (3)。",
+          "evidence": "原文固定 θ 后对第一变量求导并左乘 P。乘 −i 恰得项目定义。该段其余限定可逐一在判据及目录中定位，归属为项目版本。",
+          "mapping": {
+            "quantifiers": "共同双圆盘和逐元联合全纯位于存在量词的域，整个实区间的自伴性位于 (3)，全族匹配和仅在零点的非退化性位于 (4)。",
+            "boundaries": "普通张量积来自 sites 通则，键的有序周期嵌入来自 periodic 与 𝒟(H)。",
+            "sizes": "同一密度对无界 S 中每个 N≥2 使用，N=2 双计有向键；若有 N=1，仅检验 H₁ 自伴。",
+            "normalization": "−i 乘第一篇式 (3) 的局域密度。两次单站点扣除用归一化偏迹 Tr_j/d，标量补回用 Tr/d²。",
+            "label": "本段规定目录内见证的范围与非退化测试；标签的文献依据由第一段所引转移矩阵对易性提供。"
+          }
+        }
+      }
+    },
+    "result": {
+      "decision": "pass",
+      "fixes": [],
+      "manual": []
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAga8Q9k9uoHTeN6P+GoFSrA/zcMp\n6KH5R60Zc17LfwwxQAAAAQY3JpdGVyaW9uLXJldmlldwAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAECPZeXSI/irmiI5EYDvifiaBs3La2vqn2QZojzKTf/+NivTqD\nqKm8EinV2nwFZHxuw5Oq7TQou1sBrS1kjRcesC\n-----END SSH SIGNATURE-----\n"
+}

@@ -1,0 +1,35 @@
+{
+  "payload": {
+    "specification": {
+      "sections": {
+        "Criterion condition": "281c0cd5ff15f047ac7c0ce7f59dd385b3504a0de76404444248e86cb3230a28",
+        "Scope": "8527887d21853a0edf52c74480ba813ba79ac7df2e1785b49b38d986041bc845",
+        "Test cases": "7a0b1e40ad342f8007aa5c9a2a401ee6c921c4a3a7d046c3da57a1ad12c8fd63",
+        "Lean correspondence": "9ca6988cbbcecdc9caf27a8bdd97e0915fb1e6f5b611078e9cf3cfa0b20bc6c5"
+      },
+      "catalogs": {
+        "catalog/sites.md": {
+          "General conventions": "a0eccd1afa063ca5e944530cf0ca9f84bd0a0a5d18e3472001b1808fe70c00e1"
+        },
+        "catalog/boundaries.md": {
+          "General conventions": "da2f130ac71e9a3606bb1afd6a931bc4dcb79ecb5a319472c82d5c3ae07de5e3",
+          "periodic": "e432af0173b38df0d878f76f1f8b0aa14455ad18f44d4f81e2fe37541e0076bc"
+        },
+        "catalog/terms.md": {
+          "General conventions": "e2cf260420e001622b7ab8988c7b435a01928eff7c32251eb64dd5a15cf4e955",
+          "chainFamily": "9bd5919c1ebc95b6675f4fae708ab0d08d8f7045fa11d0b2410e4bf41eafdeac",
+          "localSpace": "4cf0238ab8db8b94ea43d6863846c980f0645dfa6ad8ab694f1da963b32b23f1",
+          "densitySum": "81925e882d283f725c725000673ececa50a5fa423eebb3bd93816f45a1ffce54"
+        }
+      }
+    },
+    "current": {
+      "declaration": "RegularTwoParameterRMatrix.criterion",
+      "module": "Lean4QIntegrability.Criteria.RegularTwoParameterRMatrix.Basic",
+      "path": "Lean4QIntegrability/Criteria/RegularTwoParameterRMatrix/Basic.lean",
+      "source": "module\n\npublic import Lean4QIntegrability.Criteria.GeneralizedReshetikhinCondition.Basic\npublic import Mathlib.Analysis.Analytic.Basic\npublic import Mathlib.Analysis.Calculus.Deriv.Basic\npublic import Mathlib.Analysis.Matrix.Normed\n\n@[expose] public section\n\nnamespace Lean4QIntegrability.RegularTwoParameterRMatrix\n\nopen ReshetikhinCondition (leftBond rightBond IsBondDensity)\nopen GeneralizedReshetikhinCondition (strictPart)\nopen scoped Matrix.Norms.Operator\n\nvariable {d : ℕ}\n\n/-- The witness is stored in braid form C = P R, with the output sites exchanged. -/\nabbrev Checked (d : ℕ) := ℂ × ℂ → Op (Fin d) (Fin 2)\n\n/-- Remove the common reversal of the three output sites from the Yang–Baxter equation. -/\ndef Braid (C : Checked d) (u v w : ℂ) : Prop :=\n  rightBond (C (u, v)) * leftBond (C (u, w)) * rightBond (C (v, w)) =\n    leftBond (C (v, w)) * rightBond (C (u, w)) * leftBond (C (u, v))\n\n/-- Differentiate in the first complex coordinate with the second held fixed. -/\nnoncomputable def density (C : Checked d) (t : ℝ) : Op (Fin d) (Fin 2) :=\n  (-Complex.I) • deriv (fun u : ℂ => C (u, t)) (t : ℂ)\n\ndef Applicable (H : ChainFamily .periodic) : Prop :=\n  ReshetikhinCondition.Applicable H ∧ ∀ h : 1 ∈ H.sizes, (H.hamiltonian 1 h).IsHermitian\n\ndef Satisfies (H : ChainFamily .periodic) : Prop :=\n  ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : Checked H.dim,\n    AnalyticOnNhd ℂ C (Metric.ball 0 ρ ×ˢ Metric.ball 0 ρ) ∧\n    (∀ z ∈ Metric.ball 0 ρ, C (z, z) = 1) ∧\n    (∀ u ∈ Metric.ball 0 ρ, ∀ v ∈ Metric.ball 0 ρ, ∀ w ∈ Metric.ball 0 ρ, Braid C u v w) ∧\n    (∀ t ∈ Set.Ioo (-ρ) ρ, (density C t).IsHermitian) ∧\n    IsBondDensity H (density C 0) ∧ strictPart (density C 0) ≠ 0\n\ndef criterion : Criterion (ChainFamily .periodic) where\n  applicable := Applicable\n  property := Satisfies\n\nend Lean4QIntegrability.RegularTwoParameterRMatrix\n"
+    },
+    "previous": null
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDmIT/O+Sk7XAahUNa+M5A9153jq5ItTtSbUo\nEjLJr3fxMX+dH85EA0fLl1UnVU5sY+qPkWcIATyS2guw6twe8N\n-----END SSH SIGNATURE-----\n"
+}

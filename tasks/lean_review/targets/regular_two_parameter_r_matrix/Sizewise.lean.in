@@ -1,0 +1,15 @@
+namespace ReviewChecks
+open RegularTwoParameterRMatrix
+
+theorem parityInside : criterion.applicable parity := by
+  refine ⟨⟨le_rfl, above, ?_⟩, ?_⟩
+  · intro N _ hn
+    by_cases h : Even N
+    · exact ⟨0, Matrix.isHermitian_zero, by simp [parity, h, Chain.translationSum]⟩
+    · exact ⟨1, Matrix.isHermitian_one, by
+        simp [parity, h, Chain.translationSum, Boundary.starts, Op.embed_one,
+          Nat.cast_smul_eq_nsmul]⟩
+  · intro h
+    exact absurd h (by decide : ¬2 ≤ 1)
+
+end ReviewChecks
