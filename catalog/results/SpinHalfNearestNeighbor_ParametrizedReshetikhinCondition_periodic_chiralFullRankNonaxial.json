@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_ParametrizedReshetikhinCondition_periodic_chiralFullRankNonaxial",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "f4fc387196bdc2759574fd464c42ee8b2cfa730c760dc5af6bd65d751e6379b9",
+  "proof_sha256": "60f5108e0e0097b2ba3c7d08398b5f84df889046d2966dd622ab6194469c0b36",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 547.61,
+  "boundary": "periodic",
+  "condition": "chiralFullRankNonaxial",
+  "criterion": "ParametrizedReshetikhinCondition",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.ParametrizedReshetikhinCondition.periodic.chiralFullRankNonaxial",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.Nonintegrable",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.ReshetikhinFamily.periodicChiralFullRankNonaxialParametrized",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

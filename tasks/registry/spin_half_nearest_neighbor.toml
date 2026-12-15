@@ -655,6 +655,76 @@ summary_zh = '将法向磁场对称分配到每条键两端，得到对任意 $N
 [[task]]
 model = "SpinHalfNearestNeighbor"
 criterion = "ReshetikhinCondition"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xxzOffAxisField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "xyzNonzeroField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "rankTwoDifferentKernels"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
+condition = "chiralFullRankNonaxial"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The uniform bond density placing the field on the first site is Hermitian and generates the periodic Hamiltonian, so the Reshetikhin condition applies. Since the Reshetikhin condition implies the parametrized Reshetikhin condition via a constant curve, the verified failure of the parametrized condition on this subdomain rules out the ordinary condition as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此普通 Reshetikhin 条件适用。由于常值曲线可由普通条件推出参数化 Reshetikhin 条件，该子域上参数化条件的已验证失效直接排除了普通 Reshetikhin 条件。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ReshetikhinCondition"
 condition = "isingTransverse"
 boundary = "periodic"
 expectation = "holds"
@@ -690,6 +760,76 @@ boundary = "periodic"
 expectation = "holds"
 summary = 'Normal nonsymmetric $J$ gives bond density $u$ solving the static identity with exchange witness $K_0$ of matrix $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$, and $(J-J^{\mathsf T})b=0$ makes $F\otimes I+I\otimes F$ ($F=b\cdot\sigma$) commute with $u$ and $K_0$. With $W(t)=\exp(itF)$, $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$ and $K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ hold on $t\in(-1,1)$.'
 summary_zh = '正规非对称 $J$ 的 $u$ 以矩阵 $4(\mathrm{tr}(J^{\mathsf T}J)J-J^{\mathsf T}J^2)$ 交换项 $K_0$ 满足静态恒等式，$(J-J^{\mathsf T})b=0$ 使 $F\otimes I+I\otimes F$（$F=b\cdot\sigma$）与 $u$、$K_0$ 对易；$W(t)=\exp(itF)$ 时 $h(t)=(W(t)\otimes I)u(W(-t)\otimes I)+F\otimes I$、$K(t)=(W(t)\otimes I)K_0(W(-t)\otimes I)$ 在 $t\in(-1,1)$ 成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xxzOffAxisField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "xyzNonzeroField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "rankTwoDifferentKernels"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "ParametrizedReshetikhinCondition"
+condition = "chiralFullRankNonaxial"
+boundary = "periodic"
+expectation = "fails"
+summary = 'A smooth Hermitian bond-density curve $h(t)$ satisfying the parametrized Reshetikhin identity near $t=0$ yields a Hermitian conserved charge $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$ of range at most three on rings $N \ge 4$. Up to range-two terms, $Q_N$ matches the strict exchange commutator sum, which has a nonzero three-site Pauli term since $J$ is not symmetric of rank at most one, contradicting the range-three exclusion.'
+summary_zh = '在 $t=0$ 附近满足参数化 Reshetikhin 恒等式的光滑自伴键密度曲线 $h(t)$ 会在每个 $N \ge 4$ 的周期环上给出范围至多为三的自伴守恒量 $Q_N = i\sum_j[h(0)_j,h(0)_{j+1}]-\sum_j\partial_t h(0)_j$。模去范围至多为二的项后，$Q_N$ 与严格交换对易子之和一致；因 $J$ 不是秩至多为一的对称矩阵，其三格点泡利项非零，与三局域守恒量排除结论矛盾。'
 scientific_status = "explicit_witness"
 
 [[task]]
