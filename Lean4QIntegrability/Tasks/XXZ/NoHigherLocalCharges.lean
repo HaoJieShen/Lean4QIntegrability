@@ -10,8 +10,17 @@ namespace Lean4QIntegrability.Tasks.XXZ.NoHigherLocalCharges
 
 namespace openFree
 
+nonrec abbrev xx : Prop :=
+  FailsClaim XXZ.openFree NoHigherLocalCharges.openFree XXZ.xx
+
 nonrec abbrev xxx : Prop :=
   FailsClaim XXZ.openFree NoHigherLocalCharges.openFree XXZ.xxx
+
+nonrec abbrev zeroField : Prop :=
+  FailsClaim XXZ.openFree NoHigherLocalCharges.openFree XXZ.zeroField
+
+nonrec abbrev zeroFieldEasyPlane : Prop :=
+  FailsClaim XXZ.openFree NoHigherLocalCharges.openFree XXZ.zeroFieldEasyPlane
 
 end openFree
 

@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_openFree_xxx_specializes_XXZ_zeroField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "393c1b4a73738367c9d10a9a668ab4e80a898911a6536705a83c3d153b1b8aeb",
+  "proof_sha256": "4e88897639207edac601d963ebd7cabfe9535c78d651ad69439b8066525c4df2",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 218.48,
+  "boundary": "openFree",
+  "condition": "xxx",
+  "general_condition": "zeroField",
+  "general_model": "XXZ",
+  "kind": "specialization",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.Specializations.XXZ",
+  "statement": "Tasks.Specializations.XXZ.openFree.xxx_to_XXZ_zeroField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.Specializations.OpenFree",
+  "proof": "Lean4QIntegrability.Results.XXZ.Specializations.openFreeXXXToZeroField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

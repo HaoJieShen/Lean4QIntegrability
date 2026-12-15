@@ -80,6 +80,17 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "zeroField"
+boundary = "openFree"
+expectation = "fails"
+reference = "Grabowski1996"
+scientific_status = "explicit_witness"
+summary = 'On the open chain of length $N\ge4$, with $b_j=X_jX_{j+1}+Y_jY_{j+1}+\Delta Z_jZ_{j+1}$, a Grabowski--Mathieu-type charge $Q_N=\sum_{j=0}^{N-4}[b_j,[b_{j+1},b_{j+2}]]-4\Delta\sum_{j=0}^{N-3}(X_jX_{j+2}+Y_jY_{j+2}+Z_jZ_{j+2})+4\Delta(1-\Delta^2)\sum_{j=0}^{N-2}Z_jZ_{j+1}-K_0-K_{N-2}$ with $K_j=4(1+\Delta^2)(X_jX_{j+1}+Y_jY_{j+1})+8\Delta Z_jZ_{j+1}$ commutes with $H_N$ for every real $\Delta$. Its $X_0Z_1Z_2X_3$ coefficient is $4$, so its range exceeds $r=2$.'
+summary_zh = '在 $N\ge4$ 的开放链上，记 $b_j=X_jX_{j+1}+Y_jY_{j+1}+\Delta Z_jZ_{j+1}$，Grabowski--Mathieu 型守恒量 $Q_N=\sum_{j=0}^{N-4}[b_j,[b_{j+1},b_{j+2}]]-4\Delta\sum_{j=0}^{N-3}(X_jX_{j+2}+Y_jY_{j+2}+Z_jZ_{j+2})+4\Delta(1-\Delta^2)\sum_{j=0}^{N-2}Z_jZ_{j+1}-K_0-K_{N-2}$（$K_j=4(1+\Delta^2)(X_jX_{j+1}+Y_jY_{j+1})+8\Delta Z_jZ_{j+1}$）对任意实数 $\Delta$ 与 $H_N$ 对易；其 $X_0Z_1Z_2X_3$ 系数为 $4$，范围大于 $r=2$。'
+
+[[task]]
+model = "XXZ"
 criterion = "GeneralizedReshetikhinCondition"
 condition = "zeroField"
 boundary = "periodic"
@@ -170,4 +181,22 @@ general = "XXZ.zeroField"
 model = "XXZ"
 condition = "xxx"
 boundary = "periodic"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "xxx"
+boundary = "openFree"
+general = "XXZ.zeroField"
+
+[[specialization]]
+model = "XXZ"
+condition = "zeroFieldEasyPlane"
+boundary = "openFree"
 general = "XXZ.zeroField"

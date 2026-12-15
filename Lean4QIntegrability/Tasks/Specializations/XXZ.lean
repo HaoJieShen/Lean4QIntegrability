@@ -12,8 +12,17 @@ namespace Lean4QIntegrability.Tasks.Specializations.XXZ
 
 namespace openFree
 
+nonrec abbrev xx_to_XXZ_zeroField : Prop :=
+  Model.Specializes XXZ.openFree XXZ.openFree XXZ.xx XXZ.zeroField id
+
 nonrec abbrev xxx_to_SpinHalfNearestNeighbor_xxx : Prop :=
   Model.Specializes XXZ.openFree SpinHalfNearestNeighbor.openFree XXZ.xxx SpinHalfNearestNeighbor.xxx XXZ.toSpinHalfNearestNeighbor
+
+nonrec abbrev xxx_to_XXZ_zeroField : Prop :=
+  Model.Specializes XXZ.openFree XXZ.openFree XXZ.xxx XXZ.zeroField id
+
+nonrec abbrev zeroFieldEasyPlane_to_XXZ_zeroField : Prop :=
+  Model.Specializes XXZ.openFree XXZ.openFree XXZ.zeroFieldEasyPlane XXZ.zeroField id
 
 nonrec abbrev zeroField_to_SpinHalfNearestNeighbor_symmetricExchange : Prop :=
   Model.Specializes XXZ.openFree SpinHalfNearestNeighbor.openFree XXZ.zeroField SpinHalfNearestNeighbor.symmetricExchange XXZ.toSpinHalfNearestNeighbor
