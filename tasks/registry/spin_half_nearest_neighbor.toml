@@ -1260,3 +1260,43 @@ expectation = "holds"
 summary = 'Rotate the common null vector to the $X$ axis so the exchange acts in the $(Y,Z)$ plane with parameters $(J_+,\gamma_1,\gamma_2,D)$ and normal field $gX$. The global smooth Hermitian curve $J_+(t)=J_+\cosh(4Dt)+\frac{g}{2}\sinh(4Dt)$, $g(t)=g\cosh(4Dt)+2J_+\sinh(4Dt)$ with constant $(\gamma_1,\gamma_2,D)$ satisfies $J_+^{\prime}=2Dg$ and $g^{\prime}=8DJ_+$, solving the parametrized Reshetikhin identity for all $t\in(-1,1)$ with an explicit two-site witness $K(t)$.'
 summary_zh = '将公共零向量旋至 $X$ 轴，使交换作用在 $(Y,Z)$ 平面（参数 $(J_+,\gamma_1,\gamma_2,D)$ ）且磁场为 $gX$ 。取全局光滑自伴曲线 $J_+(t)=J_+\cosh(4Dt)+\frac{g}{2}\sinh(4Dt)$ 、 $g(t)=g\cosh(4Dt)+2J_+\sinh(4Dt)$ 且 $(\gamma_1,\gamma_2,D)$ 常值，满足 $J_+^{\prime}=2Dg$ 与 $g^{\prime}=8DJ_+$ ，对所有 $t\in(-1,1)$ 配合显式两格见证 $K(t)$ 满足参数化 Reshetikhin 恒等式。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xyInPlaneComponent"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends, rotating the rank-two symmetric XY exchange into the $(X,Y)$ plane aligns the nonzero in-plane field along $X$. Because open-chain charges have no wrap-around support, every interior window of length $k$ or $k+1$ obeys the exact planar extension and single-$Y$ defect equations; finite-horizon forward elimination kills the all-$Z$ top block at an interior site, and invertible transport propagates vanishing to both open ends at every $k\ge3$.'
+summary_zh = '在自由端开链上，将秩二对称 XY 交换旋至 $(X,Y)$ 平面可使非零面内磁场沿 $X$ 方向对齐。由于开链守恒量无跨边界支集，每个长度为 $k$ 或 $k+1$ 的内部窗口满足精确平面扩张与单 $Y$ 缺陷方程；有限步前向消元在内部格点消去全 $Z$ 最高块，再由可逆输运传播至两端，对每个 $k\ge3$ 迫使最高阶系数归零。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xyInPlaneComponent"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `xyInPlaneComponent` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `xyInPlaneComponent` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "chiralRankTwoInPlaneField"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends, rotating a planar chiral rank-two exchange into the $(X,Y)$ plane aligns the nonzero in-plane field along $X$. Because open-chain charges have no wrap-around support, every interior window of length $k$ or $k+1$ obeys the exact planar extension and single-$Y$ defect equations; finite-horizon forward elimination kills the all-$Z$ top block at an interior site, and invertible transport propagates vanishing to both open ends at every $k\ge3$.'
+summary_zh = '在自由端开链上，将面内秩二手性交换旋至 $(X,Y)$ 平面可使非零面内磁场沿 $X$ 方向对齐。由于开链守恒量无跨边界支集，每个长度为 $k$ 或 $k+1$ 的内部窗口满足精确平面扩张与单 $Y$ 缺陷方程；有限步前向消元在内部格点消去全 $Z$ 最高块，再由可逆输运传播至两端，对每个 $k\ge3$ 迫使最高阶系数归零。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "chiralRankTwoInPlaneField"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `chiralRankTwoInPlaneField` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `chiralRankTwoInPlaneField` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"

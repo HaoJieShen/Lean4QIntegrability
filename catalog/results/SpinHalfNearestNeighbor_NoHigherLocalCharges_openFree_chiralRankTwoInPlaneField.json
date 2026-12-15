@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_NoHigherLocalCharges_openFree_chiralRankTwoInPlaneField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "cb2c40b3221b807c0bbbc261629ed7836fb1f1b612831177ad8ff8a96a5cd94b",
+  "proof_sha256": "40c79144bdeff9002752ef6bb1cf22bfc69423ba3dd072167f235ee73ebed5f0",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 278.03,
+  "boundary": "openFree",
+  "condition": "chiralRankTwoInPlaneField",
+  "criterion": "NoHigherLocalCharges",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.NoHigherLocalCharges",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.NoHigherLocalCharges.openFree.chiralRankTwoInPlaneField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NoHigherLocalCharges.OpenPlanarInPlane",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NoHigherLocalCharges.openChiralRankTwoInPlaneField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -552,3 +552,18 @@ zh = "e49e1da7eb542e5fdaa20ef01d8f44f042aca53c19fa62780185977851692ce4"
 ["SpinHalfNearestNeighbor/periodic/chiralPlanarNormalField/ParametrizedReshetikhinCondition/summary"]
 en = "80fbaf1abccf59e92b46021d0fa51d6b004cb142b253e3c483a57aea6128ba50"
 zh = "c4c99f3612cec76b509c0224b07e1f0aab6842243421452d99e018f5914a3071"
+["SpinHalfNearestNeighbor/openFree/xyInPlaneComponent/NoHigherLocalCharges/summary"]
+en = "2be088c4bbe5e04ddab9e7d3dceefd3ccda26f718ff494ed8209aa9d67f79292"
+zh = "24e5a818224203cf489d97d3de977c70fe0ae1a871a49f2c6f403a3def8d2bcc"
+
+["SpinHalfNearestNeighbor/openFree/xyInPlaneComponent/LocalConservedQuantityHierarchy/summary"]
+en = "e089f6277a7d63ccdb108dca247b21a21417c518c64d6fef7b48f3eac03c1d2c"
+zh = "626205db6b8fa13ab98e8db104e78b3b3423a25e6b1a9a4c544a4481a65b7304"
+
+["SpinHalfNearestNeighbor/openFree/chiralRankTwoInPlaneField/NoHigherLocalCharges/summary"]
+en = "8814ab75aae269ea2559540535302a65e9fb44898aaaea556867d24307c61068"
+zh = "3aa7ebf5c58fd8baafd5a98dde3855dcd425a0433897ab29d083cd757def612d"
+
+["SpinHalfNearestNeighbor/openFree/chiralRankTwoInPlaneField/LocalConservedQuantityHierarchy/summary"]
+en = "544cdb097aa8098b8135a35177622dd34ec9482bc52b8a549f617e1b68ff14b6"
+zh = "38632af5280326f3b0dc21b323ede468f6d4e1a3ca3e70fb7f2f7ee5f8ad5b74"
