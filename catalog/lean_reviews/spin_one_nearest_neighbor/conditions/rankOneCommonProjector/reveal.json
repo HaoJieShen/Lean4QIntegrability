@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "stage": "reveal",
+    "parent": "c509e1aca58241977be99ac6f12fa6f22ffae5a831c0a0fe1eb45dec957ed828",
+    "prompt_sha256": "44620d1e165be7d7fb9f6fd16405aac4039be39abeb0ff41bd5dd316a5a4fcfa",
+    "model": "gpt-6.2-astra",
+    "session": "01a27a0a-7e93-7ee3-afc2-1c981eb8b712",
+    "answer": {
+      "checks": {
+        "condition": {
+          "status": "match",
+          "location": "Subdomain row and SpinOneNearestNeighbor.rankOneCommonProjector",
+          "evidence": "The kernel proved equivalence at every parameter. The reference expresses exactly B, rank J = 1, and existence of a nontrivial orthogonal projector commuting with Sⁿ and V. Parameters.mk accepts every real 8×8 matrix and real eight-vector."
+        },
+        "sizes": {
+          "status": "match",
+          "location": "Parameters and subdomains; registered_sizes",
+          "evidence": "“All rows apply to every allowed size of both boundaries.” The registered size set is null, so every model chain length is admitted."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "Lean notes; rankOneCommonProjector, axis, potential, and generator",
+          "evidence": "K = c n nᵀ uses a real unit n with five trailing zeros and permits either sign of nonzero c, exactly the stated rank-one spectral form. Those zeros reduce axis to Sⁿ, and potential sums all eight specified generators with coefficients v. The predicate requires a Hermitian idempotent distinct from 0 and 1 commuting with both operators."
+        }
+      }
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAjJZLGVDvGiATv9rQgWnSeMXdNbsJJlPRl/3\nSUMVpAWbHkMrOig0xUT93prv6tVcgOhO5K/3bxOygOya7PTawF\n-----END SSH SIGNATURE-----\n"
+}

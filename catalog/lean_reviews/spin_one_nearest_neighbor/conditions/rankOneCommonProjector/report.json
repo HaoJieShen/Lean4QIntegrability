@@ -1,0 +1,126 @@
+{
+  "payload": {
+    "format": "lean-condition-v2",
+    "reviewer_model": "gpt-6.2-astra",
+    "target": "spin_one_nearest_neighbor",
+    "condition": "rankOneCommonProjector",
+    "declaration": "SpinOneNearestNeighbor.rankOneCommonProjector",
+    "policy": {
+      "tasks/lean_review/Inspect.lean": "a46114438e56518ff39da06d4477b73242d7bb21290d40383334a83e09f745a3",
+      "tasks/lean_review/checks.py": "f1c3fe83b91b7f81aae0e9af7bf9fc53f5d5aac3e16bd48df499073970b21ed6",
+      "tasks/lean_review/condition-reference.md": "43aa08418eea9a2fed98905cd3a1a366707b2c422ba9d1cb8d015a8c3c9a88d9",
+      "tasks/lean_review/condition-reveal.md": "ce5007bae93641b164ab787be7fa8974dd2ad1443bf87943aa3431a3ddec94ce",
+      "tasks/lean_review/conditions.py": "b0222d074ed9465a1a951e79f8756cfb501daf42444c8ba517aa194cb78d20be",
+      "tasks/lean_review/evidence.py": "236f1c71c4bc6150dbe4ada7460c187b2a7a79c57f93b3d146bc28de443ae48e",
+      "tasks/lean_review/packet.py": "f04c8f597ebf9a7fb973e256ec58cd5ed4e8130479021d4ce0560dc08fff3c69",
+      "tasks/lean_review/pipeline.py": "6365c5d6a843646506929e9d862b94c8908b6a58ff43b37947f00da5388d5d3e",
+      "tasks/lean_review/registry.py": "4c0d639c76d741ea12ad7b4319a586400572311cb8e845c433ff878c41bb7a6f",
+      "tasks/lean_review/sessions.py": "3867065acd72a10cf18900807a95f02fe222c62d0090f10a473eeefb386e4d28",
+      "tasks/lean_review/targets/spin_half/spin_one_nearest_neighbor/conditions/rankOneCommonProjector.lean": "8f01ee74d32794f55255af4472bd79563aeac81f7cf22bffd33c80b6bf6b5e99",
+      "tasks/lean_review/units.py": "98a95b5caa5b8a2a2ac22a491262c1a2b984ff723c0b363cc2e24980a8461512",
+      "tasks/model_review/evaluate.py": "d9a8656485f81a1bc7c88720a11034d0ae8d99157cd5ee4afa5e17416286dba4",
+      "tasks/model_review/signatures.py": "5f878e61beb065b3ebc570bb207a8b99c53131e7c6f0ae283e447fb1ec50bafe",
+      "tasks/review_catalogs.py": "501572eb72a687551ea85070634dbff82b653cbc80255abe4012b6617a89c617"
+    },
+    "stages": {
+      "reference": "2b690a0191d48200ba4aa0583a276aecbc7f8e98286e714e744f26f4e99548aa",
+      "definition": "c509e1aca58241977be99ac6f12fa6f22ffae5a831c0a0fe1eb45dec957ed828",
+      "reveal": "ea7cc93cea33c38356957de3464dcc7b67eb1286503f06a6ad67dea027cf76e2"
+    },
+    "result": {
+      "binding": {
+        "sections": {
+          "Hamiltonian": "2152f3a3e0aab1d1c535e8586cbcd2fd4e6a149a8e1277c3d422cdccd2e3ce1a",
+          "Parameters and subdomains": "10d5bf43e2bd9ca9d3c1d3864c7521664d16cc38e0d49c5d64591f072e5b3a0b",
+          "Subdomain": "9086128c618964f5544ae034e55ee7caf7e14353a7d37c2cf6c4fddd13203032",
+          "Lean notes": "1cc5b79a22255fd79be0e97bcc46d2602cadc59a6d4ddf1ab498567aa04342a4"
+        },
+        "catalogs": {
+          "catalog/sites.md": {
+            "General conventions": "a0eccd1afa063ca5e944530cf0ca9f84bd0a0a5d18e3472001b1808fe70c00e1",
+            "spinOne": "801c9865717ff4345b99f56c8f0c5cf71af97c430d297dbbb5be220e237b5c94"
+          },
+          "catalog/boundaries.md": {
+            "General conventions": "da2f130ac71e9a3606bb1afd6a931bc4dcb79ecb5a319472c82d5c3ae07de5e3"
+          }
+        },
+        "registration": {
+          "id": "SpinOneNearestNeighbor",
+          "module": "Lean4QIntegrability.Models.SpinOneNearestNeighbor.Conditions",
+          "condition": "rankOneCommonProjector",
+          "sizes": null,
+          "roots": [
+            "Lean4QIntegrability.SpinOneNearestNeighbor.rankOneCommonProjector"
+          ]
+        },
+        "fields": {
+          "K": "K",
+          "v": "v"
+        },
+        "constants": {
+          "Lean4QIntegrability.Auxiliary.proof_f5b04a876c687028": "2ffa37498a493a3457b4c11da8df5ff12ca0513075a808c64e29f7aebe19e803",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.Parameters": "90e68ef7261fa2d7ab6da4b0badd093fe8904885ef49086d1ebc09076a073001",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.Parameters.K": "02f690ceb18d455b8d0747cc1c30e70ea59f9f6a56d232e1be92ebbcd724112c",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.Parameters.mk": "e88564393d04bbe46b95f93707e790431c6f779cb4e96876228855a3e432c9e7",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.Parameters.v": "1dd6c7e70e86627ee057da9dee0a4e97ffe7b2517995ec3ac8d0cab5451f5c6b",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.axis": "1af42bbe84749acfbb5f931cfc2275f98e870088f8b56c2bad7fd5bcfcb6fd36",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.generator": "e484f5d02d3ea017fc529acd426fdf2599bf2c8fdc4a597c5591e1edab1e4676",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.potential": "dd1ea9a065960f1586647748f11eb7190c15d091da05d0aefc91ba3cc561e12c",
+          "Lean4QIntegrability.SpinOneNearestNeighbor.rankOneCommonProjector": "8ed7d1d41f0dfd8354fd5ec39ec9b6ad7e3029a1a7109a4145b9319e72d9b754"
+        },
+        "files": {
+          "Lean4QIntegrability/Core/Spin/Basic.lean": "e13b42644c19f0be4e6da2df9a00be86596ee1b995a0b1d82b0969541ffbf881",
+          "lake-manifest.json": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        }
+      },
+      "kernel": {
+        "reference": "fun (p : Parameters) => let X := Spin.sx 2; let Y := Spin.sy 2; let Z := Spin.sz 2; let T : Fin 8 → Spin.Mat 2 := ![X, Y, Z, X^2 - Y^2, (3 : ℂ) • (Z^2) - (2 : ℂ) • (1 : Spin.Mat 2), X*Y + Y*X, Y*Z + Z*Y, Z*X + X*Z]; let V : Spin.Mat 2 := ∑ a : Fin 8, (p.v a : ℂ) • T a; (∀ i j : Fin 8, p.K i j = p.K j i) ∧ (∀ i j : Fin 8, (3 ≤ i.val ∨ 3 ≤ j.val) → p.K i j = 0) ∧ ∃ (n : Fin 3 → ℝ) (c : ℝ), (∑ i : Fin 3, (n i)^2) = 1 ∧ c ≠ 0 ∧ (∀ i j : Fin 3, p.K (i.castLE (by decide : 3 ≤ 8)) (j.castLE (by decide : 3 ≤ 8)) = c * n i * n j) ∧ ∃ P : Spin.Mat 2, P.IsHermitian ∧ P * P = P ∧ P ≠ 0 ∧ P ≠ 1 ∧ Commute P ((n 0 : ℂ) • X + (n 1 : ℂ) • Y + (n 2 : ℂ) • Z) ∧ Commute P V",
+        "sizes": {
+          "reference": null,
+          "registered": null,
+          "proved": false
+        },
+        "axioms": {
+          "spelled_potential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axis_of_dipole": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "equivalent": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "checks": {
+        "condition": {
+          "status": "match",
+          "location": "Subdomain row and SpinOneNearestNeighbor.rankOneCommonProjector",
+          "evidence": "The kernel proved equivalence at every parameter. The reference expresses exactly B, rank J = 1, and existence of a nontrivial orthogonal projector commuting with Sⁿ and V. Parameters.mk accepts every real 8×8 matrix and real eight-vector."
+        },
+        "sizes": {
+          "status": "match",
+          "location": "Parameters and subdomains; registered_sizes",
+          "evidence": "“All rows apply to every allowed size of both boundaries.” The registered size set is null, so every model chain length is admitted."
+        },
+        "lean_crosswalk": {
+          "status": "match",
+          "location": "Lean notes; rankOneCommonProjector, axis, potential, and generator",
+          "evidence": "K = c n nᵀ uses a real unit n with five trailing zeros and permits either sign of nonzero c, exactly the stated rank-one spectral form. Those zeros reduce axis to Sⁿ, and potential sums all eight specified generators with coefficients v. The predicate requires a Hermitian idempotent distinct from 0 and 1 commuting with both operators."
+        }
+      }
+    },
+    "verdict": {
+      "decision": "pass",
+      "findings": []
+    }
+  },
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgPJwlJwePOOMTLvqUpnoeymKsEg\nmsrp01mHkWU3ogxWAAAAAZbGVhbi1mb3JtYWxpemF0aW9uLXJldmlldwAAAAAAAAAGc2hh\nNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBTQ2rUhlMaRu8ZekgEGo8gDKQ6zT4aq4kYSE\n0eFv3jNGy1XNz1+xhh9+luKkIrD891wDEOcoIBoKqBunMXg/UA\n-----END SSH SIGNATURE-----\n"
+}
