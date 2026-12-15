@@ -200,3 +200,23 @@ model = "XXZ"
 condition = "zeroFieldEasyPlane"
 boundary = "openFree"
 general = "XXZ.zeroField"
+
+[[task]]
+model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "staggeredField"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On even open chains $N\ge2k+2$ with $h_s\Delta\ne0$, the one-local staggered field leaves the order-$(k+1)$ open-chain equations of the invertible XXZ exchange intact, forcing the top range-$k$ open density into $c h^{(k)}$. At order $k$, first differences cancel the translation-invariant internal commutator and adjacent sums cancel the staggered term, projecting $2ch_s$ times the staggered class into the signed extension quotient, where a three-site witness forces $c=0$ for every $k\ge3$.'
+summary_zh = '在偶数长开放链 $N\ge2k+2$ 且 $h_s\Delta\ne0$ 时，单格点交错场保持可逆 XXZ 交换的 $(k+1)$ 阶开放链方程不变，迫使最高范围 $k$ 开放密度为 $c h^{(k)}$ 。在 $k$ 阶取一阶差分消去平移不变内部对易子，再取相邻和消去交错项，将 $2ch_s$ 倍交错类投射到带符号扩张商中，由三格点见证算符对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "staggeredField"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
+summary_zh = '由自由端点开放链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"

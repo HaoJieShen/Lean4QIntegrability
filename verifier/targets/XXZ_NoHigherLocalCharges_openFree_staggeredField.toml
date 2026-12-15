@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.OpenStaggeredField"
+proof = "Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.openFreeStaggeredField"

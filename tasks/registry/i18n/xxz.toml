@@ -57,3 +57,11 @@ zh = "f6c9e2b7876f9a3a7b73c1ce0c9c1f7a6d45a956614e9edc7d01185238f6639a"
 ["XXZ/periodic/xx/HokkyoNonintegrability/summary"]
 en = "8affb7cfadda8cbc3ab7300055615ba5407df8af7742101f66893c127e8b208d"
 zh = "2ad5523b2add21de2a6842186247c7527b2fb13046624d4069f3ab15ec284893"
+
+["XXZ/openFree/staggeredField/NoHigherLocalCharges/summary"]
+en = "1602a7059f989f2aa5ecfc0f026b0b654946cc3f3ca2deb9a3a3583d3f43b44e"
+zh = "0154629c067377cda2041fee5de0d59cbacf319ddc814111290731ac321572fc"
+
+["XXZ/openFree/staggeredField/LocalConservedQuantityHierarchy/summary"]
+en = "fe40cf7169463edf3008610a989ff3780d85ba645818bb486f4cfb6e0fbe20f8"
+zh = "56bb84975fb23ba21e88d3978ab9392165fac8d2ab56bb6efab746d4621e0e9b"

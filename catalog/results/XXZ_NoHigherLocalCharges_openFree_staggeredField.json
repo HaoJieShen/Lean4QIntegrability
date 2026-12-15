@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_NoHigherLocalCharges_openFree_staggeredField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "9a5bba85108af2e92e5879b374301c8007bab613382503b6eeb1c030a9ecffcc",
+  "proof_sha256": "352e46b50a9bc8a9d5c2b1e5734561d44077a18f45febdfdfedc2544ed525a58",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 226.84,
+  "boundary": "openFree",
+  "condition": "staggeredField",
+  "criterion": "NoHigherLocalCharges",
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.NoHigherLocalCharges",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.NoHigherLocalCharges.openFree.staggeredField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.OpenStaggeredField",
+  "proof": "Lean4QIntegrability.Results.XXZ.NoHigherLocalCharges.openFreeStaggeredField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
