@@ -13,6 +13,9 @@ namespace openFree
 nonrec abbrev chiralPlanarNormalField : Prop :=
   Claim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.chiralPlanarNormalField
 
+nonrec abbrev chiralRankTwoInPlaneField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.chiralRankTwoInPlaneField
+
 nonrec abbrev freeSpins : Prop :=
   Claim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.freeSpins
 
@@ -21,6 +24,9 @@ nonrec abbrev isingLongitudinal : Prop :=
 
 nonrec abbrev isingTransverse : Prop :=
   Claim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.isingTransverse
+
+nonrec abbrev xyInPlaneComponent : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.xyInPlaneComponent
 
 nonrec abbrev xyNormalField : Prop :=
   Claim SpinHalfNearestNeighbor.openFree LocalConservedQuantityHierarchy.openFree SpinHalfNearestNeighbor.xyNormalField
