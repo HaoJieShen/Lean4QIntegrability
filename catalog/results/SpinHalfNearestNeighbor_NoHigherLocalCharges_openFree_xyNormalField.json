@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_NoHigherLocalCharges_openFree_xyNormalField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "ff4a35cbd437fc654cb5d806f6826e335262b90b8904be53897daf002ef39ccd",
+  "proof_sha256": "0568d603438a97770b2fbecad41da420bb2573d03c7eb6bc0b5a5321e3383987",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 308.95,
+  "boundary": "openFree",
+  "condition": "xyNormalField",
+  "criterion": "NoHigherLocalCharges",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.NoHigherLocalCharges",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.NoHigherLocalCharges.openFree.xyNormalField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NoHigherLocalCharges.OpenFreeFermion",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.NoHigherLocalCharges.openFreeXYNormalField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

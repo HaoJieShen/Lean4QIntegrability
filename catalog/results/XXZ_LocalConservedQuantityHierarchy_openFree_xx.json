@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_LocalConservedQuantityHierarchy_openFree_xx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "8e1d289fb51024edb29804c77022bc9e6abd62a28017a3a37f3a175c495a7c9b",
+  "proof_sha256": "7233ad2d464b61db08b83a2a5c2dc1491ca09fba6eab6a67f30a7b639b71b26b",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 231.88,
+  "boundary": "openFree",
+  "condition": "xx",
+  "criterion": "LocalConservedQuantityHierarchy",
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.LocalConservedQuantityHierarchy",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.LocalConservedQuantityHierarchy.openFree.xx",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.OpenXX",
+  "proof": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.openFreeXX",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

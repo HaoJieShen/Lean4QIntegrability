@@ -8,6 +8,13 @@ public import Lean4QIntegrability.Models.XXZ.Conditions
 
 namespace Lean4QIntegrability.Tasks.XXZ.LocalConservedQuantityHierarchy
 
+namespace openFree
+
+nonrec abbrev xx : Prop :=
+  Claim XXZ.openFree LocalConservedQuantityHierarchy.openFree XXZ.xx
+
+end openFree
+
 namespace periodic
 
 nonrec abbrev xx : Prop :=

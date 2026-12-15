@@ -110,6 +110,16 @@ scientific_status = "explicit_witness"
 
 [[task]]
 model = "XXZ"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xx"
+boundary = "openFree"
+expectation = "holds"
+scientific_status = "explicit_witness"
+summary = 'At $\Delta=0$ and zero field, $H_N=\sum_{j=0}^{N-2}(X_jX_{j+1}+Y_jY_{j+1})$ is quadratic in open-chain Majorana operators, $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$. Its odd powers $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$ ($k\ge1$) are Hermitian, conserved, and pairwise commuting, with exact range $2k+2>r=2$ for every $N\ge2(2k+2)$.'
+summary_zh = '在 $\Delta=0$ 且零场处，$H_N=\sum_{j=0}^{N-2}(X_jX_{j+1}+Y_jY_{j+1})$ 在开放链 Majorana 算符下呈二次型 $H_N=\frac{i}{2}\sum_{a,b}A_{ab}c_ac_b$。其奇次幂 $Q_k=\frac{i}{2}\sum_{a,b}(A^{2k+1})_{ab}c_ac_b$（$k\ge1$）自伴、守恒且两两对易，对所有 $N\ge2(2k+2)$ 确切范围为 $2k+2>r=2$。'
+
+[[task]]
+model = "XXZ"
 criterion = "HokkyoNonintegrability"
 condition = "xxx"
 boundary = "periodic"
