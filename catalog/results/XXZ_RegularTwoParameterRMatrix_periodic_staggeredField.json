@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_RegularTwoParameterRMatrix_periodic_staggeredField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "4a9fa8d73f7f8289be18a06a8041ca0faeb432d3fdcd59f2c56a635d38fae9a1",
+  "proof_sha256": "9207ae69dd7b65f4cc3502236281000a62e7fc6baefff86a96573a52e64f1468",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 342.77,
+  "boundary": "periodic",
+  "condition": "staggeredField",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "not_applicable",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.RegularTwoParameterRMatrix.periodic.staggeredField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.Periodic",
+  "proof": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicStaggeredField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

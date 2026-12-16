@@ -240,3 +240,23 @@ expectation = "fails"
 summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on periodic chains together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
 summary_zh = '由周期链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "RegularTwoParameterRMatrix"
+condition = "staggeredField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'On the allowed even ring $N=2$, swapping sites preserves every periodic bond-density sum while flipping the nonzero staggered field $h_s(Z_0-Z_1)$. Hence no bond density represents the family, refuting `ReshetikhinCondition.Applicable` and therefore `RegularTwoParameterRMatrix.Applicable`.'
+summary_zh = '在允许的偶数长度 $N=2$ 上，交换两格点保持任意周期键密度之和不变，却使非零交错场 $h_s(Z_0-Z_1)$ 变号。因此不存在表示该链族的键密度，否定 `ReshetikhinCondition.Applicable` ，从而否定 `RegularTwoParameterRMatrix.Applicable` 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'At zero field and $\Delta=1$, the one-site periodic XXZ Hamiltonian is Hermitian, and for every $N\ge2$ the ring agrees with `SpinHalfNearestNeighbor.periodic` at $J=I$ and $\mathbf b=0$. The analytic Yang $R$-matrix witness from `SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicXXX` therefore transfers directly.'
+summary_zh = '在零场且 $\Delta=1$ 处，单格点周期 XXZ 哈密顿量自伴，且对每个 $N\ge2$ 该周期链与 $J=I$ 、 $\mathbf b=0$ 的 `SpinHalfNearestNeighbor.periodic` 一致。因此 `SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicXXX` 中的解析 Yang $R$-矩阵见证直接适用。'
+scientific_status = "explicit_witness"
