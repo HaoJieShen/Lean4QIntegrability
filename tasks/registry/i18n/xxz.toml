@@ -65,3 +65,11 @@ zh = "0154629c067377cda2041fee5de0d59cbacf319ddc814111290731ac321572fc"
 ["XXZ/openFree/staggeredField/LocalConservedQuantityHierarchy/summary"]
 en = "fe40cf7169463edf3008610a989ff3780d85ba645818bb486f4cfb6e0fbe20f8"
 zh = "56bb84975fb23ba21e88d3978ab9392165fac8d2ab56bb6efab746d4621e0e9b"
+
+["XXZ/periodic/staggeredField/NoHigherLocalCharges/summary"]
+en = "fc6798f4187b06516c36bebe9a90b0d1f56ef7680fe6cdd3153d74869c85b8d0"
+zh = "52d1a1b656c9281079122398b54d200a01d25278a3dd0dbcf047dc8b236dd1d3"
+
+["XXZ/periodic/staggeredField/LocalConservedQuantityHierarchy/summary"]
+en = "e2a25ae0146d952ba9cbd23681fe44e4177156affb0b1375c4db262ff9e15cc6"
+zh = "e28aa2ff6ee54100499ae27e97ad1f9049680a1c8b70f3d60b23ce903a197d06"

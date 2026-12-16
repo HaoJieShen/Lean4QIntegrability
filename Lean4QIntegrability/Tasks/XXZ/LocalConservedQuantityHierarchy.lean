@@ -21,6 +21,9 @@ end openFree
 
 namespace periodic
 
+nonrec abbrev staggeredField : Prop :=
+  FailsClaim (Model.restrictSizes XXZ.periodic XXZ.staggeredFieldSizes) LocalConservedQuantityHierarchy.periodic XXZ.staggeredField
+
 nonrec abbrev xx : Prop :=
   Claim XXZ.periodic LocalConservedQuantityHierarchy.periodic XXZ.xx
 

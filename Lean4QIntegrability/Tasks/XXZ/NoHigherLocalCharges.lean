@@ -30,6 +30,9 @@ end openFree
 
 namespace periodic
 
+nonrec abbrev staggeredField : Prop :=
+  Claim (Model.restrictSizes XXZ.periodic XXZ.staggeredFieldSizes) NoHigherLocalCharges.periodic XXZ.staggeredField
+
 nonrec abbrev xx : Prop :=
   FailsClaim XXZ.periodic NoHigherLocalCharges.periodic XXZ.xx
 

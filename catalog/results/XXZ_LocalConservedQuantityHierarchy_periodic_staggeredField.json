@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_LocalConservedQuantityHierarchy_periodic_staggeredField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "e6c0db22c546b2383fadd4bf1ae136cdcb05930e52365bd3968a97166b5d9c02",
+  "proof_sha256": "ddf72a91b7dc3841a5a06da6b668691bccfee64fb8d60a96dfb240ad3300b314",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 329.22,
+  "boundary": "periodic",
+  "condition": "staggeredField",
+  "criterion": "LocalConservedQuantityHierarchy",
+  "expectation": "fails",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.LocalConservedQuantityHierarchy",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.LocalConservedQuantityHierarchy.periodic.staggeredField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.StaggeredField",
+  "proof": "Lean4QIntegrability.Results.XXZ.LocalConservedQuantityHierarchy.periodicStaggeredField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
