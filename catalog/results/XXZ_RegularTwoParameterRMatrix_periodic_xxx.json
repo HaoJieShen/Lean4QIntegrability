@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_RegularTwoParameterRMatrix_periodic_xxx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "7c711ffc0e7ace9bd42bd0bc8f1f97084b4d7c9c7df0dd1341e982f2c992db22",
+  "proof_sha256": "5fa8e29c7d9e89c7f39354a3dae7bc0dab23d2ba3c0469111739fccd16a58e77",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 476.77,
+  "boundary": "periodic",
+  "condition": "xxx",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.RegularTwoParameterRMatrix.periodic.xxx",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.Periodic",
+  "proof": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicXXX",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

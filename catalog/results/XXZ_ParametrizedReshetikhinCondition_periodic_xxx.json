@@ -4,19 +4,19 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
   "challenge_sha256": "71640b838f710f831fb1dc8881964830c62615da0bf3140e37e2ca28a9dc93cd",
-  "proof_sha256": "7c9bbcf20acad608e350d3833f384419f607b1849bf807e554245b232596e1a4",
+  "proof_sha256": "eb2b4c208fd5b21a7ac8aaac7ab4fc13178377ccb10c28d4affdbacff209f217",
   "checks": [
     "compareAt",
     "checkAxioms",
     "leanchecker --from-export"
   ],
-  "seconds": 199.01,
+  "seconds": 561.76,
   "boundary": "periodic",
   "condition": "xxx",
   "criterion": "ParametrizedReshetikhinCondition",
   "derived": {
-    "from": "XXZ_ReshetikhinCondition_periodic_xxx",
-    "relation": "ReshetikhinConditionImpliesParametrizedReshetikhinCondition_periodic"
+    "from": "XXZ_RegularTwoParameterRMatrix_periodic_xxx",
+    "relation": "RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic"
   },
   "expectation": "holds",
   "model": "XXZ",
@@ -25,10 +25,10 @@
   "statement": "Tasks.XXZ.ParametrizedReshetikhinCondition.periodic.xxx",
   "proof_module": [
     "Lean4QIntegrability.Core.Catalog.Relation",
-    "Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.Periodic",
-    "Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.XXX"
+    "Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.Periodic",
+    "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.Periodic"
   ],
-  "proof": "Claim.imply (Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.periodicXXX) (Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
+  "proof": "Claim.imply (Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicXXX) (Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
   "rejected_controls": [
     "sorryAx",
     "unreviewedAssumption",

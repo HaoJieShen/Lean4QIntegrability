@@ -240,3 +240,23 @@ expectation = "fails"
 summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on periodic chains together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
 summary_zh = '由周期链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "RegularTwoParameterRMatrix"
+condition = "staggeredField"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'On the allowed ring $N=2$, the one-site translation $P$ swaps the sites and leaves every periodic bond-density sum $Q_2[a]=a+PaP$ invariant. The exchange terms are invariant, whereas the nonzero staggered field $h_\mathrm{s}(Z_0-Z_1)$ flips sign. Hence $\mathcal D(H)=\varnothing$, so the family lies outside the scope.'
+summary_zh = '在允许的 $N=2$ 周期链上，单格平移 $P$ 交换两个格点，任意周期键密度和 $Q_2[a]=a+PaP$ 均保持不变。交换项不变，而非零交错场 $h_\mathrm{s}(Z_0-Z_1)$ 变号。因此 $\mathcal D(H)=\varnothing$，链族不在适用范围内。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xxx"
+boundary = "periodic"
+expectation = "holds"
+summary = 'At zero field and $\Delta=1$ the bond density is $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$. With $s=u-v$, take the Yang solution $PR=(1-is)(I+2isP)$. It is regular, since $PR=I$ at $u=v$, and its density is $a$ at every real point of the diagonal. Each Pauli factor of $a$ is traceless, so its strict two-site part is $a\ne0$.'
+summary_zh = '在零场且 $\Delta=1$ 处，键密度为 $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$。令 $s=u-v$，取 Yang 解 $PR=(1-is)(I+2isP)$。$u=v$ 时 $PR=I$，故该解正则，且其密度在实对角线上处处等于 $a$。$a$ 的各 Pauli 因子无迹，故其严格两格点部分为 $a\ne0$。'
+scientific_status = "explicit_witness"
