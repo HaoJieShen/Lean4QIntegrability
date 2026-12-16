@@ -1337,8 +1337,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "chiralFullRankNonaxial"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `chiralFullRankNonaxial` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `chiralFullRankNonaxial` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1347,8 +1347,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "chiralRankOneInPlaneField"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `chiralRankOneInPlaneField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `chiralRankOneInPlaneField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1357,8 +1357,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "chiralRankTwoInPlaneField"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `chiralRankTwoInPlaneField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `chiralRankTwoInPlaneField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1367,8 +1367,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "isingMixed"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `isingMixed` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `isingMixed` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1377,8 +1377,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "rankTwoDifferentKernels"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `rankTwoDifferentKernels` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `rankTwoDifferentKernels` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1387,8 +1387,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "xxzOffAxisField"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `xxzOffAxisField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `xxzOffAxisField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1397,8 +1397,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "xyInPlaneComponent"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `xyInPlaneComponent` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `xyInPlaneComponent` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1407,8 +1407,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "xyzNonzeroField"
 boundary = "periodic"
 expectation = "fails"
-summary = 'The canonical bond density places the periodic `xyzNonzeroField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
-summary_zh = '标准键密度使周期 `xyzNonzeroField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+summary = 'The bond density that puts the field on the first site of each directed bond is Hermitian and generates the periodic Hamiltonian, so the family is in scope. The criterion implies the parametrized Reshetikhin condition, so by contraposition the verified failure of that condition on this subdomain rules out the criterion as well.'
+summary_zh = '将磁场放在有向键首端的键密度自伴且生成周期哈密顿量，因此链族在适用范围内。本判据蕴含参数化 Reshetikhin 条件，取逆否，该子域上参数化条件的已验证失效同样排除了本判据。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1417,6 +1417,6 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "isingLongitudinal"
 boundary = "periodic"
 expectation = "holds"
-summary = 'On `isingLongitudinal`, the symmetric rank-one exchange $J=c u u^T$ ($c\ne0$) and collinear field $\mathbf b=t u$ give a Hermitian generating bond density $h$ with commuting adjacent translates $[h_{12},h_{23}]=0$ and nonzero strict two-site part. Hence $C(u,v)=\exp((u-v)ih)$ is entire, regular, satisfies the braid Yang-Baxter equation, and yields $\mathrm{density}(C,t)=h$.'
-summary_zh = '在 `isingLongitudinal` 上，对称秩一交换 $J=c u u^T$ （ $c\ne0$ ）与共线场 $\mathbf b=t u$ 给出相邻平移对易（ $[h_{12},h_{23}]=0$ ）且严格两格点分量非零的自伴键密度 $h$ 。从而 $C(u,v)=\exp((u-v)ih)$ 整解析、正则、满足辫子杨-巴克斯特方程，并给出 $\mathrm{density}(C,t)=h$ 。'
+summary = 'Here $J=c\,\mathbf u\mathbf u^T$ with $c\ne0$ and $\mathbf b=t\mathbf u$. With $S=\mathbf u\cdot\sigma$, the bond density $a=c\,S\otimes S+t\,S\otimes I$ is Hermitian, generates the periodic Hamiltonian, has nonzero strict two-site part and satisfies $[a_{12},a_{23}]=0$. Hence $R(x,y)=P\,e^{i(x-y)a}$ is entire, satisfies $R(z,z)=P$ and the Yang–Baxter equation, and has density $a$ at every real point of the diagonal.'
+summary_zh = '此处 $J=c\,\mathbf u\mathbf u^T$（$c\ne0$），$\mathbf b=t\mathbf u$。记 $S=\mathbf u\cdot\sigma$，键密度 $a=c\,S\otimes S+t\,S\otimes I$ 自伴、生成周期哈密顿量、严格两格点部分非零，且满足 $[a_{12},a_{23}]=0$。因此 $R(x,y)=P\,e^{i(x-y)a}$ 是整函数，满足 $R(z,z)=P$ 和 Yang–Baxter 方程，且其密度在实对角线上处处等于 $a$。'
 scientific_status = "explicit_witness"
