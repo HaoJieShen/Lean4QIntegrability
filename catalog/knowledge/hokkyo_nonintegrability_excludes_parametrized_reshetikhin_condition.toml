@@ -1,0 +1,8 @@
+id = "HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition"
+description = "No periodic chain family in the scope of the Hokkyo nonintegrability criterion both satisfies it and satisfies the parametrized Reshetikhin condition, with no extra hypotheses."
+
+[relation]
+kind = "excludes"
+from = "HokkyoNonintegrability"
+to = "ParametrizedReshetikhinCondition"
+extra_hypotheses = false
