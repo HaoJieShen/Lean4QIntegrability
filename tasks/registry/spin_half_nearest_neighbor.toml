@@ -1330,3 +1330,83 @@ expectation = "fails"
 scientific_status = "explicit_witness"
 summary = 'The rank-one nonsymmetric exchange gives interaction range two. On open chains, every conserved charge of range $k \ge 4$ for $N \ge 4k^2 + 10k + 20$ reduces to range at most $3$: interior local elimination descends to range two on a central window, subtracting a Hamiltonian multiple splits the remainder at a central cut into disjoint segments, and finite-segment commutant classification (including controlled-$Z$ induction) places both boundary remainders in range at most $3 \le k - 1$.'
 summary_zh = '秩一非对称交换给出相互作用范围二。在开链上，对 $k \ge 4$ 与 $N \ge 4k^2 + 10k + 20$ ，每个该范围守恒量都降到至多 $3$ ：内部局域消元在中心窗口内降到范围二，减去哈密顿量倍数后在中心切点分裂为两段不相交开链，有限段对易子分类（含受控 $Z$ 归纳）将两端余项限定在范围至多 $3 \le k - 1$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "rankTwoDifferentKernels"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends and rank-two exchange with distinct null lines, leading order-$(k+1)$ commutator equations force every top range-$k$ density into a scalar multiple $c\,C^{(k)}$ of the nested exchange string. Consecutive window differences at order $k$ project into the single-window obstruction quotient, where the cofactor gap separates the exchange double commutator from $[h_0,h_1]$ and forces $c=0$ at every $k\ge3$.'
+summary_zh = '在具有不同左右零线的秩二交换开链上，主导 $(k+1)$ 阶对易方程迫使最高范围 $k$ 密度成为嵌套交换串的标量倍 $c\,C^{(k)}$ 。在 $k$ 阶取相邻窗口差分并投影至单窗口障碍商，余子式间隙将交换二重对易子与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "rankTwoDifferentKernels"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `rankTwoDifferentKernels` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `rankTwoDifferentKernels` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xyzNonzeroField"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends, invertible simple-spectrum symmetric exchange and any nonzero uniform field give a nonzero field torque on the exchange matrix. The open-chain extension recursion fixes the top range-$k$ part into $c\,C^{(k)}$ and reduces order $k$ to the single-window three-site quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，可逆单谱对称交换与任意非零均匀磁场对交换矩阵产生非零力矩。开链扩张递推将最高范围 $k$ 部分固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到单窗口三格点商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xyzNonzeroField"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `xyzNonzeroField` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `xyzNonzeroField` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "xxzOffAxisField"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends, invertible XXZ exchange with an off-axis uniform field produces a nonzero field torque on the exchange matrix. The open-chain extension recursion fixes the top range-$k$ part into $c\,C^{(k)}$ and reduces order $k$ to the single-window three-site quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，可逆 XXZ 交换与偏轴均匀磁场对交换矩阵产生非零力矩。开链扩张递推将最高范围 $k$ 部分固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到单窗口三格点商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "xxzOffAxisField"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `xxzOffAxisField` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `xxzOffAxisField` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "chiralFullRankNonaxial"
+boundary = "openFree"
+expectation = "holds"
+summary = 'On open chains with free ends, invertible chiral exchange that is either nonnormal or normal with a nonaxial field reduces any range-$k$ charge via open-chain extension recursion to $c\,C^{(k)}$ and the single-window three-site obstruction quotient. Nonnormality separates the exchange double commutator from $[h_0,h_1]$ on the middle-identity slice, while a nonaxial field separates the torque class via trace orthogonality against $J^{-1}$, forcing $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，非正规或正规偏轴磁场下的可逆手性交换通过开链扩张递推将任意范围 $k$ 守恒量约化为 $c\,C^{(k)}$ 与单窗口三格点障碍商。非正规性在中间恒等切片上将交换二重对易子与 $[h_0,h_1]$ 分离，偏轴磁场则借由对 $J^{-1}$ 的迹正交性分离力矩障碍类，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "chiralFullRankNonaxial"
+boundary = "openFree"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the `chiralFullRankNonaxial` subdomain.'
+summary_zh = '由自由端开链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合 `chiralFullRankNonaxial` 子域上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
