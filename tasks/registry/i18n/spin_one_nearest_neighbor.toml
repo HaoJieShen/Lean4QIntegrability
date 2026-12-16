@@ -46,6 +46,14 @@ zh = "4b357a006cd898f3c4ebe700d18239b8539af1c22229272d45dd26ae1ae8af37"
 en = "0989f2bde9850e184b784620013293256020dbb70123b77f3104e0b5fe20d6c7"
 zh = "7f5df943d95dac2433a039fe1d142432bbaae9078a043d47bd8e7625509b16c7"
 
+["SpinOneNearestNeighbor/periodic/freeSpins/HokkyoNonintegrability/summary"]
+en = "c0b48d27a489d5b1c0e717902f4c6773dd0d8afcc4ee91eae4ee6c4d437d1baa"
+zh = "a2ea53a07aa6d5c60d518f3b8ac5ab52544c06d15bed13039a2f362a66968525"
+
+["SpinOneNearestNeighbor/periodic/rankOneCommonProjector/HokkyoNonintegrability/summary"]
+en = "81ddca18c3f1587d783a5703a8d643c5359da935fef6d62a77201d5629fdca88"
+zh = "55c6377e6777bf462c2bc111322adb7114108ec3760d8b068ea07d45468e2998"
+
 ["SpinOneNearestNeighbor/periodic/freeSpins/GeneralizedReshetikhinCondition/summary"]
 en = "66e673e8d572a55f786414f2604a50c80b54b0c544ddc31c4315c2c5c34aaf74"
 zh = "e1152250163f250aa53a872c354795a7f9951946bd1654153e000dae773f3bef"
