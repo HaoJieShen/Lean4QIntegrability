@@ -247,8 +247,8 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "staggeredField"
 boundary = "periodic"
 expectation = "not_applicable"
-summary = 'On the allowed even ring $N=2$, swapping sites preserves every periodic bond-density sum while flipping the nonzero staggered field $h_s(Z_0-Z_1)$. Hence no bond density represents the family, refuting `ReshetikhinCondition.Applicable` and therefore `RegularTwoParameterRMatrix.Applicable`.'
-summary_zh = '在允许的偶数长度 $N=2$ 上，交换两格点保持任意周期键密度之和不变，却使非零交错场 $h_s(Z_0-Z_1)$ 变号。因此不存在表示该链族的键密度，否定 `ReshetikhinCondition.Applicable` ，从而否定 `RegularTwoParameterRMatrix.Applicable` 。'
+summary = 'On the allowed ring $N=2$, the one-site translation $P$ swaps the sites and leaves every periodic bond-density sum $Q_2[a]=a+PaP$ invariant. The exchange terms are invariant, whereas the nonzero staggered field $h_\mathrm{s}(Z_0-Z_1)$ flips sign. Hence $\mathcal D(H)=\varnothing$, so the family lies outside the scope.'
+summary_zh = '在允许的 $N=2$ 周期链上，单格平移 $P$ 交换两个格点，任意周期键密度和 $Q_2[a]=a+PaP$ 均保持不变。交换项不变，而非零交错场 $h_\mathrm{s}(Z_0-Z_1)$ 变号。因此 $\mathcal D(H)=\varnothing$，链族不在适用范围内。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -257,6 +257,6 @@ criterion = "RegularTwoParameterRMatrix"
 condition = "xxx"
 boundary = "periodic"
 expectation = "holds"
-summary = 'At zero field and $\Delta=1$, the one-site periodic XXZ Hamiltonian is Hermitian, and for every $N\ge2$ the ring agrees with `SpinHalfNearestNeighbor.periodic` at $J=I$ and $\mathbf b=0$. The analytic Yang $R$-matrix witness from `SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicXXX` therefore transfers directly.'
-summary_zh = '在零场且 $\Delta=1$ 处，单格点周期 XXZ 哈密顿量自伴，且对每个 $N\ge2$ 该周期链与 $J=I$ 、 $\mathbf b=0$ 的 `SpinHalfNearestNeighbor.periodic` 一致。因此 `SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicXXX` 中的解析 Yang $R$-矩阵见证直接适用。'
+summary = 'At zero field and $\Delta=1$ the bond density is $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$. With $s=u-v$, take the Yang solution $PR=(1-is)(I+2isP)$. It is regular, since $PR=I$ at $u=v$, and its density is $a$ at every real point of the diagonal. Each Pauli factor of $a$ is traceless, so its strict two-site part is $a\ne0$.'
+summary_zh = '在零场且 $\Delta=1$ 处，键密度为 $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$。令 $s=u-v$，取 Yang 解 $PR=(1-is)(I+2isP)$。$u=v$ 时 $PR=I$，故该解正则，且其密度在实对角线上处处等于 $a$。$a$ 的各 Pauli 因子无迹，故其严格两格点部分为 $a\ne0$。'
 scientific_status = "explicit_witness"
