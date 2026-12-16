@@ -41,3 +41,7 @@ zh = "52ae7717f4daed388c2053fafb8b14cdac2572d9b8eb8c66cb9df60ce8560d00"
 ["SpinOneNearestNeighbor/periodic/rankOneCommonProjector/ThreeLocalConservedQuantity/summary"]
 en = "4e45bfe1c9239b787d988116d2c57e2ebaaf5fcedd79571fdf99f74e3a124211"
 zh = "4b357a006cd898f3c4ebe700d18239b8539af1c22229272d45dd26ae1ae8af37"
+
+["SpinOneNearestNeighbor/periodic/freeSpins/RegularTwoParameterRMatrix/summary"]
+en = "0989f2bde9850e184b784620013293256020dbb70123b77f3104e0b5fe20d6c7"
+zh = "7f5df943d95dac2433a039fe1d142432bbaae9078a043d47bd8e7625509b16c7"
