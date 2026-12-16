@@ -45,6 +45,7 @@ zh = "ba56c78b7a96777785423904c11963d2754cf4edce54f7aedcbc714b2f32890b"
 ["SpinHalfNearestNeighbor/openFree/chiralFullRankAxial/NoHigherLocalCharges/summary"]
 en = "f591734bff2ed48aa8bed8fb2600c35b29ae9516ec16b0f659f14850c77ec207"
 zh = "f173685be64c3425510b8624063616e6623f423b6bb11ca013228381bcbf06b1"
+
 ["SpinHalfNearestNeighbor/openFree/isingTransverse/LocalConservedQuantityHierarchy/summary"]
 en = "6d9ada22810c780abec6d00e2c699d8fb572678a06c06325762692eaba1827f1"
 zh = "64e8f127c5ffe0ce1c22609fac0cc3d6cb37aca4bf6e90ede0bb6a1211b1de9a"
@@ -552,6 +553,7 @@ zh = "e49e1da7eb542e5fdaa20ef01d8f44f042aca53c19fa62780185977851692ce4"
 ["SpinHalfNearestNeighbor/periodic/chiralPlanarNormalField/ParametrizedReshetikhinCondition/summary"]
 en = "80fbaf1abccf59e92b46021d0fa51d6b004cb142b253e3c483a57aea6128ba50"
 zh = "c4c99f3612cec76b509c0224b07e1f0aab6842243421452d99e018f5914a3071"
+
 ["SpinHalfNearestNeighbor/openFree/xyInPlaneComponent/NoHigherLocalCharges/summary"]
 en = "2be088c4bbe5e04ddab9e7d3dceefd3ccda26f718ff494ed8209aa9d67f79292"
 zh = "24e5a818224203cf489d97d3de977c70fe0ae1a871a49f2c6f403a3def8d2bcc"
@@ -575,3 +577,7 @@ zh = "0fd29fa0a899b421775a8d0f7b021d9a2ce09e1be53f8a4414562f55efd5c8e5"
 ["SpinHalfNearestNeighbor/periodic/freeSpins/RegularTwoParameterRMatrix/summary"]
 en = "e79d53e2b5eaf0da9a2fe5d0aba13d6ff1c0bb335f4500f50b8065261bc641b1"
 zh = "c8f7ff7ac264c962062192216f05c2e97f568e4ba0e8d1717335743d0270b602"
+
+["SpinHalfNearestNeighbor/openFree/chiralRankOneInPlaneField/LocalConservedQuantityHierarchy/summary"]
+en = "232a117beeb1d88486cba83d4378dbc7db083de84842f1eb569dd9ee8e76c3ad"
+zh = "514ae9b849ec47305b102615c91c87653ed21c4aa0204943b6d9546ec03d9b89"

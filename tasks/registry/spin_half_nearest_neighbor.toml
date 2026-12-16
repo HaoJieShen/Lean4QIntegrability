@@ -1320,3 +1320,13 @@ expectation = "fails"
 summary = 'Placing the field term on the first site of each bond gives a common density for the family. The strict two-site part of every such density equals the exchange term, which vanishes for free spins. Hence no witness satisfies clause (4).'
 summary_zh = '把磁场项放在每个键的第一个格点上即得链族的共同密度。任一代表密度的严格两格点投影均等于交换项，对自由自旋该项为零。因此没有见证能满足第 (4) 项。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+boundary = "openFree"
+condition = "chiralRankOneInPlaneField"
+criterion = "LocalConservedQuantityHierarchy"
+expectation = "fails"
+scientific_status = "explicit_witness"
+summary = 'The rank-one nonsymmetric exchange gives interaction range two. On open chains, every conserved charge of range $k \ge 4$ for $N \ge 4k^2 + 10k + 20$ reduces to range at most $3$: interior local elimination descends to range two on a central window, subtracting a Hamiltonian multiple splits the remainder at a central cut into disjoint segments, and finite-segment commutant classification (including controlled-$Z$ induction) places both boundary remainders in range at most $3 \le k - 1$.'
+summary_zh = '秩一非对称交换给出相互作用范围二。在开链上，对 $k \ge 4$ 与 $N \ge 4k^2 + 10k + 20$ ，每个该范围守恒量都降到至多 $3$ ：内部局域消元在中心窗口内降到范围二，减去哈密顿量倍数后在中心切点分裂为两段不相交开链，有限段对易子分类（含受控 $Z$ 归纳）将两端余项限定在范围至多 $3 \le k - 1$ 。'
