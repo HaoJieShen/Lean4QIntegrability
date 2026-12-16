@@ -581,3 +581,11 @@ zh = "c8f7ff7ac264c962062192216f05c2e97f568e4ba0e8d1717335743d0270b602"
 ["SpinHalfNearestNeighbor/openFree/chiralRankOneInPlaneField/LocalConservedQuantityHierarchy/summary"]
 en = "232a117beeb1d88486cba83d4378dbc7db083de84842f1eb569dd9ee8e76c3ad"
 zh = "514ae9b849ec47305b102615c91c87653ed21c4aa0204943b6d9546ec03d9b89"
+
+["SpinHalfNearestNeighbor/openFree/isingMixed/NoHigherLocalCharges/summary"]
+en = "bae00b11ea3689fe5b0ea74ceb5a8cfb29df016e5957e7a52e7289bbba136997"
+zh = "0011790d9af74bf71cdc16e1d98e42256a074d9f9738d5449756820228b40c52"
+
+["SpinHalfNearestNeighbor/openFree/isingMixed/LocalConservedQuantityHierarchy/summary"]
+en = "d5abc3b962acc4d29720f9e0a63300afda1c7cb29b875f238e85496036c9e12c"
+zh = "0e9b5cb41ea747978f38b90c36b7005300b2de3d2ffe67ac392fac3bc718cf0c"

@@ -1330,3 +1330,23 @@ expectation = "fails"
 scientific_status = "explicit_witness"
 summary = 'The rank-one nonsymmetric exchange gives interaction range two. On open chains, every conserved charge of range $k \ge 4$ for $N \ge 4k^2 + 10k + 20$ reduces to range at most $3$: interior local elimination descends to range two on a central window, subtracting a Hamiltonian multiple splits the remainder at a central cut into disjoint segments, and finite-segment commutant classification (including controlled-$Z$ induction) places both boundary remainders in range at most $3 \le k - 1$.'
 summary_zh = '秩一非对称交换给出相互作用范围二。在开链上，对 $k \ge 4$ 与 $N \ge 4k^2 + 10k + 20$ ，每个该范围守恒量都降到至多 $3$ ：内部局域消元在中心窗口内降到范围二，减去哈密顿量倍数后在中心切点分裂为两段不相交开链，有限段对易子分类（含受控 $Z$ 归纳）将两端余项限定在范围至多 $3 \le k - 1$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "NoHigherLocalCharges"
+condition = "isingMixed"
+boundary = "openFree"
+expectation = "holds"
+summary = 'Conjugating to the canonical mixed-field Ising axis form preserves open-chain locality. For each $k>2$ and $N\ge 3k+4$, open-window localization away from the missing closing bond rules out all transverse-endpoint and off-exceptional one-Z words at every open window, and finite-horizon local cascades eliminate the remaining exceptional one-Z and double-Z amplitudes, forcing every range-$k$ open-chain charge into range two.'
+summary_zh = '共轭化为标准混合场伊辛轴形式保持开链局域性。对每个 $k>2$ 与 $N\ge 3k+4$，避开缺失闭合键的开窗局域化在每个开窗上排除所有横向端点及非例外单 Z 词，再由有限视界局域级联消去剩余例外单 Z 与双 Z 振幅，从而将每个范围 $k$ 的开链守恒量压回范围二以内。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "isingMixed"
+boundary = "openFree"
+expectation = "fails"
+summary = 'The first charge of a local hierarchy would have a fixed exact range $k>2$ on all sufficiently large open chains. At any such size with $N\ge 3k+4$, the open-chain absence result proved for this subdomain rules out that range.'
+summary_zh = '局域层级的第一阶须在所有充分长的开链上具有固定的确切范围 $k>2$。其中每个满足 $N\ge 3k+4$ 的链长上，本子域已证明的开链不存在性结果都排除了这一范围。'
+scientific_status = "explicit_witness"
