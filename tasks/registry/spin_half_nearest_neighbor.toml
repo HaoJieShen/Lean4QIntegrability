@@ -1337,9 +1337,12 @@ criterion = "NoHigherLocalCharges"
 condition = "isingMixed"
 boundary = "openFree"
 expectation = "holds"
-summary = 'Conjugating to the canonical mixed-field Ising axis form preserves open-chain locality. For each $k>2$ and $N\ge 3k+4$, open-window localization away from the missing closing bond rules out all transverse-endpoint and off-exceptional one-Z words at every open window, and finite-horizon local cascades eliminate the remaining exceptional one-Z and double-Z amplitudes, forcing every range-$k$ open-chain charge into range two.'
-summary_zh = '共轭化为标准混合场伊辛轴形式保持开链局域性。对每个 $k>2$ 与 $N\ge 3k+4$，避开缺失闭合键的开窗局域化在每个开窗上排除所有横向端点及非例外单 Z 词，再由有限视界局域级联消去剩余例外单 Z 与双 Z 振幅，从而将每个范围 $k$ 的开链守恒量压回范围二以内。'
-scientific_status = "explicit_witness"
+summary = 'For each $k>2$, the cited theorem gives $B(k)=2k$; the proof accepted here takes the larger $B(k)=3k+4$. On every free-end chain of length $N\ge B(k)$, every conserved operator of range at most $k$ has range at most two.'
+summary_zh = '对每个 $k>2$，所引定理给出 $B(k)=2k$，本库已验收的证明取较大的 $B(k)=3k+4$。在每个链长 $N\ge B(k)$ 的自由端开链上，范围至多为 $k$ 的守恒算符均可写在范围二以内。'
+scientific_status = "known_theorem"
+reference = "Chiba2024"
+locator = "§ V.A, Eqs. (130)–(132)"
+url = "https://arxiv.org/pdf/2307.16703v3#page=10"
 
 [[task]]
 model = "SpinHalfNearestNeighbor"
@@ -1349,4 +1352,7 @@ boundary = "openFree"
 expectation = "fails"
 summary = 'The first charge of a local hierarchy would have a fixed exact range $k>2$ on all sufficiently large open chains. At any such size with $N\ge 3k+4$, the open-chain absence result proved for this subdomain rules out that range.'
 summary_zh = '局域层级的第一阶须在所有充分长的开链上具有固定的确切范围 $k>2$。其中每个满足 $N\ge 3k+4$ 的链长上，本子域已证明的开链不存在性结果都排除了这一范围。'
-scientific_status = "explicit_witness"
+scientific_status = "known_theorem"
+reference = "Chiba2024"
+locator = "§ V.A, Eqs. (130)–(132)"
+url = "https://arxiv.org/pdf/2307.16703v3#page=10"
