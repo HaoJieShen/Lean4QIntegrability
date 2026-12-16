@@ -1330,3 +1330,93 @@ expectation = "fails"
 scientific_status = "explicit_witness"
 summary = 'The rank-one nonsymmetric exchange gives interaction range two. On open chains, every conserved charge of range $k \ge 4$ for $N \ge 4k^2 + 10k + 20$ reduces to range at most $3$: interior local elimination descends to range two on a central window, subtracting a Hamiltonian multiple splits the remainder at a central cut into disjoint segments, and finite-segment commutant classification (including controlled-$Z$ induction) places both boundary remainders in range at most $3 \le k - 1$.'
 summary_zh = '秩一非对称交换给出相互作用范围二。在开链上，对 $k \ge 4$ 与 $N \ge 4k^2 + 10k + 20$ ，每个该范围守恒量都降到至多 $3$ ：内部局域消元在中心窗口内降到范围二，减去哈密顿量倍数后在中心切点分裂为两段不相交开链，有限段对易子分类（含受控 $Z$ 归纳）将两端余项限定在范围至多 $3 \le k - 1$ 。'
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "chiralFullRankNonaxial"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `chiralFullRankNonaxial` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `chiralFullRankNonaxial` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "chiralRankOneInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `chiralRankOneInPlaneField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `chiralRankOneInPlaneField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "chiralRankTwoInPlaneField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `chiralRankTwoInPlaneField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `chiralRankTwoInPlaneField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "isingMixed"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `isingMixed` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `isingMixed` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "rankTwoDifferentKernels"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `rankTwoDifferentKernels` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `rankTwoDifferentKernels` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xxzOffAxisField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `xxzOffAxisField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `xxzOffAxisField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xyInPlaneComponent"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `xyInPlaneComponent` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `xyInPlaneComponent` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "xyzNonzeroField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The canonical bond density places the periodic `xyzNonzeroField` family in scope, and `ParametrizedReshetikhinCondition` already fails on this subdomain. By the verified implication `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition`, `RegularTwoParameterRMatrix` fails here as well.'
+summary_zh = '标准键密度使周期 `xyzNonzeroField` 链族处于适用范围内，且该子域上已证 `ParametrizedReshetikhinCondition` 不成立。由已验证蕴含定理 `RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition` 取逆否，直接推出 `RegularTwoParameterRMatrix` 在此同样不成立。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinHalfNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "isingLongitudinal"
+boundary = "periodic"
+expectation = "holds"
+summary = 'On `isingLongitudinal`, the symmetric rank-one exchange $J=c u u^T$ ($c\ne0$) and collinear field $\mathbf b=t u$ give a Hermitian generating bond density $h$ with commuting adjacent translates $[h_{12},h_{23}]=0$ and nonzero strict two-site part. Hence $C(u,v)=\exp((u-v)ih)$ is entire, regular, satisfies the braid Yang-Baxter equation, and yields $\mathrm{density}(C,t)=h$.'
+summary_zh = '在 `isingLongitudinal` 上，对称秩一交换 $J=c u u^T$ （ $c\ne0$ ）与共线场 $\mathbf b=t u$ 给出相邻平移对易（ $[h_{12},h_{23}]=0$ ）且严格两格点分量非零的自伴键密度 $h$ 。从而 $C(u,v)=\exp((u-v)ih)$ 整解析、正则、满足辫子杨-巴克斯特方程，并给出 $\mathrm{density}(C,t)=h$ 。'
+scientific_status = "explicit_witness"

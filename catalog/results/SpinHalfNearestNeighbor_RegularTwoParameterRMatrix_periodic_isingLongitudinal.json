@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_RegularTwoParameterRMatrix_periodic_isingLongitudinal",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "776c5ad0c9289ff31ea9ea9c9d77042be9ba91318ec1b552be68b89c5360d683",
+  "proof_sha256": "fc3aa451b83ea6fa0a52ce8200ffe5040f8158e6f2cf31d6653f7fe28bb3c8a1",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 232.25,
+  "boundary": "periodic",
+  "condition": "isingLongitudinal",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "holds",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodic.isingLongitudinal",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.Subdomains",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicIsingLongitudinal",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
