@@ -220,3 +220,23 @@ expectation = "fails"
 summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on open chains with free ends together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
 summary_zh = '由自由端点开放链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "NoHigherLocalCharges"
+condition = "staggeredField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'On even rings $N\ge2k+2$ with $h_s\Delta\ne0$, the one-local staggered field preserves the leading order-$(k+1)$ commutator equations of the invertible XXZ exchange, forcing the top range-$k$ part into a scalar multiple $c\,C^{(k)}$ of the nested bond sum. Taking $\sum_j(-1)^j$ at order $k$ cancels the translation-invariant XXZ term and yields a nonzero staggered insertion class in the signed extension quotient, forcing $c=0$ for every $k\ge3$.'
+summary_zh = '在 $h_s\Delta\ne0$ 的偶数长环 $N\ge2k+2$ 上，单格点交错场不改变可逆 XXZ 交换的主导 $(k+1)$ 阶对易方程，迫使任意守恒量的最高范围 $k$ 部分成为嵌套键和的标量倍 $c\,C^{(k)}$ 。在 $k$ 阶取交错和 $\sum_j(-1)^j$ 消去平移不变的 XXZ 项，并在带符号扩张商中给出非零的交错插入障碍类，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "LocalConservedQuantityHierarchy"
+condition = "staggeredField"
+boundary = "periodic"
+expectation = "fails"
+summary = 'Follows from the exclusion between `LocalConservedQuantityHierarchy` and `NoHigherLocalCharges` on periodic chains together with the absence of higher local charges on the even-size staggered-field XXZ subdomain ($h_s\Delta\ne0$).'
+summary_zh = '由周期链上 `LocalConservedQuantityHierarchy` 与 `NoHigherLocalCharges` 的互斥关系，结合偶数长交错场 XXZ 子域（ $h_s\Delta\ne0$ ）上不存在高阶局域守恒量直接推出。'
+scientific_status = "explicit_witness"
