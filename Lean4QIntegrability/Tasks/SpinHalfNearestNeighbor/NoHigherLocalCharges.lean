@@ -25,6 +25,9 @@ nonrec abbrev freeSpins : Prop :=
 nonrec abbrev isingLongitudinal : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingLongitudinal
 
+nonrec abbrev isingMixed : Prop :=
+  Claim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingMixed
+
 nonrec abbrev isingTransverse : Prop :=
   FailsClaim SpinHalfNearestNeighbor.openFree NoHigherLocalCharges.openFree SpinHalfNearestNeighbor.isingTransverse
 

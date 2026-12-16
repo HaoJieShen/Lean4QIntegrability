@@ -617,3 +617,11 @@ zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
 ["SpinHalfNearestNeighbor/periodic/isingLongitudinal/RegularTwoParameterRMatrix/summary"]
 en = "11a5c01a90fdf6fbc2889073f7ee667e2bcf19da1dc113ae6c17dfcbe1d9f9ef"
 zh = "090451ea931fac1757a54179af4e59a30d3fd5c33b26b5ab80313a11495f28be"
+
+["SpinHalfNearestNeighbor/openFree/isingMixed/NoHigherLocalCharges/summary"]
+en = "f147abf2309ad875c4286f4e524f22c8232c6291479d9ebbb5eb969ec66b90f3"
+zh = "f424abe8638e8e1dea1052c3a080a5d4c6b988d3d4265b4178194f3d1bb83ab9"
+
+["SpinHalfNearestNeighbor/openFree/isingMixed/LocalConservedQuantityHierarchy/summary"]
+en = "d5abc3b962acc4d29720f9e0a63300afda1c7cb29b875f238e85496036c9e12c"
+zh = "0e9b5cb41ea747978f38b90c36b7005300b2de3d2ffe67ac392fac3bc718cf0c"
