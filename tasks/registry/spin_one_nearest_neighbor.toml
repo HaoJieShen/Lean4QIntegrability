@@ -117,3 +117,23 @@ expectation = "fails"
 summary = 'The single-site potential bond density places the periodic `freeSpins` family in scope. Because the two-site coupling vanishes ($K=0$), every periodic bond density has vanishing strict two-site part ($h^{(2)}=0$), violating the nonzero strict-part requirement of `RegularTwoParameterRMatrix`.'
 summary_zh = '单格点势键密度使周期 `freeSpins` 链族处于适用范围内。由于两格点耦合为零（ $K=0$ ），任意周期键密度的严格两格点分量均为零（ $h^{(2)}=0$ ），违反了 `RegularTwoParameterRMatrix` 的非零严格两格点分量要求。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'On `freeSpins` the two-site coupling vanishes ($K=0$), so every periodic bond density has vanishing strict two-site part ($u=0$). Since $u$ commutes with $S^z\otimes I$ while $S^z\ne0$ is traceless, `InjectiveInteraction u` fails and the family lies outside the scope.'
+summary_zh = '在 `freeSpins` 上两格点耦合为零（ $K=0$ ），故任一周期键密度的严格两格点分量均为零（ $u=0$ ）。由于 $u$ 与 $S^z\otimes I$ 对易而 $S^z\ne0$ 无迹，不满足 `InjectiveInteraction u` ，链族不在适用范围内。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "HokkyoNonintegrability"
+condition = "rankOneCommonProjector"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'Every periodic bond density on `rankOneCommonProjector` has rank-one strict two-site part $u=c S^n\otimes S^n$ ($c\ne0$), where $S^n\ne0$ is traceless. Because $u$ commutes with $S^n\otimes I$, `InjectiveInteraction u` fails and the family lies outside the scope.'
+summary_zh = '在 `rankOneCommonProjector` 上，任一周期键密度的严格两格点分量均为秩一形式 $u=c S^n\otimes S^n$ （ $c\ne0$ ），其中 $S^n\ne0$ 无迹。由于 $u$ 与 $S^n\otimes I$ 对易，不满足 `InjectiveInteraction u` ，链族不在适用范围内。'
+scientific_status = "explicit_witness"
