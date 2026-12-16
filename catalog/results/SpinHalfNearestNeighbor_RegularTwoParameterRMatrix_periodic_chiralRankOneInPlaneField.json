@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_RegularTwoParameterRMatrix_periodic_chiralRankOneInPlaneField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "956afea923729190243964d4c26970657b26d4bc15f4091603618590ae94245f",
+  "proof_sha256": "11e0158bb6c0b84606f56aeb477b34a22543043bcf0637e54ba5d877164de51e",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 254.12,
+  "boundary": "periodic",
+  "condition": "chiralRankOneInPlaneField",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodic.chiralRankOneInPlaneField",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.Subdomains",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.RegularTwoParameterRMatrix.periodicChiralRankOneInPlaneField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

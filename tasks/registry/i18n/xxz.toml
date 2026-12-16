@@ -73,3 +73,11 @@ zh = "52d1a1b656c9281079122398b54d200a01d25278a3dd0dbcf047dc8b236dd1d3"
 ["XXZ/periodic/staggeredField/LocalConservedQuantityHierarchy/summary"]
 en = "e2a25ae0146d952ba9cbd23681fe44e4177156affb0b1375c4db262ff9e15cc6"
 zh = "e28aa2ff6ee54100499ae27e97ad1f9049680a1c8b70f3d60b23ce903a197d06"
+
+["XXZ/periodic/staggeredField/RegularTwoParameterRMatrix/summary"]
+en = "99c2c586d091057a9b7d67bfdd3b81bd0e35f52d03a42ef065eab78080dfe10f"
+zh = "4b57c5cdfc740a931d140c782a59c6ee6e06d20fd0480a385590d664ec8473a0"
+
+["XXZ/periodic/xxx/RegularTwoParameterRMatrix/summary"]
+en = "109398919fee8c1f3e1fc27c7775e6e8a9d8e8ce3481e81ffef64bc5ac9c4567"
+zh = "fd2be83aac58aee95d0a855d4f12d55b9bae1410e61bc290a81b60d3bdbf6eaf"

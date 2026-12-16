@@ -21,6 +21,10 @@ Formulas and theorems are numbered as in: arXiv v3.
 
 Cited by: [Uniform nearest-neighbor spin-1/2 chain](../models/spin_half_nearest_neighbor.md) · [Absence of local conserved quantities beyond the interaction range](../criteria/no_higher_local_charges.md)
 
+Expected results:
+- [`SpinHalfNearestNeighbor` × `isingMixed` × `NoHigherLocalCharges` (`openFree`), § V.A, Eqs. (130)–(132)](https://arxiv.org/pdf/2307.16703v3#page=10)
+- [`SpinHalfNearestNeighbor` × `isingMixed` × `LocalConservedQuantityHierarchy` (`openFree`), § V.A, Eqs. (130)–(132)](https://arxiv.org/pdf/2307.16703v3#page=10)
+
 ## de Leeuw et al. 2020
 
 `deLeeuw2020` · Marius de Leeuw, Chiara Paletta, Anton Pribytok, Ana L. Retore and Paul Ryan. *Classifying nearest-neighbour interactions and deformations of AdS*. Physical Review Letters 125, 031604 (2020). · [doi:10.1103/PhysRevLett.125.031604](https://doi.org/10.1103/PhysRevLett.125.031604) · [arXiv:2003.04332](https://arxiv.org/abs/2003.04332)

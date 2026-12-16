@@ -10,11 +10,38 @@ namespace Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.RegularTwoParameterR
 
 namespace periodic
 
+nonrec abbrev chiralFullRankNonaxial : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.chiralFullRankNonaxial
+
+nonrec abbrev chiralRankOneInPlaneField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.chiralRankOneInPlaneField
+
+nonrec abbrev chiralRankTwoInPlaneField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.chiralRankTwoInPlaneField
+
 nonrec abbrev freeSpins : Prop :=
   FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.freeSpins
 
+nonrec abbrev isingLongitudinal : Prop :=
+  Claim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.isingLongitudinal
+
+nonrec abbrev isingMixed : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.isingMixed
+
+nonrec abbrev rankTwoDifferentKernels : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.rankTwoDifferentKernels
+
 nonrec abbrev xxx : Prop :=
   Claim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.xxx
+
+nonrec abbrev xxzOffAxisField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.xxzOffAxisField
+
+nonrec abbrev xyInPlaneComponent : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.xyInPlaneComponent
+
+nonrec abbrev xyzNonzeroField : Prop :=
+  FailsClaim SpinHalfNearestNeighbor.periodic RegularTwoParameterRMatrix.criterion SpinHalfNearestNeighbor.xyzNonzeroField
 
 end periodic
 
