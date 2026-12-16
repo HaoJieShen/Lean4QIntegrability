@@ -117,3 +117,23 @@ expectation = "fails"
 summary = 'The single-site potential bond density places the periodic `freeSpins` family in scope. Because the two-site coupling vanishes ($K=0$), every periodic bond density has vanishing strict two-site part ($h^{(2)}=0$), violating the nonzero strict-part requirement of `RegularTwoParameterRMatrix`.'
 summary_zh = '单格点势键密度使周期 `freeSpins` 链族处于适用范围内。由于两格点耦合为零（ $K=0$ ），任意周期键密度的严格两格点分量均为零（ $h^{(2)}=0$ ），违反了 `RegularTwoParameterRMatrix` 的非零严格两格点分量要求。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "not_applicable"
+summary = 'On `freeSpins` the two-site coupling vanishes ($K=0$), so every periodic bond density has vanishing strict two-site part ($h^{(2)}=0$). The family therefore lies outside the scope of the generalized Reshetikhin condition.'
+summary_zh = '在 `freeSpins` 上两格点耦合为零（ $K=0$ ），故任一周期键密度的严格两格点分量均为零（ $h^{(2)}=0$ ），因此该链族不在广义 Reshetikhin 条件的适用范围内。'
+scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "GeneralizedReshetikhinCondition"
+condition = "rankOneCommonProjector"
+boundary = "periodic"
+expectation = "fails"
+summary = 'On `rankOneCommonProjector`, the canonical bond density has nonzero strict two-site part $u=c S^n\otimes S^n$ ($c\ne0$), placing the family in scope. Because adjacent rank-one bonds commute ($[u_{12},u_{23}]=0$), for every two-site correction $A$ the candidate charge $Q_N^{(3)}(A)$ lies in $\mathcal{L}_{N,2}^{\mathrm{per}}$ and never has exact range three.'
+summary_zh = '在 `rankOneCommonProjector` 上，标准键密度的严格两格点分量为非零秩一形式 $u=c S^n\otimes S^n$ （ $c\ne0$ ），链族处于适用范围内。由于相邻秩一键对易（ $[u_{12},u_{23}]=0$ ），对任意两格点修正 $A$ ，候选守恒量 $Q_N^{(3)}(A)$ 均落入 $\mathcal{L}_{N,2}^{\mathrm{per}}$ 而不可能具有确切范围三。'
+scientific_status = "explicit_witness"

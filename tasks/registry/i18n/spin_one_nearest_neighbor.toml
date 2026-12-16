@@ -45,3 +45,11 @@ zh = "4b357a006cd898f3c4ebe700d18239b8539af1c22229272d45dd26ae1ae8af37"
 ["SpinOneNearestNeighbor/periodic/freeSpins/RegularTwoParameterRMatrix/summary"]
 en = "0989f2bde9850e184b784620013293256020dbb70123b77f3104e0b5fe20d6c7"
 zh = "7f5df943d95dac2433a039fe1d142432bbaae9078a043d47bd8e7625509b16c7"
+
+["SpinOneNearestNeighbor/periodic/freeSpins/GeneralizedReshetikhinCondition/summary"]
+en = "66e673e8d572a55f786414f2604a50c80b54b0c544ddc31c4315c2c5c34aaf74"
+zh = "e1152250163f250aa53a872c354795a7f9951946bd1654153e000dae773f3bef"
+
+["SpinOneNearestNeighbor/periodic/rankOneCommonProjector/GeneralizedReshetikhinCondition/summary"]
+en = "82be096c3d88c9be0d9d690eb7c0c3b2b102f7bde3fa475ad50f26157834ab33"
+zh = "708a8820cb476bf271296349c33c3be7f22074545f06f85c4a78e4d077391c9a"
