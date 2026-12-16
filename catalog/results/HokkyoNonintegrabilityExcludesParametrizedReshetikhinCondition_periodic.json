@@ -1,0 +1,34 @@
+{
+  "target": "HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition_periodic",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "d3098c7ef50a7c5d478e6f07c761834b4d0f37243795ccbd62373300964f398f",
+  "proof_sha256": "b562e689d1bbc72ac16d334a4e9c9b5e75c6c7b5a47bb0a00c18ed11b1411389",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 112.22,
+  "boundary": "periodic",
+  "criteria": [
+    "HokkyoNonintegrability",
+    "ParametrizedReshetikhinCondition"
+  ],
+  "extra_hypotheses": false,
+  "from": "HokkyoNonintegrability",
+  "hypothesis": null,
+  "kind": "excludes",
+  "module": "Lean4QIntegrability.Tasks.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition",
+  "relation": "HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition",
+  "statement": "Tasks.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition.periodic",
+  "to": "ParametrizedReshetikhinCondition",
+  "proof_module": "Lean4QIntegrability.Results.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition.Periodic",
+  "proof": "Lean4QIntegrability.Results.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition.periodic",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

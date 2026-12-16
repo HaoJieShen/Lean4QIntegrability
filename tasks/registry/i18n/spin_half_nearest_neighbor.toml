@@ -582,6 +582,42 @@ zh = "c8f7ff7ac264c962062192216f05c2e97f568e4ba0e8d1717335743d0270b602"
 en = "232a117beeb1d88486cba83d4378dbc7db083de84842f1eb569dd9ee8e76c3ad"
 zh = "514ae9b849ec47305b102615c91c87653ed21c4aa0204943b6d9546ec03d9b89"
 
+["SpinHalfNearestNeighbor/periodic/chiralFullRankNonaxial/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/chiralRankOneInPlaneField/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/chiralRankTwoInPlaneField/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/isingMixed/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/rankTwoDifferentKernels/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/xxzOffAxisField/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/xyInPlaneComponent/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/xyzNonzeroField/RegularTwoParameterRMatrix/summary"]
+en = "e632838c5cce1480b6a693fbffa32b4f6d88f2302269dba6101156b680b37ebb"
+zh = "ca120b4d34637f95ce093272a5774cdd05c2b47bd892f85365c87c8c655d2724"
+
+["SpinHalfNearestNeighbor/periodic/isingLongitudinal/RegularTwoParameterRMatrix/summary"]
+en = "11a5c01a90fdf6fbc2889073f7ee667e2bcf19da1dc113ae6c17dfcbe1d9f9ef"
+zh = "090451ea931fac1757a54179af4e59a30d3fd5c33b26b5ab80313a11495f28be"
+
 ["SpinHalfNearestNeighbor/openFree/isingMixed/NoHigherLocalCharges/summary"]
 en = "f147abf2309ad875c4286f4e524f22c8232c6291479d9ebbb5eb969ec66b90f3"
 zh = "f424abe8638e8e1dea1052c3a080a5d4c6b988d3d4265b4178194f3d1bb83ab9"
