@@ -12,7 +12,7 @@ injective strict interaction keeps the adjacent-bond commutator sum at exact ran
 
 namespace Lean4QIntegrability.Results.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition
 
-open Chain (shift offset)
+open Chain (shift)
 open ReshetikhinCondition (leftBond rightBond IsBondDensity)
 open HokkyoNonintegrability (IsStrictPart InjectiveInteraction)
 open Results.XXZ.NoHigherLocalCharges.ZeroField
@@ -119,10 +119,10 @@ private theorem strict_of_density {H : ChainFamily .periodic}
   have sum := Submodule.add_mem _ diff strict.1
   rwa [sub_add_sub_cancel] at sum
 
-/-- An injective strict interaction keeps the adjacent-bond commutator sum at exact range
-three on every ring of at least six sites. -/
+/-- With an injective strict interaction, the three-site commutator of adjacent bonds has
+a nonzero coefficient table with traceless letters at both ends. -/
 private theorem top_one_nonzero (hd : 0 < d) {h u : Op (Fin d) (Fin 2)}
-    (strict : IsStrictPart h u) (inj : InjectiveInteraction u) (dim : 2 ≤ d) (room : 6 ≤ N) :
+    (strict : IsStrictPart h u) (inj : InjectiveInteraction u) (dim : 2 ≤ d) (room : 4 ≤ N) :
     top (N := N) h hd 1 ≠ 0 := by
   have base : top (N := N) h hd 0 ≠ 0 := by
     intro vanishes
