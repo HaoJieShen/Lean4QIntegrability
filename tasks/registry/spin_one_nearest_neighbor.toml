@@ -107,3 +107,13 @@ expectation = "holds"
 summary = 'For $K=c n n^{\mathsf T}$ ($c\ne0$, unit dipole $n$), $h=c S^n\otimes S^n+V\otimes I_3$ generates $H_N$ with strict two-site part $u=c S^n\otimes S^n\ne0$. Given a nontrivial orthogonal projector $P$ commuting with $S^n$ and $V$, on every ring $N\ge6$ the Hermitian product $Q=P_0P_1P_2$ commutes with $H_N$ and lies in $\mathcal L_{N,3}\setminus\mathcal L_{N,2}$.'
 summary_zh = '对 $K=c n n^{\mathsf T}$（$c\ne0$，$n$ 为单位偶极向量），$h=c S^n\otimes S^n+V\otimes I_3$ 生成 $H_N$ 且严格两格点部分 $u=c S^n\otimes S^n\ne0$。取与 $S^n$ 和 $V$ 对易的非平凡正交投影 $P$，在每个 $N\ge6$ 的环上自伴乘积 $Q=P_0P_1P_2$ 与 $H_N$ 对易且属于 $\mathcal L_{N,3}\setminus\mathcal L_{N,2}$。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "SpinOneNearestNeighbor"
+criterion = "RegularTwoParameterRMatrix"
+condition = "freeSpins"
+boundary = "periodic"
+expectation = "fails"
+summary = 'The single-site potential bond density places the periodic `freeSpins` family in scope. Because the two-site coupling vanishes ($K=0$), every periodic bond density has vanishing strict two-site part ($h^{(2)}=0$), violating the nonzero strict-part requirement of `RegularTwoParameterRMatrix`.'
+summary_zh = '单格点势键密度使周期 `freeSpins` 链族处于适用范围内。由于两格点耦合为零（ $K=0$ ），任意周期键密度的严格两格点分量均为零（ $h^{(2)}=0$ ），违反了 `RegularTwoParameterRMatrix` 的非零严格两格点分量要求。'
+scientific_status = "explicit_witness"
