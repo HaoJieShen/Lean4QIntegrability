@@ -1337,8 +1337,8 @@ criterion = "NoHigherLocalCharges"
 condition = "rankTwoDifferentKernels"
 boundary = "openFree"
 expectation = "holds"
-summary = 'On open chains with free ends and rank-two exchange with distinct null lines, leading order-$(k+1)$ commutator equations force every top range-$k$ density into a scalar multiple $c\,C^{(k)}$ of the nested exchange string. Consecutive window differences at order $k$ project into the single-window obstruction quotient, where the cofactor gap separates the exchange double commutator from $[h_0,h_1]$ and forces $c=0$ at every $k\ge3$.'
-summary_zh = '在具有不同左右零线的秩二交换开链上，主导 $(k+1)$ 阶对易方程迫使最高范围 $k$ 密度成为嵌套交换串的标量倍 $c\,C^{(k)}$ 。在 $k$ 阶取相邻窗口差分并投影至单窗口障碍商，余子式间隙将交换二重对易子与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+summary = 'On open chains with free ends and rank-two exchange $J$ with distinct null lines, let $h_j$ be the two-site exchange bond on sites $(j,j+1)$ and $C^{(k)}$ the $k$-site nested commutator of consecutive bonds. Leading order-$(k+1)$ commutator equations force every top range-$k$ density into a scalar multiple $c\,C^{(k)}$. Consecutive window differences at order $k$ project into the three-site obstruction quotient, where the cofactor gap separates the exchange double commutator from the adjacent-bond commutator $[h_0,h_1]$ and forces $c=0$ for every $k\ge3$.'
+summary_zh = '在具有不同左右零线的秩二交换 $J$ 的自由端开链上，记 $h_j$ 为格点 $(j,j+1)$ 上的两格点交换键，$C^{(k)}$ 为相邻交换键的 $k$ 格点嵌套对易子。主导 $(k+1)$ 阶对易方程迫使每个最高范围 $k$ 密度成为标量倍 $c\,C^{(k)}$。在 $k$ 阶取相邻窗口差分并投影至三格点障碍商，余子式间隙将交换双重对易子与相邻键对易子 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1357,8 +1357,8 @@ criterion = "NoHigherLocalCharges"
 condition = "xyzNonzeroField"
 boundary = "openFree"
 expectation = "holds"
-summary = 'On open chains with free ends, invertible simple-spectrum symmetric exchange and any nonzero uniform field give a nonzero field torque on the exchange matrix. The open-chain extension recursion fixes the top range-$k$ part into $c\,C^{(k)}$ and reduces order $k$ to the single-window three-site quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
-summary_zh = '在自由端开链上，可逆单谱对称交换与任意非零均匀磁场对交换矩阵产生非零力矩。开链扩张递推将最高范围 $k$ 部分固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到单窗口三格点商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+summary = 'On open chains with free ends, invertible simple-spectrum symmetric exchange $J$ and any nonzero uniform field produce a nonzero field torque on $J$. With $h_j$ the two-site exchange bond on sites $(j,j+1)$ and $C^{(k)}$ the $k$-site nested bond commutator, open-chain extension recursion fixes every top range-$k$ density into $c\,C^{(k)}$ and reduces order $k$ to the three-site obstruction quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from the adjacent-bond commutator $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，可逆单谱对称交换 $J$ 与任意非零均匀磁场对 $J$ 产生非零力矩。记 $h_j$ 为格点 $(j,j+1)$ 上的两格点交换键，$C^{(k)}$ 为 $k$ 格点嵌套键对易子，开链扩张递推将每个最高范围 $k$ 密度固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到三格点障碍商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与相邻键对易子 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1377,8 +1377,8 @@ criterion = "NoHigherLocalCharges"
 condition = "xxzOffAxisField"
 boundary = "openFree"
 expectation = "holds"
-summary = 'On open chains with free ends, invertible XXZ exchange with an off-axis uniform field produces a nonzero field torque on the exchange matrix. The open-chain extension recursion fixes the top range-$k$ part into $c\,C^{(k)}$ and reduces order $k$ to the single-window three-site quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
-summary_zh = '在自由端开链上，可逆 XXZ 交换与偏轴均匀磁场对交换矩阵产生非零力矩。开链扩张递推将最高范围 $k$ 部分固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到单窗口三格点商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+summary = 'On open chains with free ends, invertible XXZ exchange $J$ with an off-axis uniform field produces a nonzero field torque on $J$. With $h_j$ the two-site exchange bond on sites $(j,j+1)$ and $C^{(k)}$ the $k$-site nested bond commutator, open-chain extension recursion fixes every top range-$k$ density into $c\,C^{(k)}$ and reduces order $k$ to the three-site obstruction quotient, where invertibility and trace orthogonality of the torque against $J^{-1}$ separate the field obstruction from the adjacent-bond commutator $[h_0,h_1]$ and force $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，可逆 XXZ 交换 $J$ 与偏轴均匀磁场对 $J$ 产生非零力矩。记 $h_j$ 为格点 $(j,j+1)$ 上的两格点交换键，$C^{(k)}$ 为 $k$ 格点嵌套键对易子，开链扩张递推将每个最高范围 $k$ 密度固定为 $c\,C^{(k)}$ 并将 $k$ 阶方程约化到三格点障碍商，其中可逆性与力矩对 $J^{-1}$ 的迹正交性将磁场障碍与相邻键对易子 $[h_0,h_1]$ 分离，从而对每个 $k\ge3$ 迫使 $c=0$。'
 scientific_status = "explicit_witness"
 
 [[task]]
@@ -1397,8 +1397,8 @@ criterion = "NoHigherLocalCharges"
 condition = "chiralFullRankNonaxial"
 boundary = "openFree"
 expectation = "holds"
-summary = 'On open chains with free ends, invertible chiral exchange that is either nonnormal or normal with a nonaxial field reduces any range-$k$ charge via open-chain extension recursion to $c\,C^{(k)}$ and the single-window three-site obstruction quotient. Nonnormality separates the exchange double commutator from $[h_0,h_1]$ on the middle-identity slice, while a nonaxial field separates the torque class via trace orthogonality against $J^{-1}$, forcing $c=0$ for every $k\ge3$.'
-summary_zh = '在自由端开链上，非正规或正规偏轴磁场下的可逆手性交换通过开链扩张递推将任意范围 $k$ 守恒量约化为 $c\,C^{(k)}$ 与单窗口三格点障碍商。非正规性在中间恒等切片上将交换二重对易子与 $[h_0,h_1]$ 分离，偏轴磁场则借由对 $J^{-1}$ 的迹正交性分离力矩障碍类，从而对每个 $k\ge3$ 迫使 $c=0$ 。'
+summary = 'On open chains with free ends, let $J$ be an invertible chiral exchange that is either nonnormal, or normal with a nonaxial uniform field, and let $h_j$ be the two-site exchange bond on $(j,j+1)$ and $C^{(k)}$ the $k$-site nested bond commutator. Open-chain extension recursion reduces every top range-$k$ density to $c\,C^{(k)}$ and order $k$ to the three-site obstruction quotient: nonnormality of $J$ separates the exchange double commutator from the adjacent-bond commutator $[h_0,h_1]$ on the middle-identity slice, while a nonaxial field separates the torque class via trace orthogonality against $J^{-1}$, forcing $c=0$ for every $k\ge3$.'
+summary_zh = '在自由端开链上，设可逆手性交换矩阵 $J$ 要么非正规，要么正规且配有偏轴均匀磁场；记 $h_j$ 为 $(j,j+1)$ 上的两格点交换键，$C^{(k)}$ 为 $k$ 格点嵌套键对易子。开链扩张递推将每个最高范围 $k$ 密度约化为 $c\,C^{(k)}$，并将 $k$ 阶约化至三格点障碍商：$J$ 非正规时在中间恒等切片上将交换双重对易子与相邻键对易子 $[h_0,h_1]$ 分离，磁场偏轴时则借由对 $J^{-1}$ 的迹正交性分离力矩障碍类，从而对每个 $k\ge3$ 迫使 $c=0$。'
 scientific_status = "explicit_witness"
 
 [[task]]
