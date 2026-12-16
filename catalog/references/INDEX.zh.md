@@ -21,6 +21,10 @@
 
 引用它的表述：[均匀最近邻自旋 1/2 链](../models/spin_half_nearest_neighbor.zh.md) · [无超出相互作用范围的局域守恒量](../criteria/no_higher_local_charges.zh.md)
 
+引用它的预期结果：
+- [`SpinHalfNearestNeighbor` × `isingMixed` × `NoHigherLocalCharges`（`openFree`），§ V.A, Eqs. (130)–(132)](https://arxiv.org/pdf/2307.16703v3#page=10)
+- [`SpinHalfNearestNeighbor` × `isingMixed` × `LocalConservedQuantityHierarchy`（`openFree`），§ V.A, Eqs. (130)–(132)](https://arxiv.org/pdf/2307.16703v3#page=10)
+
 ## de Leeuw 等 2020
 
 `deLeeuw2020` · Marius de Leeuw、Chiara Paletta、Anton Pribytok、Ana L. Retore、Paul Ryan. *Classifying nearest-neighbour interactions and deformations of AdS*. Physical Review Letters 125, 031604 (2020). · [doi:10.1103/PhysRevLett.125.031604](https://doi.org/10.1103/PhysRevLett.125.031604) · [arXiv:2003.04332](https://arxiv.org/abs/2003.04332)
