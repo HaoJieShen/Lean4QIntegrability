@@ -1,0 +1,2 @@
+proof_module = "Lean4QIntegrability.Results.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition.Periodic"
+proof = "Lean4QIntegrability.Results.Relations.HokkyoNonintegrabilityExcludesParametrizedReshetikhinCondition.periodic"
