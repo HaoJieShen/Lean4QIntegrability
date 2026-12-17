@@ -1,0 +1,37 @@
+{
+  "target": "XXZ_RegularTwoParameterRMatrix_periodic_zeroFieldEasyPlane",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "5cd5967231a5b3d981073579bddc6293b8b1ff1e0540fe2fcfadfd7ae0c0e08a",
+  "proof_sha256": "dbb6625eaa43178e8b6584b7404085a4b11329e2fc16fba34d53fbd9f7cde140",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 288.66,
+  "boundary": "periodic",
+  "condition": "zeroFieldEasyPlane",
+  "criterion": "RegularTwoParameterRMatrix",
+  "derived": {
+    "from": "XXZ_RegularTwoParameterRMatrix_periodic_zeroField",
+    "relation": "XXZ_periodic_zeroFieldEasyPlane_specializes_XXZ_zeroField"
+  },
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.RegularTwoParameterRMatrix",
+  "scientific_status": null,
+  "statement": "Tasks.XXZ.RegularTwoParameterRMatrix.periodic.zeroFieldEasyPlane",
+  "proof_module": [
+    "Lean4QIntegrability.Core.Catalog.Relation",
+    "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.ZeroField",
+    "Lean4QIntegrability.Results.XXZ.Specializations"
+  ],
+  "proof": "Claim.specialize (Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicZeroField) (Lean4QIntegrability.Results.XXZ.Specializations.periodicZeroFieldEasyPlaneToZeroField)",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

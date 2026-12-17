@@ -4,19 +4,19 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
   "challenge_sha256": "6841f2b2a905e665a33ad1e48d67b0a88fbd67bc4ca2ca6da20dcd0805449810",
-  "proof_sha256": "5c74060a2ab338719605be580a8972f54efb8bc917f7741f784428c0983e3a03",
+  "proof_sha256": "1b806f9b417ae6fd5596af0eb4bbb7603805b31982c7f1543d3066e5109450cd",
   "checks": [
     "compareAt",
     "checkAxioms",
     "leanchecker --from-export"
   ],
-  "seconds": 213.66,
+  "seconds": 266.99,
   "boundary": "periodic",
   "condition": "zeroFieldEasyPlane",
   "criterion": "ParametrizedReshetikhinCondition",
   "derived": {
-    "from": "XXZ_ReshetikhinCondition_periodic_zeroFieldEasyPlane",
-    "relation": "ReshetikhinConditionImpliesParametrizedReshetikhinCondition_periodic"
+    "from": "XXZ_RegularTwoParameterRMatrix_periodic_zeroFieldEasyPlane",
+    "relation": "RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic"
   },
   "expectation": "holds",
   "model": "XXZ",
@@ -25,11 +25,11 @@
   "statement": "Tasks.XXZ.ParametrizedReshetikhinCondition.periodic.zeroFieldEasyPlane",
   "proof_module": [
     "Lean4QIntegrability.Core.Catalog.Relation",
-    "Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.Periodic",
-    "Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.ZeroField",
+    "Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.Periodic",
+    "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.ZeroField",
     "Lean4QIntegrability.Results.XXZ.Specializations"
   ],
-  "proof": "Claim.imply (Claim.specialize (Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.periodicZeroField) (Lean4QIntegrability.Results.XXZ.Specializations.periodicZeroFieldEasyPlaneToZeroField)) (Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
+  "proof": "Claim.imply (Claim.specialize (Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicZeroField) (Lean4QIntegrability.Results.XXZ.Specializations.periodicZeroFieldEasyPlaneToZeroField)) (Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
   "rejected_controls": [
     "sorryAx",
     "unreviewedAssumption",

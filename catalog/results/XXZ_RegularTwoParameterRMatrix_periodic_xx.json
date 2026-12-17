@@ -1,0 +1,37 @@
+{
+  "target": "XXZ_RegularTwoParameterRMatrix_periodic_xx",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "4e5225a30a6d147314eb25a714a93c7ac099e91eda77a07ce8a5b3cd15edf559",
+  "proof_sha256": "522cec9c59605a3a2b2193b410564b09ce4dab6409dadc617468b6fb36234d8d",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 748.26,
+  "boundary": "periodic",
+  "condition": "xx",
+  "criterion": "RegularTwoParameterRMatrix",
+  "derived": {
+    "from": "XXZ_RegularTwoParameterRMatrix_periodic_zeroField",
+    "relation": "XXZ_periodic_xx_specializes_XXZ_zeroField"
+  },
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.RegularTwoParameterRMatrix",
+  "scientific_status": null,
+  "statement": "Tasks.XXZ.RegularTwoParameterRMatrix.periodic.xx",
+  "proof_module": [
+    "Lean4QIntegrability.Core.Catalog.Relation",
+    "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.ZeroField",
+    "Lean4QIntegrability.Results.XXZ.Specializations.Periodic"
+  ],
+  "proof": "Claim.specialize (Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicZeroField) (Lean4QIntegrability.Results.XXZ.Specializations.periodicXXToZeroField)",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

@@ -4,19 +4,19 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
   "challenge_sha256": "3dda3037d5feb9460dd8edb5c16cd7a43ea0eda4d322946f8880bc5b7afe6f83",
-  "proof_sha256": "5d09f89a032d40975c1ed2cbf12fb163621a18db1b6d9df891040085c0dd8d07",
+  "proof_sha256": "4738bc7cf764efb191879a42fb0e9d37fc064d86c075d3d3890461075e27fd24",
   "checks": [
     "compareAt",
     "checkAxioms",
     "leanchecker --from-export"
   ],
-  "seconds": 176.23,
+  "seconds": 667.49,
   "boundary": "periodic",
   "condition": "zeroField",
   "criterion": "ParametrizedReshetikhinCondition",
   "derived": {
-    "from": "XXZ_ReshetikhinCondition_periodic_zeroField",
-    "relation": "ReshetikhinConditionImpliesParametrizedReshetikhinCondition_periodic"
+    "from": "XXZ_RegularTwoParameterRMatrix_periodic_zeroField",
+    "relation": "RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition_periodic"
   },
   "expectation": "holds",
   "model": "XXZ",
@@ -25,10 +25,10 @@
   "statement": "Tasks.XXZ.ParametrizedReshetikhinCondition.periodic.zeroField",
   "proof_module": [
     "Lean4QIntegrability.Core.Catalog.Relation",
-    "Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.Periodic",
-    "Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.ZeroField"
+    "Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.Periodic",
+    "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.ZeroField"
   ],
-  "proof": "Claim.imply (Lean4QIntegrability.Results.XXZ.ReshetikhinCondition.periodicZeroField) (Lean4QIntegrability.Results.Relations.ReshetikhinConditionImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
+  "proof": "Claim.imply (Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicZeroField) (Lean4QIntegrability.Results.Relations.RegularTwoParameterRMatrixImpliesParametrizedReshetikhinCondition.periodic) (fun _ _ => trivial)",
   "rejected_controls": [
     "sorryAx",
     "unreviewedAssumption",
