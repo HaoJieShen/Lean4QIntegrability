@@ -1,0 +1,29 @@
+{
+  "target": "SpinHalfNearestNeighbor_LocalConservedQuantityHierarchy_openFree_rankTwoDifferentKernels",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "d5855aa76c01b86a30aa6f52924a854ee5c360edefaa5098c34e9455e67ddbac",
+  "proof_sha256": "a1c4032bc0fc548dd0f60a790f90c4a10cdde8def6d4346db4453ce4b58e9fa1",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 371.42,
+  "boundary": "openFree",
+  "condition": "rankTwoDifferentKernels",
+  "criterion": "LocalConservedQuantityHierarchy",
+  "expectation": "fails",
+  "model": "SpinHalfNearestNeighbor",
+  "module": "Lean4QIntegrability.Tasks.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy.openFree.rankTwoDifferentKernels",
+  "proof_module": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy.OpenFullRankAndDiffKernels",
+  "proof": "Lean4QIntegrability.Results.SpinHalfNearestNeighbor.LocalConservedQuantityHierarchy.openRankTwoDifferentKernels",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}

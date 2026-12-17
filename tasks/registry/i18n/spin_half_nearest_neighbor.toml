@@ -625,3 +625,35 @@ zh = "f424abe8638e8e1dea1052c3a080a5d4c6b988d3d4265b4178194f3d1bb83ab9"
 ["SpinHalfNearestNeighbor/openFree/isingMixed/LocalConservedQuantityHierarchy/summary"]
 en = "d5abc3b962acc4d29720f9e0a63300afda1c7cb29b875f238e85496036c9e12c"
 zh = "0e9b5cb41ea747978f38b90c36b7005300b2de3d2ffe67ac392fac3bc718cf0c"
+
+["SpinHalfNearestNeighbor/openFree/rankTwoDifferentKernels/NoHigherLocalCharges/summary"]
+en = "df94659a302c3ccf608cb360d8b8465a62930b7930d525adbd00a5b9db8692bf"
+zh = "188f27a69407b3c95fbcf52f5871a235a7c5908d341540a058c6cf0b990b3f47"
+
+["SpinHalfNearestNeighbor/openFree/rankTwoDifferentKernels/LocalConservedQuantityHierarchy/summary"]
+en = "c384f4d82e81bc067387834ef84602b9b85fb097060aa123a540dcf8fcc58bf1"
+zh = "b90c61b6a6a39bb686366a2fe9a781af60fe25567fc05ad77e418ee78e588735"
+
+["SpinHalfNearestNeighbor/openFree/xyzNonzeroField/NoHigherLocalCharges/summary"]
+en = "e58ae1aae7432f05cf8e3389003f8503be14625c7fec1bfb2755a93d1d24c483"
+zh = "d4bf151f71c0b2c8ca019d59f191a78906789a2ee68515e37380c1f793013f28"
+
+["SpinHalfNearestNeighbor/openFree/xyzNonzeroField/LocalConservedQuantityHierarchy/summary"]
+en = "b0df31e464ff55f459b65c372f27244af48b8eac692b6643804e7438d9701197"
+zh = "90b9b40b7552e61c328d037ed8347e9848365d578be62c9430171d823a2f231c"
+
+["SpinHalfNearestNeighbor/openFree/xxzOffAxisField/NoHigherLocalCharges/summary"]
+en = "286bb2f5333c72998a1ae264b1eade93cf2c01ca976f29e64baad5a0f23d843d"
+zh = "6be182b4f77adb8a0ef0f730aceeb4ace9e2babc4b57f1e42d9c06dc65235553"
+
+["SpinHalfNearestNeighbor/openFree/xxzOffAxisField/LocalConservedQuantityHierarchy/summary"]
+en = "5f0bb18120c4fa298ab1d1d93a2df96653bbe51a39c5952c1449c84418094a28"
+zh = "16fa6b9a99b475e5ca45d4305f23a428f0f629053117efde442c4f136541b87e"
+
+["SpinHalfNearestNeighbor/openFree/chiralFullRankNonaxial/NoHigherLocalCharges/summary"]
+en = "ea836058a46938dae1183cfe689a628f5519425ca603ee66de81228b5132a9a5"
+zh = "878867f9b4ba41b1381e1259427d69bac197428d3e3f03010f0acb6f3631e70e"
+
+["SpinHalfNearestNeighbor/openFree/chiralFullRankNonaxial/LocalConservedQuantityHierarchy/summary"]
+en = "aef6c04e9bc08caaa7df08fef86fe5e4f3f3ff848a4c3dcfdcf62addec0de946"
+zh = "a0097a768a0bbcfdff8c4a8eff8930b456040454b9b598dd9cd099991651afd3"
