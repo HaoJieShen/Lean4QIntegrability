@@ -15,8 +15,17 @@ namespace periodic
 nonrec abbrev staggeredField : Prop :=
   NotApplicableClaim (Model.restrictSizes XXZ.periodic XXZ.staggeredFieldSizes) RegularTwoParameterRMatrix.criterion XXZ.staggeredField
 
+nonrec abbrev xx : Prop :=
+  Claim XXZ.periodic RegularTwoParameterRMatrix.criterion XXZ.xx
+
 nonrec abbrev xxx : Prop :=
   Claim XXZ.periodic RegularTwoParameterRMatrix.criterion XXZ.xxx
+
+nonrec abbrev zeroField : Prop :=
+  Claim XXZ.periodic RegularTwoParameterRMatrix.criterion XXZ.zeroField
+
+nonrec abbrev zeroFieldEasyPlane : Prop :=
+  Claim XXZ.periodic RegularTwoParameterRMatrix.criterion XXZ.zeroFieldEasyPlane
 
 end periodic
 

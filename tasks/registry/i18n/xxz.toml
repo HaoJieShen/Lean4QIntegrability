@@ -81,3 +81,11 @@ zh = "4b57c5cdfc740a931d140c782a59c6ee6e06d20fd0480a385590d664ec8473a0"
 ["XXZ/periodic/xxx/RegularTwoParameterRMatrix/summary"]
 en = "109398919fee8c1f3e1fc27c7775e6e8a9d8e8ce3481e81ffef64bc5ac9c4567"
 zh = "fd2be83aac58aee95d0a855d4f12d55b9bae1410e61bc290a81b60d3bdbf6eaf"
+
+["XXZ/periodic/zeroField/RegularTwoParameterRMatrix/summary"]
+en = "ea03e4aca12b5928150de020e2dbb4bef7f7b84d7286e611642b7bb2f43aaf53"
+zh = "7a190fa05ea226c0902ea8f4bd13c7137e8c76e39211ecedf2cd8c93f221164f"
+
+["XXZ/periodic/zeroField/RegularTwoParameterRMatrix/locator"]
+en = "fc4809511606220394f5404e9a20d71e7b6b17f3ffed8872af5f9cebd3e73ed7"
+zh = "fff6812513840d0f02ee7226d134f2aad52b5e1c03cc56c241d068e400fcc81f"

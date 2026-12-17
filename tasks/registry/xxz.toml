@@ -260,3 +260,17 @@ expectation = "holds"
 summary = 'At zero field and $\Delta=1$ the bond density is $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$. With $s=u-v$, take the Yang solution $PR=(1-is)(I+2isP)$. It is regular, since $PR=I$ at $u=v$, and its density is $a$ at every real point of the diagonal. Each Pauli factor of $a$ is traceless, so its strict two-site part is $a\ne0$.'
 summary_zh = '在零场且 $\Delta=1$ 处，键密度为 $a=X\otimes X+Y\otimes Y+Z\otimes Z=2P-I$。令 $s=u-v$，取 Yang 解 $PR=(1-is)(I+2isP)$。$u=v$ 时 $PR=I$，故该解正则，且其密度在实对角线上处处等于 $a$。$a$ 的各 Pauli 因子无迹，故其严格两格点部分为 $a\ne0$。'
 scientific_status = "explicit_witness"
+
+[[task]]
+model = "XXZ"
+criterion = "RegularTwoParameterRMatrix"
+condition = "zeroField"
+boundary = "periodic"
+expectation = "holds"
+summary = 'For $x=2i(u-v)$ and $r^2=\Delta^2-1$, set $b=\sinh(rx)/r$ (for $r=0$ take $b=x$) and $a=\cosh(rx)+\Delta b$. Take $PR$ to be $1-\Delta x/2$ times the six-vertex matrix with parallel weight $a$ and antiparallel block $\left(\begin{smallmatrix}1&b\\b&1\end{smallmatrix}\right)$. The addition formulas give the braid identity. The prefactor removes the scalar term from the density, leaving $XX+YY+\Delta ZZ$ along the entire real diagonal.'
+summary_zh = '令 $x=2i(u-v)$，$r^2=\Delta^2-1$，取 $b=\sinh(rx)/r$（$r=0$ 时取 $b=x$），$a=\cosh(rx)+\Delta b$。取 $PR$ 为六顶点矩阵乘以 $1-\Delta x/2$，其中平行自旋权重为 $a$，反平行自旋块为 $\left(\begin{smallmatrix}1&b\\b&1\end{smallmatrix}\right)$。加法公式给出编织恒等式。前因子消去密度中的标量项，使密度在整条实对角线上均为 $XX+YY+\Delta ZZ$。'
+scientific_status = "explicit_witness"
+reference = "Kitanine2007"
+locator = "Bulk six-vertex weights and Yang–Baxter equation, Eqs. (2.2)–(2.4)"
+locator_zh = "体相六顶点权重与 Yang–Baxter 方程，式 (2.2)–(2.4)"
+url = "https://arxiv.org/html/0707.1995#S2.E2"

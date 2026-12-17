@@ -1,0 +1,29 @@
+{
+  "target": "XXZ_RegularTwoParameterRMatrix_periodic_zeroField",
+  "status": "verified",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "manifest_sha256": "da18ebaf97795ccec5d7d0fbd6474957b8bad48f9214e68487abc20ec3e46070",
+  "challenge_sha256": "28ee1ad1a8992117dee9bd7aaa029661c2ffc6963ebfd48283280f3c5b1ee829",
+  "proof_sha256": "16e4683d157c3f930a881c4679d4fc05ecee3a6c3fee316e8d1342fee3d1f4d7",
+  "checks": [
+    "compareAt",
+    "checkAxioms",
+    "leanchecker --from-export"
+  ],
+  "seconds": 748.25,
+  "boundary": "periodic",
+  "condition": "zeroField",
+  "criterion": "RegularTwoParameterRMatrix",
+  "expectation": "holds",
+  "model": "XXZ",
+  "module": "Lean4QIntegrability.Tasks.XXZ.RegularTwoParameterRMatrix",
+  "scientific_status": "explicit_witness",
+  "statement": "Tasks.XXZ.RegularTwoParameterRMatrix.periodic.zeroField",
+  "proof_module": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.ZeroField",
+  "proof": "Lean4QIntegrability.Results.XXZ.RegularTwoParameterRMatrix.periodicZeroField",
+  "rejected_controls": [
+    "sorryAx",
+    "unreviewedAssumption",
+    "changed_statement"
+  ]
+}
